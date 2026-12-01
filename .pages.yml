@@ -1,7 +1,7 @@
 media:
   input: public/media
   output: /media
-  categories: [image, video]
+  categories: [image, video, document]
   rename: safe
 
 content:
@@ -34,21 +34,28 @@ content:
         label: Resumen
         type: text
         required: true
-        description: Una o dos frases. Es lo que se lee en la tarjeta de la portada.
-      - name: tags
-        label: Etiquetas
-        type: string
-        list: true
+        description: Una o dos frases. Es lo que se lee en la tarjeta de la categoría.
+      - name: categories
+        label: Categorías
+        type: select
+        required: true
+        description: Elige una o más. Cada una conecta el proyecto con un grupo de letras de tu nombre.
+        options:
+          multiple: true
+          values:
+            - { value: pa, label: 'Pa · Diseño 3D' }
+            - { value: n, label: 'N · Animación 2D' }
+            - { value: ch, label: 'Ch · Personajes' }
+            - { value: o, label: 'O · Motion graphics' }
+            - { value: ca, label: 'Ca · Ilustración' }
+            - { value: br, label: 'Br · Branding' }
+            - { value: er, label: 'Er · Visualización de datos' }
+            - { value: a, label: 'A · Experimentos' }
       - name: cover
         label: Imagen de portada
         type: image
         required: true
         description: Formato 16:9 recomendado, JPG o WebP de menos de 500 KB.
-      - name: accent
-        label: Color del proyecto
-        type: string
-        default: '#ff4d1f'
-        description: Color en hexadecimal. Tiñe la ficha del proyecto.
       - name: preview
         label: Loop de previsualización
         type: file
@@ -59,6 +66,12 @@ content:
         label: Link del video completo
         type: string
         description: Link de YouTube o Vimeo.
+      - name: lottie
+        label: Animación Lottie
+        type: file
+        options:
+          extensions: [json]
+        description: Opcional. Exporta desde After Effects con Bodymovin (JSON). Se reproduce en la ficha, sin marcas de agua.
       - name: process
         label: Proceso
         type: object
@@ -90,14 +103,10 @@ content:
             label: Nombre
             type: string
       - name: order
-        label: Orden en la portada
+        label: Orden
         type: number
         default: 100
-        description: Los números más bajos aparecen primero.
-      - name: featured
-        label: Destacado
-        type: boolean
-        description: Muestra la tarjeta en tamaño grande.
+        description: Los números más bajos aparecen primero. El primero de cada categoría pone la foto que se ve en las letras.
       - name: draft
         label: Borrador
         type: boolean
@@ -115,7 +124,7 @@ content:
         label: Nombre
         type: string
       - name: role
-        label: Especialidad
+        label: Bajada bajo el nombre
         type: string
       - name: intro
         label: Frase de portada
@@ -123,6 +132,28 @@ content:
       - name: about
         label: Sobre mí
         type: text
+      - name: portrait
+        label: Retrato
+        type: image
+        description: Vertical 4:5, JPG o WebP de menos de 400 KB.
+      - name: education
+        label: Formación
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Título
+            type: string
+          - name: school
+            label: Institución
+            type: string
+          - name: years
+            label: Años
+            type: string
+      - name: languages
+        label: Idiomas
+        type: string
+        list: true
       - name: email
         label: Correo
         type: string
@@ -135,3 +166,28 @@ content:
       - name: available
         label: Disponible para proyectos
         type: boolean
+
+  - name: categorias
+    label: Categorías (grupos de letras)
+    type: file
+    path: src/data/categories.json
+    fields:
+      - name: categories
+        label: Categorías
+        type: object
+        list: true
+        description: Puedes cambiar nombre y descripción. No cambies la clave ni las letras.
+        fields:
+          - name: key
+            label: Clave
+            type: string
+          - name: letters
+            label: Letras (posiciones)
+            type: number
+            list: true
+          - name: name
+            label: Nombre
+            type: string
+          - name: blurb
+            label: Descripción
+            type: text

@@ -1,267 +1,258 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import site from '../data/site.json';
+import { LETTERS, categories, catName } from '../lib/data';
 
-const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
-  (a, b) => a.data.order - b.data.order || b.data.year - a.data.year,
-);
-
-const nameLetters = [...site.name.split(' ')[0]];
+const cats = await categories();
+const gOf: number[] = [];
+cats.forEach((c, gi) => c.letters.forEach((i) => (gOf[i] = gi)));
+const total = new Set(cats.flatMap((c) => c.items.map((p) => p.id))).size;
+const data = {
+  cells: LETTERS,
+  groups: cats.map((c) => ({ key: c.key, letters: c.letters, name: c.name, label: c.label, count: c.items.length, cover: c.cover })),
+  gOf,
+};
 ---
 
-<Base>
-  <section class="hero wrap">
-    <p class="mono status">
-      {site.available && <span class="dot" />}
-      {site.available ? 'Disponible para proyectos freelance' : site.role}
-    </p>
-    <h1 aria-label={site.name}>
-      {
-        nameLetters.map((l, i) => (
-          <span class="letter" style={`--i:${i}`} aria-hidden="true">
-            {l}
-          </span>
-        ))
-      }
-    </h1>
-    <div class="hero-foot">
-      <p class="intro">{site.intro}</p>
-      <p class="mono role">{site.role}<br />Santiago, Chile</p>
+<Base home>
+  <button slot="nav" class="pill spring" id="view-btn" aria-pressed="false">Ver lista</button>
+
+  <div class="stage-wrap">
+    <div class="stage" id="stage">
+      <div class="stage-in" id="stage-in">
+        {
+          LETTERS.map((l, i) => {
+            const c = cats[gOf[i]];
+            return (
+              <a
+                class="lt"
+                href={`/categoria/${c.key}/`}
+                data-i={i}
+                aria-label={`${c.label}: ${c.name}, ${c.items.length} proyectos`}
+                style={`left:${l.x}px;top:${l.y}px;width:${l.w}px;height:${l.h}px;clip-path:path(evenodd,'${l.d}');transform-origin:${l.ox}px ${l.oy}px;animation-delay:${(0.15 + i * 0.07).toFixed(2)}s`}
+              >
+                <span class="lt-f" style={`left:${-l.x}px;top:${-l.y}px`} />
+                <span class="lt-f" style={`left:${-l.x}px;top:${-l.y}px`} />
+              </a>
+            );
+          })
+        }
+      </div>
     </div>
+  </div>
+
+  <p class="cap" id="cap" aria-live="polite">{site.role}</p>
+
+  <div class="zoom" id="zoom" aria-hidden="true"><div class="zoom-img" id="zoom-img"></div></div>
+
+  <div class="home-list" id="home-list">
     {
-      site.reel && (
-        <a class="reel mono" href={site.reel} target="_blank" rel="noopener">
-          ▶ Ver reel
-        </a>
-      )
+      cats.map((c) => (
+        <section>
+          <a href={`/categoria/${c.key}/`} class="cat-row">
+            <span class="mono">{c.n}</span>
+            <b>{c.label}</b>
+            <span class="nm">{c.name}</span>
+            <span class="mono">{c.items.length} →</span>
+          </a>
+          {c.items.map((p) => (
+            <a href={`/proyectos/${p.id}/`} class="p-row">
+              <span />
+              <span>
+                {p.data.title} <span class="mute" style="font-weight:500;font-size:14px">· {p.data.categories.map(catName).join(' · ')}</span>
+              </span>
+              <span class="mono">{p.data.year}</span>
+            </a>
+          ))}
+        </section>
+      ))
     }
-  </section>
+  </div>
 
-  <section id="trabajo" class="work wrap">
-    <header class="section-head">
-      <h2>Trabajo seleccionado</h2>
-      <span class="mono">{String(projects.length).padStart(2, '0')} proyectos</span>
-    </header>
-    <div class="grid">
-      {projects.map((project, i) => <ProjectCard project={project} index={i} />)}
-    </div>
-  </section>
-
-  <section id="sobre-mi" class="about wrap">
-    <h2>Sobre mí</h2>
-    <div>
-      <p class="about-text">{site.about}</p>
-      <p class="links">
-        <a href={`mailto:${site.email}`} class="big-link">{site.email}</a>
-        <a href={site.linkedin} target="_blank" rel="noopener" class="mono">LinkedIn ↗</a>
-      </p>
-    </div>
-  </section>
+  <script type="application/json" id="home-data" set:html={JSON.stringify(data)} />
 </Base>
 
 <script>
-  // Reproduce el loop de cada tarjeta al pasar el cursor; en pantallas táctiles, al quedar visible.
-  function initPreviews() {
-    const coarse = matchMedia('(pointer: coarse)').matches;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
-    document.querySelectorAll<HTMLElement>('[data-card]').forEach((card) => {
-      const video = card.querySelector<HTMLVideoElement>('[data-preview]');
-      if (!video) return;
-      const play = () => {
-        video.play().then(() => card.classList.add('is-playing')).catch(() => {});
-      };
-      const stop = () => {
-        card.classList.remove('is-playing');
-        video.pause();
-      };
-      if (coarse) {
-        new IntersectionObserver(
-          ([e]) => (e.intersectionRatio > 0.7 ? play() : stop()),
-          { threshold: [0, 0.7] },
-        ).observe(card);
-      } else {
-        card.addEventListener('mouseenter', play);
-        card.addEventListener('focus', play);
-        card.addEventListener('mouseleave', stop);
-        card.addEventListener('blur', stop);
-      }
-    });
-  }
-  document.addEventListener('astro:page-load', initPreviews);
-</script>
+  // Portada: cada grupo de letras es una categoría. El grupo bajo el cursor crece y empuja al resto con
+  // resortes; un solucionador de choques usa el contorno real de cada letra para que nunca se pisen.
+  // Al hacer clic, la letra se abre como ventana hasta cubrir la pantalla (GSAP) y luego cambia de página.
+  import gsap from 'gsap';
+  import { makeLetterCore } from '../scripts/letters-core.js';
 
-<style>
-  .hero {
-    padding-top: clamp(3rem, 10vh, 7rem);
-    padding-bottom: clamp(3rem, 8vh, 6rem);
-  }
-  .status {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    color: var(--muted);
-    margin: 0 0 1rem;
-  }
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #2bb34a;
-    box-shadow: 0 0 0 0 #2bb34a88;
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse {
-    70% {
-      box-shadow: 0 0 0 10px #2bb34a00;
+  type Cell = { cx: number; cy: number; r: number; x: number; y: number; w: number; h: number; d: string; px: number; py: number; pr: number };
+  type Group = { key: string; letters: number[]; name: string; label: string; count: number; cover: string; cx: number; cy: number };
+  const D = JSON.parse(document.getElementById('home-data')!.textContent!) as { cells: Cell[]; groups: Group[]; gOf: number[] };
+  const C = D.cells, GR = D.groups;
+  GR.forEach((g) => {
+    g.cx = g.letters.reduce((s, i) => s + C[i].cx, 0) / g.letters.length;
+    g.cy = g.letters.reduce((s, i) => s + C[i].cy, 0) / g.letters.length;
+  });
+  const core = makeLetterCore(C, 14);
+
+  const stage = document.getElementById('stage')!;
+  const inner = document.getElementById('stage-in')!;
+  const els = Array.from(inner.querySelectorAll<HTMLAnchorElement>('.lt'));
+  const layers = [0, 1].map((k) => els.map((el) => el.querySelectorAll<HTMLElement>('.lt-f')[k]));
+  const cap = document.getElementById('cap')!;
+  const zoom = document.getElementById('zoom')!, zoomImg = document.getElementById('zoom-img')!;
+  const idle = cap.textContent!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch = matchMedia('(hover: none)').matches;
+
+  let k = 1;
+  new ResizeObserver(() => { k = stage.clientWidth / 1320; inner.style.setProperty('--k', k.toFixed(4)); }).observe(stage);
+
+  const sim = C.map(() => ({ bx: 0, by: 0, x: 0, y: 0, s: 1, vx: 0, vy: 0, vs: 0, tx: 0, ty: 0, ts: 1, nx: 0, ny: 0, ns: 1, at: 0 }));
+  let h: number | null = null, g: number | null = null, ptr: { x: number; y: number } | null = null;
+  let running = false, last = 0, layer = 0, t: number | undefined, lastTap = 0, leaving = false;
+
+  const solved: { x: number; y: number; s: number }[][] = [];
+  const grow = (c: Cell, n: number) => (n > 1 ? 1.22 : 1.3) + Math.max(0, 1 - c.r / 180) * 0.35;
+
+  function retarget(origin: number | null) {
+    const now = performance.now(), o = origin != null ? C[origin] : null, G = g !== null ? GR[g] : null;
+    let T = C.map(() => ({ x: 0, y: 0, s: 1 }));
+    if (G && !calm && solved[g!]) T = solved[g!];
+    else if (G && !calm) {
+      const n = G.letters.length;
+      C.forEach((c, j) => {
+        if (G.letters.includes(j)) {
+          T[j].s = grow(c, n);
+          if (n > 1) { T[j].x = (c.cx - G.cx) * 0.14; T[j].y = (c.cy - G.cy) * 0.14; }
+        } else {
+          let fmax = 0;
+          G.letters.forEach((hi) => {
+            const hc = C[hi], vx = c.cx - hc.cx, vy = c.cy - hc.cy, d = Math.hypot(vx, vy) || 1;
+            const f = Math.exp(-Math.max(0, d - (hc.r + c.r) * 0.5) / 300);
+            const push = (((grow(hc, n) - 1) * hc.r * 2.1 + 16) * f) / Math.sqrt(n);
+            T[j].x += (vx / d) * push; T[j].y += (vy / d) * push; fmax = Math.max(fmax, f);
+          });
+          T[j].s = 1 - 0.1 * fmax;
+        }
+      });
+      core.solve(T, G.letters);
+      solved[g!] = T;
     }
+    C.forEach((c, j) => {
+      const m = sim[j];
+      m.nx = m.bx = T[j].x; m.ny = m.by = T[j].y; m.ns = T[j].s;
+      // Las letras empujadas salen casi al mismo tiempo que crece el grupo, para no alcanzar a tocarse
+      m.at = now + (o ? Math.hypot(c.cx - o.cx, c.cy - o.cy) : 0) / 6;
+    });
+    kick();
   }
-  h1 {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(5rem, 22vw, 20rem);
-    line-height: 0.82;
-    letter-spacing: -0.04em;
-    margin: 0;
-    display: flex;
+  function kick() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
+  function tick(now: number) {
+    const dt = Math.min(0.032, (now - last) / 1000); last = now;
+    let moving = false;
+    const act = g !== null ? GR[g].letters : [];
+    sim.forEach((m, i) => {
+      if (now >= m.at) { m.tx = m.nx; m.ty = m.ny; m.ts = m.ns; }
+      // Posición algo más rápida que la escala: las vecinas se apartan antes de que el grupo termine de crecer
+      const K = 110, Dp = 14, KS = 72, DS = 13;
+      m.vx += (K * (m.tx - m.x) - Dp * m.vx) * dt; m.x += m.vx * dt;
+      m.vy += (K * (m.ty - m.y) - Dp * m.vy) * dt; m.y += m.vy * dt;
+      m.vs += (KS * (m.ts - m.s) - DS * m.vs) * dt; m.s += m.vs * dt;
+      if (Math.abs(m.vx) + Math.abs(m.vy) + Math.abs(m.vs) * 100 > 0.02 || Math.abs(m.tx - m.x) + Math.abs(m.ty - m.y) > 0.05 || Math.abs(m.ts - m.s) > 0.0005 || now < m.at) moving = true;
+      els[i].style.transform = `translate(${m.x.toFixed(2)}px,${m.y.toFixed(2)}px) scale(${m.s.toFixed(4)})`;
+      els[i].style.zIndex = act.includes(i) ? (i === h ? '4' : '3') : '1';
+    });
+    if (moving) requestAnimationFrame(tick); else running = false;
   }
-  /* Cada letra entra con rebote y responde al cursor con squash & stretch */
-  .letter {
-    display: inline-block;
-    transform-origin: 50% 100%;
-    opacity: 0;
-    transform: translateY(40%) scaleY(0.6);
-    animation: drop 0.9s var(--spring) forwards;
-    animation-delay: calc(0.06s * var(--i));
-    cursor: default;
-  }
-  @keyframes drop {
-    to {
-      opacity: 1;
-      transform: none;
+
+  function activate(i: number | null) {
+    if (leaving) return;
+    const prevH = h, ng = i === null ? null : D.gOf[i];
+    h = i;
+    if (ng === g) return;
+    g = ng;
+    retarget(i !== null ? i : prevH);
+    if (g === null) {
+      layers.forEach((L) => L.forEach((s) => (s.style.opacity = '0')));
+      cap.textContent = idle; cap.classList.remove('on');
+      return;
     }
+    const G = GR[g];
+    layer = 1 - layer;
+    if (G.cover) layers[layer].forEach((s) => (s.style.backgroundImage = `url("${G.cover}")`));
+    layers[layer].forEach((s) => (s.style.opacity = G.cover ? '1' : '0'));
+    layers[1 - layer].forEach((s) => (s.style.opacity = '0'));
+    cap.textContent = G.name; cap.classList.add('on');
   }
-  .letter:hover {
-    animation: squash 0.6s var(--spring);
-    color: var(--accent);
-    opacity: 1;
+  const later = (i: number | null, ms: number) => { clearTimeout(t); t = window.setTimeout(() => activate(i), ms); };
+
+  // Salida: la letra se abre como ventana sobre la foto de la categoría hasta llenar la pantalla
+  function leave(i: number, href: string) {
+    if (calm) { location.href = href; return; }
+    leaving = true;
+    const G = GR[D.gOf[i]], m = sim[i];
+    const r = stage.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+    const st = { x: m.x, y: m.y, s: m.s };
+    const start = core.maskPath(i, st, k, r.left, r.top, 1);
+    const Z = core.zoomMax(i, st, k, start.fx, start.fy, W, H);
+    // La foto arranca exactamente donde estaba dentro del nombre y termina cubriendo la pantalla
+    const cover = Math.max(W / 1320, H / 910);
+    const img = { x: r.left, y: r.top, w: 1320 * k, h: 910 * k };
+    const end = { x: (W - 1320 * cover) / 2, y: (H - 910 * cover) / 2, w: 1320 * cover, h: 910 * cover };
+    zoomImg.style.backgroundImage = zoom.style.backgroundImage = G.cover ? `url("${G.cover}")` : 'none';
+    zoom.classList.add('on');
+    const p = { z: 1, q: 0 };
+    const draw = () => {
+      zoom.style.clipPath = `path(evenodd,'${core.maskPath(i, st, k, r.left, r.top, p.z).d}')`;
+      zoomImg.style.transform = `translate(${img.x + (end.x - img.x) * p.q}px,${img.y + (end.y - img.y) * p.q}px)`;
+      zoomImg.style.width = img.w + (end.w - img.w) * p.q + 'px';
+      zoomImg.style.height = img.h + (end.h - img.h) * p.q + 'px';
+    };
+    draw();
+    gsap.timeline({ onComplete: () => { location.href = href; } })
+      .to(els.filter((_, j) => j !== i), { opacity: 0.25, duration: 0.35, ease: 'power2.out' }, 0)
+      .to(p, { z: Z, duration: 0.95, ease: 'expo.in', onUpdate: draw }, 0)
+      .to(p, { q: 1, duration: 0.95, ease: 'power3.inOut', onUpdate: draw }, 0)
+      .to(cap, { opacity: 0, duration: 0.25 }, 0);
   }
-  @keyframes squash {
-    0% {
-      transform: none;
+
+  els.forEach((el, i) => {
+    el.addEventListener('mouseenter', () => { if (!touch) later(i, 110); });
+    el.addEventListener('focus', () => activate(i));
+    el.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // abrir en pestaña nueva sigue funcionando
+      e.preventDefault();
+      if (leaving) return;
+      if (touch && g !== D.gOf[i]) { lastTap = Date.now(); activate(i); return; }
+      clearTimeout(t); activate(i);
+      try { sessionStorage.setItem('lastCat', String(D.gOf[i])); } catch {}
+      leave(i, el.href);
+    });
+  });
+  stage.addEventListener('mousemove', (e) => {
+    if (touch || leaving) return;
+    const r = stage.getBoundingClientRect();
+    ptr = { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k };
+    if (g !== null && !calm && h !== null) {
+      // Leve imán hacia el cursor, solo en la letra bajo él; es menor que el margen entre letras
+      const m = sim[h];
+      m.nx = m.bx + (ptr.x - C[h].cx) * 0.03; m.ny = m.by + (ptr.y - C[h].cy) * 0.03;
+      kick();
     }
-    25% {
-      transform: scale(1.18, 0.78);
-    }
-    55% {
-      transform: scale(0.9, 1.12) translateY(-12%);
-    }
-    100% {
-      transform: none;
-    }
-  }
-  .hero-foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 2rem;
-    margin-top: 2rem;
-    flex-wrap: wrap;
-  }
-  .intro {
-    font-family: var(--display);
-    font-size: clamp(1.3rem, 2.4vw, 2rem);
-    line-height: 1.2;
-    max-width: 30ch;
-    margin: 0;
-  }
-  .role {
-    color: var(--muted);
-    margin: 0;
-    text-align: right;
-  }
-  .reel {
-    display: inline-block;
-    margin-top: 2rem;
-    background: var(--ink);
-    color: var(--paper);
-    padding: 0.8rem 1.2rem;
-    border-radius: 999px;
-    text-decoration: none;
-  }
-  .section-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    border-top: 1.5px solid var(--ink);
-    padding-top: 1rem;
-    margin-bottom: 2rem;
-    gap: 1rem;
-  }
-  .section-head .mono {
-    white-space: nowrap;
-  }
-  h2 {
-    font-family: var(--display);
-    font-weight: 650;
-    font-size: clamp(1.6rem, 3vw, 2.4rem);
-    margin: 0;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 3.5rem 2rem;
-  }
-  .grid :global(.featured) {
-    grid-column: 1 / -1;
-  }
-  .grid :global(.featured .media) {
-    aspect-ratio: 21 / 9;
-  }
-  @media (max-width: 760px) {
-    .grid {
-      grid-template-columns: 1fr;
-    }
-    .grid :global(.featured .media) {
-      aspect-ratio: 16 / 10;
-    }
-  }
-  .about {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 2rem;
-    margin-top: 8rem;
-    border-top: 1.5px solid var(--ink);
-    padding-top: 1rem;
-  }
-  .about-text {
-    font-size: 1.25rem;
-    max-width: 60ch;
-    margin-top: 0;
-  }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    align-items: baseline;
-  }
-  .big-link {
-    font-family: var(--display);
-    font-size: clamp(1.4rem, 3vw, 2.2rem);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
-  }
-  .big-link:hover {
-    color: var(--accent);
-  }
-  @media (max-width: 760px) {
-    .about {
-      grid-template-columns: 1fr;
-    }
-    .role {
-      text-align: left;
-    }
-  }
-</style>
+  });
+  stage.addEventListener('mouseleave', () => { ptr = null; later(null, 180); });
+
+  if (touch) setInterval(() => { if (!leaving && Date.now() - lastTap > 6000) activate(GR[((g ?? -1) + 1) % GR.length].letters[0]); }, 3200);
+
+  // Al volver con el botón atrás, la página vuelve a su estado normal
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    leaving = false; zoom.classList.remove('on'); zoom.style.clipPath = ''; cap.style.opacity = '';
+    els.forEach((el) => (el.style.opacity = ''));
+    activate(null);
+  });
+
+  // Vista de lista
+  const btn = document.getElementById('view-btn')!;
+  btn.addEventListener('click', () => {
+    const on = document.body.classList.toggle('list');
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? 'Ver nombre' : 'Ver lista';
+    activate(null);
+  });
+</script>

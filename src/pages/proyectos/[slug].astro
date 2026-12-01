@@ -1,121 +1,108 @@
 ---
-import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Glyphs from '../../components/Glyphs.astro';
+import { projects, categories, catName } from '../../lib/data';
+import { render } from 'astro:content';
 
 export async function getStaticPaths() {
-  const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
-    (a, b) => a.data.order - b.data.order || b.data.year - a.data.year,
-  );
-  return projects.map((project, i) => ({
-    params: { slug: project.id },
-    props: { project, next: projects[(i + 1) % projects.length] },
-  }));
+  const all = await projects();
+  return all.map((p, i) => ({ params: { slug: p.id }, props: { p, next: all[(i + 1) % all.length] } }));
 }
+const { p, next } = Astro.props;
+const d = p.data;
+const { Content } = await render(p);
+const cats = await categories();
+const main = cats.find((c) => c.key === d.categories[0])!;
+const nextCat = cats.find((c) => c.key === next.data.categories[0])!;
 
-const { project, next } = Astro.props;
-const p = project.data;
-const { Content } = await render(project);
-
-// Convierte un link normal de YouTube o Vimeo en uno que se puede incrustar.
-function toEmbed(url?: string) {
-  if (!url) return undefined;
-  const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/);
-  if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0`;
-  const vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/);
-  if (vm) return `https://player.vimeo.com/video/${vm[1]}${vm[2] ? `?h=${vm[2]}` : ''}`;
-  return undefined;
+// Convierte un link de YouTube o Vimeo en su versión para incrustar
+function embed(url?: string) {
+  if (!url) return null;
+  const yt = url.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
+  if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0`;
+  const vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vm) return `https://player.vimeo.com/video/${vm[1]}?autoplay=1`;
+  return null;
 }
-const embed = toEmbed(p.video);
+const video = embed(d.video);
 ---
 
-<Base title={p.title} description={p.summary} image={p.cover}>
-  <article style={`--accent:${p.accent}`}>
-    <header class="head wrap">
-      <a href="/#trabajo" class="back mono">← Todo el trabajo</a>
-      <h1 transition:name={`title-${project.id}`}>{p.title}</h1>
-      <dl class="facts mono">
-        <div><dt>Cliente</dt><dd>{p.client ?? 'Proyecto personal'}</dd></div>
-        <div><dt>Año</dt><dd>{p.year}</dd></div>
-        <div><dt>Rol</dt><dd>{p.role}</dd></div>
-        {p.tags.length > 0 && <div><dt>Disciplinas</dt><dd>{p.tags.join(', ')}</dd></div>}
-      </dl>
-    </header>
+<Base title={d.title} description={d.summary} image={d.cover}>
+  <article class="wrap">
+    <a href={`/categoria/${main.key}/`} class="mono ul">← {main.name}</a>
+    <div class="head">
+      <Glyphs letters={main.letters} scale="clamp(0.16px, 0.024vw, 0.32px)" morph={false} />
+      <div class="head-t">
+        <p class="mono red" style="margin:0 0 10px">{d.categories.map(catName).join(' · ')}</p>
+        <h1 class="disp h1" data-split>{d.title}</h1>
+      </div>
+    </div>
+    <dl class="meta">
+      <div><dt class="mono">Cliente</dt><dd>{d.client || 'Personal'}</dd></div>
+      <div><dt class="mono">Mi rol</dt><dd>{d.role}</dd></div>
+      <div><dt class="mono">Año</dt><dd>{d.year}</dd></div>
+    </dl>
 
-    <div class="hero-media wrap">
-      {
-        embed ? (
-          <div class="frame">
-            <img src={p.cover} alt="" transition:name={`cover-${project.id}`} class="poster" />
-            <iframe
-              src={embed}
-              title={`Video de ${p.title}`}
-              loading="lazy"
-              allow="autoplay; fullscreen; picture-in-picture"
-              allowfullscreen
-            />
-          </div>
-        ) : (
-          <div class="frame">
-            <img src={p.cover} alt={p.title} transition:name={`cover-${project.id}`} />
-          </div>
-        )
-      }
+    <div class="hero" style={`view-transition-name:vt-cover-${p.id}`} id="hero">
+      <img src={d.cover} alt={`Portada de ${d.title}`} />
+      {video && <button class="pill red big spring play" id="play" data-src={video}>▶ Ver pieza</button>}
     </div>
 
-    <section class="body wrap">
-      <p class="lede">{p.summary}</p>
+    <div class="sec two" data-reveal>
+      <p class="big-say">{d.summary}</p>
       <div class="prose"><Content /></div>
-    </section>
+    </div>
 
     {
-      p.process.length > 0 && (
-        <section class="process wrap" data-process>
-          <h2>Proceso</h2>
-          <div class="steps" role="tablist" aria-label="Etapas del proceso">
-            {p.process.map((step, i) => (
-              <button
-                role="tab"
-                class="mono"
-                aria-selected={i === 0 ? 'true' : 'false'}
-                data-step={i}
-              >
-                <span>{String(i + 1).padStart(2, '0')}</span> {step.label}
-              </button>
-            ))}
-          </div>
-          <div class="stage">
-            {p.process.map((step, i) => (
-              <figure class:list={['shot', { active: i === 0 }]} data-shot={i}>
-                <img src={step.image} alt={`${p.title}: ${step.label}`} loading="lazy" />
-                {step.note && <figcaption>{step.note}</figcaption>}
-              </figure>
-            ))}
-          </div>
-          <p class="hint mono">Usa ← → para recorrer las etapas</p>
-        </section>
+      d.lottie && (
+        <div class="sec" data-reveal>
+          <p class="mono" style="margin:0 0 18px">En movimiento</p>
+          <div class="lottie" data-lottie={d.lottie} />
+        </div>
       )
     }
 
     {
-      p.gallery.length > 0 && (
-        <section class="gallery wrap">
-          {p.gallery.map((src) => (
-            <img src={src} alt="" loading="lazy" />
+      d.process.length > 0 && (
+        <section class="sec" data-reveal>
+          <p class="mono" style="margin:0 0 18px">Proceso</p>
+          <div class="tabs" role="tablist" aria-label="Etapas del proceso">
+            {d.process.map((s, i) => (
+              <button class="pill spring" role="tab" id={`tab-${i}`} aria-controls={`step-${i}`} aria-selected={i === 0 ? 'true' : 'false'} aria-pressed={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+                {String(i + 1).padStart(2, '0')} {s.label}
+              </button>
+            ))}
+          </div>
+          {d.process.map((s, i) => (
+            <div class="step" role="tabpanel" id={`step-${i}`} aria-labelledby={`tab-${i}`} hidden={i !== 0}>
+              <img src={s.image} alt={s.label} loading="lazy" />
+              <div>
+                <p class="big-say" style="font-size:34px">{s.label}</p>
+                {s.note && <p class="prose">{s.note}</p>}
+              </div>
+            </div>
           ))}
         </section>
       )
     }
 
     {
-      p.credits.length > 0 && (
-        <section class="credits wrap">
-          <h2>Créditos</h2>
-          <dl class="mono">
-            {p.credits.map((c) => (
-              <div>
-                <dt>{c.role}</dt>
-                <dd>{c.name}</dd>
-              </div>
+      d.gallery.length > 0 && (
+        <section class="sec gal">
+          {d.gallery.map((src) => (
+            <img src={src} alt="" loading="lazy" data-reveal class="lift" />
+          ))}
+        </section>
+      )
+    }
+
+    {
+      d.credits.length > 0 && (
+        <section class="sec" data-reveal>
+          <p class="mono" style="margin:0 0 14px">Créditos</p>
+          <dl class="meta" style="border:0;margin:0;padding:0">
+            {d.credits.map((c) => (
+              <div><dt>{c.role}</dt><dd>{c.name}</dd></div>
             ))}
           </dl>
         </section>
@@ -123,10 +110,13 @@ const embed = toEmbed(p.video);
     }
 
     {
-      next && next.id !== project.id && (
-        <a href={`/proyectos/${next.id}/`} class="next wrap" style={`--next:${next.data.accent}`}>
-          <span class="mono">Siguiente proyecto</span>
-          <span class="next-title">{next.data.title} →</span>
+      next.id !== p.id && (
+        <a href={`/proyectos/${next.id}/`} class="next lift">
+          <Glyphs letters={nextCat.letters} scale="clamp(0.12px, 0.018vw, 0.24px)" morph={false} pop={false} />
+          <span>
+            <span class="mono mute" style="display:block">Siguiente · {nextCat.label}</span>
+            <span class="t">{next.data.title} →</span>
+          </span>
         </a>
       )
     }
@@ -134,212 +124,50 @@ const embed = toEmbed(p.video);
 </Base>
 
 <script>
-  function initProcess() {
-    document.querySelectorAll<HTMLElement>('[data-process]').forEach((root) => {
-      const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-step]')];
-      const shots = [...root.querySelectorAll<HTMLElement>('[data-shot]')];
-      let current = 0;
-      const show = (i: number) => {
-        current = (i + tabs.length) % tabs.length;
-        tabs.forEach((t, j) => t.setAttribute('aria-selected', String(j === current)));
-        shots.forEach((s, j) => s.classList.toggle('active', j === current));
-      };
-      tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
-      root.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight') show(current + 1);
-        if (e.key === 'ArrowLeft') show(current - 1);
-      });
+  // Pestañas del proceso con teclado (flechas izquierda/derecha)
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+  const pick = (i: number) =>
+    tabs.forEach((t, k) => {
+      const on = k === i;
+      t.setAttribute('aria-selected', String(on));
+      t.setAttribute('aria-pressed', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(`step-${k}`)!.hidden = !on;
+      if (on) t.focus({ preventScroll: true });
     });
-  }
-  document.addEventListener('astro:page-load', initProcess);
-</script>
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(i));
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') pick((i + 1) % tabs.length);
+      if (e.key === 'ArrowLeft') pick((i - 1 + tabs.length) % tabs.length);
+    });
+  });
 
-<style>
-  .head {
-    padding-top: 2.5rem;
+  // El video se carga solo al pedirlo, para no pesar en la primera visita
+  const play = document.getElementById('play');
+  play?.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = play.dataset.src!;
+    f.allow = 'autoplay; fullscreen; picture-in-picture';
+    f.allowFullscreen = true;
+    f.title = 'Video del proyecto';
+    document.getElementById('hero')!.replaceChildren(f);
+  });
+
+  // Lottie: se carga solo si el proyecto tiene una animación y cuando entra en pantalla
+  const box = document.querySelector<HTMLElement>('[data-lottie]');
+  if (box) {
+    new IntersectionObserver(async ([e], io) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const { default: lottie } = await import('lottie-web/build/player/lottie_light');
+      lottie.loadAnimation({
+        container: box,
+        renderer: 'svg',
+        loop: true,
+        autoplay: !matchMedia('(prefers-reduced-motion: reduce)').matches,
+        path: box.dataset.lottie,
+      });
+    }, { rootMargin: '200px' }).observe(box);
   }
-  .back {
-    text-decoration: none;
-    color: var(--muted);
-  }
-  .back:hover {
-    color: var(--accent);
-  }
-  h1 {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(2.8rem, 9vw, 8rem);
-    line-height: 0.92;
-    letter-spacing: -0.03em;
-    margin: 1.5rem 0 2rem;
-    max-width: 14ch;
-  }
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 1rem;
-    border-top: 1.5px solid var(--ink);
-    padding-top: 1rem;
-    margin: 0 0 2.5rem;
-  }
-  dt {
-    color: var(--muted);
-  }
-  dd {
-    margin: 0.2rem 0 0;
-    text-transform: none;
-    font-family: var(--body);
-    font-size: 0.95rem;
-  }
-  .frame {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    border-radius: var(--radius);
-    overflow: hidden;
-    background: var(--accent);
-  }
-  .frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .frame iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-  .body {
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: 3rem;
-    margin-top: 4rem;
-  }
-  .lede {
-    font-family: var(--display);
-    font-size: clamp(1.4rem, 2.6vw, 2.1rem);
-    line-height: 1.2;
-    margin: 0;
-  }
-  .prose :global(p:first-child) {
-    margin-top: 0;
-  }
-  .prose {
-    max-width: 62ch;
-  }
-  h2 {
-    font-family: var(--display);
-    font-weight: 650;
-    font-size: clamp(1.5rem, 2.8vw, 2.2rem);
-    margin: 0 0 1.25rem;
-  }
-  .process {
-    margin-top: 6rem;
-  }
-  .steps {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1.25rem;
-  }
-  .steps button {
-    border: 1.5px solid var(--ink);
-    background: transparent;
-    color: var(--ink);
-    border-radius: 999px;
-    padding: 0.5rem 0.9rem;
-    cursor: pointer;
-    transition: background 0.2s, color 0.2s, transform 0.3s var(--spring);
-  }
-  .steps button span {
-    opacity: 0.5;
-  }
-  .steps button[aria-selected='true'] {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-    transform: translateY(-2px);
-  }
-  .stage {
-    display: grid;
-    border-radius: var(--radius);
-    overflow: hidden;
-    background: #e8e2d4;
-  }
-  .shot {
-    grid-area: 1 / 1;
-    margin: 0;
-    opacity: 0;
-    transform: scale(0.98);
-    transition: opacity 0.4s, transform 0.6s var(--spring);
-    pointer-events: none;
-  }
-  .shot.active {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-  .shot img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-  }
-  figcaption {
-    padding: 0.9rem 1.1rem;
-    color: var(--muted);
-  }
-  .hint {
-    color: var(--muted);
-  }
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    margin-top: 6rem;
-  }
-  .gallery img {
-    width: 100%;
-    border-radius: var(--radius);
-  }
-  .gallery img:nth-child(3n + 1) {
-    grid-column: 1 / -1;
-  }
-  .credits {
-    margin-top: 6rem;
-  }
-  .credits dl {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
-    margin: 0;
-  }
-  .next {
-    display: block;
-    margin-top: 8rem;
-    padding-block: 3rem;
-    text-decoration: none;
-    border-top: 1.5px solid var(--ink);
-  }
-  .next-title {
-    display: block;
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(2.2rem, 7vw, 6rem);
-    line-height: 1;
-    letter-spacing: -0.03em;
-    transition: color 0.3s, transform 0.5s var(--spring);
-  }
-  .next:hover .next-title {
-    color: var(--next);
-    transform: translateX(1rem);
-  }
-  @media (max-width: 760px) {
-    .body {
-      grid-template-columns: 1fr;
-    }
-    .gallery {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
+</script>

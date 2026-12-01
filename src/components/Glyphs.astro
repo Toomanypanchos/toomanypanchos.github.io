@@ -1,0 +1,33 @@
+---
+// Dibuja las letras de una categoría en su composición original (misma posición relativa que en el nombre).
+// Cada letra lleva view-transition-name para transformarse desde la portada.
+import { LETTERS } from '../lib/data';
+
+interface Props {
+  letters: number[];
+  scale?: string; // unidad CSS por píxel del dibujo original
+  morph?: boolean;
+  pop?: boolean;
+}
+const { letters, scale, morph = false, pop = true } = Astro.props;
+const L = letters.map((i) => ({ i, ...LETTERS[i] }));
+const x0 = Math.min(...L.map((l) => l.x)), y0 = Math.min(...L.map((l) => l.y));
+const x1 = Math.max(...L.map((l) => l.x + l.w)), y1 = Math.max(...L.map((l) => l.y + l.h));
+---
+
+<div
+  class:list={['glyphs', { pop }]}
+  aria-hidden="true"
+  style={`${scale ? `--u:${scale};` : ''}width:calc(var(--u) * ${(x1 - x0).toFixed(1)});height:calc(var(--u) * ${(y1 - y0).toFixed(1)})`}
+>
+  {
+    L.map((l, k) => (
+      <svg
+        viewBox={`0 0 ${l.w} ${l.h}`}
+        style={`left:calc(var(--u) * ${(l.x - x0).toFixed(1)});top:calc(var(--u) * ${(l.y - y0).toFixed(1)});width:calc(var(--u) * ${l.w});height:calc(var(--u) * ${l.h});animation-delay:${(k * 0.08).toFixed(2)}s;${morph ? `view-transition-name:vt-l${l.i}` : ''}`}
+      >
+        <path d={l.d} fill-rule="evenodd" />
+      </svg>
+    ))
+  }
+</div>

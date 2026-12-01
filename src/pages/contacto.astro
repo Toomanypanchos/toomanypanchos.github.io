@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+
+<Base title="Contacto" description={`Escríbeme a ${site.email}`}>
+  <section class="wrap" style="padding-top:clamp(12px,3vw,40px)">
+    <p class="mono red" style="margin:0 0 14px">Contacto</p>
+    <h1 class="disp" data-split style="font-size:clamp(56px,10vw,160px);line-height:.86">Cuéntame qué hay que animar.</h1>
+    <div class="two" style="margin-top:clamp(32px,5vw,64px)">
+      <div>
+        <p class="lede" style="margin:0">Respondo en menos de dos días hábiles. Si ya tienes fecha o presupuesto, inclúyelos: me ayuda a decirte rápido si llego.</p>
+        <p style="margin:28px 0 0;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="pill red big spring" id="copy" data-email={site.email}>{site.email}</button>
+          <a class="pill big spring" href={`mailto:${site.email}`}>Abrir correo ↗</a>
+        </p>
+        <p class="mute" style="margin:12px 0 0;font-size:14px" id="copy-hint" aria-live="polite">Un clic copia el correo.</p>
+      </div>
+      <div class="prose">
+        <p class="mono" style="margin:0 0 14px">También en</p>
+        <p style="margin:0"><a href={site.linkedin} class="ul">LinkedIn ↗</a></p>
+        {site.reel && <p><a href={site.reel} class="ul">Reel ↗</a></p>}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const b = document.getElementById('copy')!, hint = document.getElementById('copy-hint')!;
+  let t: number | undefined;
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.email!); } catch { location.href = `mailto:${b.dataset.email}`; return; }
+    b.textContent = 'Copiado. Te leo.';
+    hint.textContent = 'Pégalo en tu correo.';
+    clearTimeout(t);
+    t = window.setTimeout(() => { b.textContent = b.dataset.email!; hint.textContent = 'Un clic copia el correo.'; }, 2200);
+  });
+</script>

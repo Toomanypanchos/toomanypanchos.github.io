@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Glyphs from '../../components/Glyphs.astro';
+import { categories, catName } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const cats = await categories();
+  return cats.map((c) => ({ params: { key: c.key }, props: { key: c.key } }));
+}
+const cats = await categories();
+const cur = cats.find((c) => c.key === Astro.props.key)!;
+const count = `${cur.items.length} ${cur.items.length === 1 ? 'proyecto' : 'proyectos'}`;
+---
+
+<Base title={cur.name} description={cur.blurb} image={cur.cover || undefined}>
+  <section class="wrap">
+    <a href="/" class="mono ul">← Volver al nombre</a>
+    <div class="head">
+      <Glyphs letters={cur.letters} />
+      <div class="head-t">
+        <p class="mono red" style="margin:0 0 10px">Categoría {cur.n} · {count}</p>
+        <h1 class="disp h1" data-split style="view-transition-name:vt-title">{cur.name}</h1>
+        <p class="lede">{cur.blurb}</p>
+      </div>
+    </div>
+
+    <nav class="chips" aria-label="Categorías">
+      {
+        cats.map((c) => (
+          <a href={`/categoria/${c.key}/`} class="pill spring" aria-current={c.key === cur.key ? 'page' : undefined}>
+            <b>{c.label}</b>
+            {c.name} <small>{c.items.length}</small>
+          </a>
+        ))
+      }
+    </nav>
+
+    {
+      cur.items.length ? (
+        <div class="grid">
+          {cur.items.map((p) => (
+            <a href={`/proyectos/${p.id}/`} class="card lift" data-reveal>
+              <div class="cv" style={`view-transition-name:vt-cover-${p.id}`}>
+                <img src={p.data.cover} alt="" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-t">
+                <span>{p.data.title}</span>
+                <span class="mono">{p.data.year}</span>
+              </div>
+              <p>{p.data.summary}</p>
+              <div class="tags">
+                {p.data.categories.map((k) => (
+                  <span class:list={['tag', { on: k === cur.key }]}>{catName(k)}</span>
+                ))}
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p class="empty" style="margin-top:40px">Todavía no hay proyectos en esta categoría. Pronto.</p>
+      )
+    }
+  </section>
+</Base>

@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Glyphs from '../components/Glyphs.astro';
+import site from '../data/site.json';
+import { categories } from '../lib/data';
+const cats = await categories();
+const tones = [
+  ['#e53333', '#f4ece0'],
+  ['#1b1820', '#f4ece0'],
+  ['#fbf6ee', '#1b1820'],
+  ['#f2c9b0', '#1b1820'],
+];
+---
+
+<Base title="Sobre mí" description={site.about} image={site.portrait || undefined}>
+  <section class="wrap two" style="align-items:center;padding-top:clamp(12px,3vw,40px)">
+    <div style="flex:1 1 520px">
+      <p class="mono red" style="margin:0 0 14px">Sobre mí</p>
+      <h1 class="disp h1" data-split>Dibujo, diseño y hago que se muevan.</h1>
+      <p class="lede">{site.about}</p>
+    </div>
+    <div class="portrait lift">
+      {site.portrait ? <img src={site.portrait} alt={`Retrato de ${site.name}`} /> : <span class="mono">Retrato</span>}
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <p class="mono" style="margin:0 0 22px">Lo que hago · una categoría por grupo de letras</p>
+    <div class="cards4">
+      {
+        cats.map((c, i) => (
+          <a href={`/categoria/${c.key}/`} class="svc lift" data-reveal style={`background:${tones[i % 4][0]};color:${tones[i % 4][1]}`}>
+            <span style="display:flex;justify-content:space-between;align-items:flex-start">
+              <span class="mono" style="opacity:.75">{c.n}</span>
+              <Glyphs letters={c.letters} scale="0.11px" morph={false} pop={false} />
+            </span>
+            <h3>{c.name}</h3>
+            <p>{c.blurb}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap sec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px" data-reveal>
+    <div>
+      <p class="mono" style="margin:0 0 16px">Formación</p>
+      <ul class="list">
+        {site.education.map((e) => <li><strong>{e.title}</strong> · {e.school} <span class="mute">{e.years}</span></li>)}
+      </ul>
+    </div>
+    <div>
+      <p class="mono" style="margin:0 0 16px">Idiomas</p>
+      <ul class="list">{site.languages.map((l) => <li>{l}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="wrap sec" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+    <p class="disp" style="font-size:clamp(40px,6vw,84px)">¿Tienes algo que necesita moverse?</p>
+    <a href="/contacto/" class="pill red big spring">Escríbeme →</a>
+  </section>
+</Base>

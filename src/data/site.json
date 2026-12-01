@@ -1,10 +1,28 @@
 {
   "name": "Pancho Cabrera",
-  "role": "Motion design y animación 2D",
+  "role": "Diseñador, ilustrador y animador 2D.",
   "intro": "Animo personajes, ideas y marcas en 2D. Me interesa que cada movimiento tenga una razón de ser.",
-  "about": "Soy diseñador (Universidad de Chile) e ilustrador (Duoc UC), y trabajo desde Santiago en motion graphics y animación de personajes. Este texto es provisorio: edítalo desde el panel.",
+  "about": "Soy Pancho. Estudié diseño en la Universidad de Chile e ilustración en Duoc UC, y trabajo en el cruce de las dos: personajes que actúan, piezas de marca que se mueven con intención y styleframes que ya saben cómo van a animarse.",
   "email": "buenosdiaspancho@gmail.com",
   "linkedin": "https://www.linkedin.com/in/toomanypanchos",
   "reel": "",
-  "available": true
+  "available": true,
+  "portrait": "",
+  "education": [
+    {
+      "title": "Diseño",
+      "school": "Universidad de Chile",
+      "years": "2018 — 2024"
+    },
+    {
+      "title": "Ilustración",
+      "school": "Duoc UC",
+      "years": "2016 — 2019"
+    }
+  ],
+  "languages": [
+    "Español nativo",
+    "Inglés avanzado",
+    "Italiano intermedio"
+  ]
 }

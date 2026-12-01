@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Glyphs from '../components/Glyphs.astro';
+---
+
+<Base title="Página no encontrada">
+  <section class="wrap" style="display:flex;gap:clamp(24px,5vw,72px);align-items:center;flex-wrap:wrap;padding-top:clamp(24px,6vw,80px)">
+    <div class="fall"><Glyphs letters={[5]} morph={false} /></div>
+    <div style="flex:1 1 360px">
+      <p class="mono red" style="margin:0 0 14px">Error 404</p>
+      <h1 class="disp h1" data-split>Esta letra se cayó.</h1>
+      <p class="lede">La página que buscas no existe o cambió de lugar.</p>
+      <p style="margin-top:28px"><a href="/" class="pill dark big spring">Volver al nombre</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .fall { animation: fall 1.4s cubic-bezier(0.5, 0, 0.75, 0) 0.3s both; transform-origin: 20% 100%; }
+  @keyframes fall {
+    0% { rotate: 0deg; }
+    60% { rotate: 24deg; }
+    75% { rotate: 17deg; }
+    100% { rotate: 21deg; }
+  }
+</style>

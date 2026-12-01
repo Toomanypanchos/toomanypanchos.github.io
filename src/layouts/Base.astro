@@ -1,5 +1,4 @@
 ---
-import { ClientRouter } from 'astro:transitions';
 import site from '../data/site.json';
 import '../styles/global.css';
 
@@ -7,11 +6,13 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  home?: boolean;
 }
 
-const { title, description = site.intro, image } = Astro.props;
+const { title, description = site.intro, image, home = false } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
 const ogImage = image ? new URL(image, Astro.site).href : undefined;
+const path = Astro.url.pathname;
 ---
 
 <!doctype html>
@@ -25,89 +26,52 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
     <meta property="og:description" content={description} />
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-motion")</script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     />
-    <ClientRouter />
   </head>
-  <body>
-    <header class="topbar wrap">
-      <a href="/" class="brand">{site.name}</a>
-      <nav class="mono">
-        <a href="/#trabajo">Trabajo</a>
-        <a href="/#sobre-mi">Sobre mí</a>
-        <a href={`mailto:${site.email}`} class="cta">Escríbeme</a>
+  <body class={home ? 'is-home' : ''}>
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <header class="top wrap">
+      {
+        home ? (
+          <p class="mono avail">
+            <span class="dot" style={site.available ? '' : 'background:#9a8f80'} />
+            {site.available ? 'Disponible' : 'Con agenda completa'}
+            <span class="hide-sm"> · Santiago de Chile</span>
+          </p>
+        ) : (
+          <a href="/" class="brand">
+            <svg viewBox="0 0 252.2 414.6" width="16" height="26" aria-hidden="true"><path d="M140.1 414.6 L97.3 223.0 L252.2 212.7 L249.1 0.0 L0.0 11.7 L34.4 414.6 L140.1 414.6 Z M93.8 145.8 L199.6 129.1 L206.8 162.7 L93.8 179.3 L93.8 145.8 Z" fill="currentColor" fill-rule="evenodd" /></svg>
+            {site.name}
+          </a>
+        )
+      }
+      <nav class="nav" aria-label="Principal">
+        <a href="/sobre-mi/" class="ul hide-sm" aria-current={path.startsWith('/sobre-mi') ? 'page' : undefined}>Sobre mí</a>
+        {site.reel && <a href={site.reel} class="ul hide-sm">Reel</a>}
+        <slot name="nav" />
+        <a href="/contacto/" class="pill dark spring" aria-current={path.startsWith('/contacto') ? 'page' : undefined}>Contacto</a>
       </nav>
     </header>
-    <main>
-      <slot />
-    </main>
-    <footer class="foot wrap mono">
-      <span>© {new Date().getFullYear()} {site.name}</span>
-      <span>
-        <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-        · <a href={`mailto:${site.email}`}>{site.email}</a>
-      </span>
-    </footer>
+    <main id="main"><slot /></main>
+    {
+      !home && (
+        <footer class="foot wrap">
+          <span>© {new Date().getFullYear()} {site.name} · Santiago de Chile</span>
+          <span>
+            <a href={`mailto:${site.email}`} class="ul">{site.email}</a> · <a href={site.linkedin} class="ul">LinkedIn</a>
+          </span>
+        </footer>
+      )
+    }
+    <script>
+      import '../scripts/motion';
+    </script>
   </body>
 </html>
-
-<style>
-  .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-block: 1.25rem;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: color-mix(in srgb, var(--paper) 88%, transparent);
-    backdrop-filter: blur(8px);
-  }
-  .brand {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 1.1rem;
-    text-decoration: none;
-  }
-  nav {
-    display: flex;
-    gap: 1.4rem;
-    align-items: center;
-  }
-  nav a {
-    text-decoration: none;
-  }
-  nav a:hover {
-    color: var(--accent);
-  }
-  .cta {
-    border: 1.5px solid var(--ink);
-    border-radius: 999px;
-    padding: 0.45rem 0.9rem;
-    transition: background 0.2s, color 0.2s;
-  }
-  .cta:hover {
-    background: var(--ink);
-    color: var(--paper) !important;
-  }
-  .foot {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    padding-block: 3rem 2rem;
-    color: var(--muted);
-    border-top: 1px solid var(--line);
-    margin-top: 6rem;
-  }
-  @media (max-width: 640px) {
-    nav a:not(.cta) {
-      display: none;
-    }
-  }
-</style>

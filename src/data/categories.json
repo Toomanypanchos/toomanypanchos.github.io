@@ -1,0 +1,73 @@
+{
+  "categories": [
+    {
+      "key": "pa",
+      "letters": [
+        0,
+        1
+      ],
+      "name": "Diseño 3D",
+      "blurb": "Objetos, estructuras y piezas para impresión 3D."
+    },
+    {
+      "key": "n",
+      "letters": [
+        2
+      ],
+      "name": "Animación 2D",
+      "blurb": "Acting, timing y animación cuadro a cuadro."
+    },
+    {
+      "key": "ch",
+      "letters": [
+        3,
+        4
+      ],
+      "name": "Personajes",
+      "blurb": "Diseño y desarrollo de personajes, de la idea al model sheet."
+    },
+    {
+      "key": "o",
+      "letters": [
+        5
+      ],
+      "name": "Motion graphics",
+      "blurb": "Piezas en movimiento para marcas, campañas y redes."
+    },
+    {
+      "key": "ca",
+      "letters": [
+        6,
+        7
+      ],
+      "name": "Ilustración",
+      "blurb": "Imágenes fijas, styleframes y encargos editoriales."
+    },
+    {
+      "key": "br",
+      "letters": [
+        8,
+        9
+      ],
+      "name": "Branding",
+      "blurb": "Identidades y sistemas visuales que también se mueven."
+    },
+    {
+      "key": "er",
+      "letters": [
+        10,
+        11
+      ],
+      "name": "Visualización de datos",
+      "blurb": "Datos convertidos en piezas que se entienden."
+    },
+    {
+      "key": "a",
+      "letters": [
+        12
+      ],
+      "name": "Experimentos",
+      "blurb": "Proyectos personales, pruebas y cosas a medio camino."
+    }
+  ]
+}
