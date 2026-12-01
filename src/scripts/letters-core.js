@@ -1,8 +1,10 @@
 // Núcleo compartido (sitio y lienzo): geometría real de cada letra.
 // solve() garantiza que ninguna letra entre en el perímetro de otra, incluso al crecer.
 // maskPath() entrega el contorno de una letra agrandado alrededor de su punto más grueso, para el zoom de salida.
-function makeLetterCore(L, M) {
-  M = M || 14; // separación mínima entre letras, en píxeles del dibujo (1320×910)
+function makeLetterCore(L, M, groups) {
+  M = M || 14;
+  const gOf = [];
+  groups.forEach((G, gi) => G.forEach((i) => (gOf[i] = gi))); // separación mínima entre letras, en píxeles del dibujo (1320×910)
   const parse = (d) => {
     const out = [];
     d.replace(/([MLZ])([^MLZ]*)/g, (_, c, n) => {
@@ -62,15 +64,17 @@ function makeLetterCore(L, M) {
   };
   // Separación de cada par en reposo: si en tu lettering ya están más juntas que M, se respeta esa distancia
   const ID = { x: 0, y: 0, s: 1 };
-  const rest = L.map((_, i) => L.map((__, j) => (i < j ? Math.min(M, gap(xf(i, ID), xf(j, ID))) : 0)));
+  const rest = L.map((_, i) => L.map((__, j) => (i < j && gOf[i] !== gOf[j] ? Math.min(M, gap(xf(i, ID), xf(j, ID))) : 0)));
 
-  function solve(T, active) {
+  // Cada grupo es un cuerpo rígido: si choca, se mueve entero. El grupo activo (ag) no se mueve.
+  function solve(T, ag) {
     const P = T.map((t, i) => xf(i, t)), Bx = P.map(box);
-    const upd = (i) => { P[i] = xf(i, T[i]); Bx[i] = box(P[i]); };
+    const moveG = (g, dx, dy) => groups[g].forEach((l) => { T[l].x += dx; T[l].y += dy; P[l] = xf(l, T[l]); Bx[l] = box(P[l]); });
     for (let it = 0; it < 200; it++) {
       let moved = false;
       for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
-        if (active.includes(i) && active.includes(j)) continue; // el grupo activo crece como una sola pieza
+        const gi = gOf[i], gj = gOf[j];
+        if (gi === gj) continue;
         const need = rest[i][j], a = Bx[i], b = Bx[j];
         if (a[2] + need < b[0] || b[2] + need < a[0] || a[3] + need < b[1] || b[3] + need < a[1]) continue;
         const g = gap(P[i], P[j]);
@@ -78,37 +82,63 @@ function makeLetterCore(L, M) {
         let dx = L[j].cx + T[j].x - (L[i].cx + T[i].x), dy = L[j].cy + T[j].y - (L[i].cy + T[i].y);
         const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;
         const step = g === 0 ? 20 : need - g + 2;
-        const ai = active.includes(i), aj = active.includes(j);
-        const wi = ai && !aj ? 0 : aj && !ai ? 1 : 0.5;
-        T[i].x -= dx * step * wi; T[i].y -= dy * step * wi;
-        T[j].x += dx * step * (1 - wi); T[j].y += dy * step * (1 - wi);
-        upd(i); upd(j); moved = true;
+        const wi = gi === ag ? 0 : gj === ag ? 1 : 0.5;
+        if (wi > 0) moveG(gi, -dx * step * wi, -dy * step * wi);
+        if (wi < 1) moveG(gj, dx * step * (1 - wi), dy * step * (1 - wi));
+        moved = true;
       }
       if (!moved) break;
     }
     return T;
   }
 
-  // Contorno de la letra i en coordenadas de pantalla, ampliado Z veces alrededor de su punto más grueso.
-  // t: estado actual de la letra; k: escala del dibujo; ox, oy: esquina del escenario en pantalla.
-  function maskPath(i, t, k, ox, oy, Z) {
-    const l = L[i], R = xf(i, t);
-    const f = [ox + k * (l.cx + (l.x + l.px - l.cx) * t.s + t.x), oy + k * (l.cy + (l.y + l.py - l.cy) * t.s + t.y)];
+  // Contorno exterior (envolvente convexa) de cada grupo: incluye agujeros y huecos entre letras
+  const hullOf = (pts) => {
+    pts = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = [];
+    for (const p of pts) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+    for (let i = pts.length - 1; i >= 0; i--) { const p = pts[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+    return lo.slice(0, -1).concat(up.slice(0, -1));
+  };
+  const hulls = groups.map((G) => hullOf(G.flatMap((i) => base[i].flatMap((r) => r.map((p) => [p[0], p[1], i])))));
+  const hullArea = hulls.map((h) => Math.abs(h.reduce((s, p, i) => { const q = h[(i + 1) % h.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2);
+  const at = (i, t, a, b) => [L[i].cx + (a - L[i].cx) * t.s + t.x, L[i].cy + (b - L[i].cy) * t.s + t.y];
+  // ¿Qué grupo está bajo el punto (coordenadas del dibujo)? Primero el relleno de una letra, luego el contorno del grupo.
+  function pick(px, py, T) {
+    for (let i = 0; i < L.length; i++) {
+      const t = T[i], q = [L[i].cx + (px - L[i].cx - t.x) / t.s, L[i].cy + (py - L[i].cy - t.y) / t.s];
+      if (inside(q, base[i])) return gOf[i];
+    }
+    let best = -1, area = Infinity;
+    hulls.forEach((h, g) => {
+      const H = h.map(([a, b, i]) => at(i, T[i], a, b));
+      if (hullArea[g] < area && inside([px, py], [H])) { best = g; area = hullArea[g]; }
+    });
+    return best;
+  }
+
+  // Contorno del grupo g en pantalla, ampliado Z veces alrededor del punto más grueso de su letra más gruesa.
+  // k: escala del dibujo; ox, oy: esquina del escenario en pantalla.
+  const focal = groups.map((G) => G.reduce((b, i) => (L[i].pr > L[b].pr ? i : b), G[0]));
+  function maskPath(g, T, k, ox, oy, Z) {
+    const fi = focal[g], l = L[fi], p0 = at(fi, T[fi], l.x + l.px, l.y + l.py);
+    const f = [ox + k * p0[0], oy + k * p0[1]];
     let s = '';
-    R.forEach((r) => {
+    groups[g].forEach((i) => xf(i, T[i]).forEach((r) => {
       r.forEach(([a, b], n) => {
         const X = f[0] + (ox + a * k - f[0]) * Z, Y = f[1] + (oy + b * k - f[1]) * Z;
         s += (n ? 'L' : 'M') + X.toFixed(1) + ' ' + Y.toFixed(1);
       });
       s += 'Z';
-    });
+    }));
     return { d: s, fx: f[0], fy: f[1] };
   }
-  // Ampliación necesaria para que la letra cubra toda la pantalla
-  function zoomMax(i, t, k, fx, fy, w, h) {
+  function zoomMax(g, T, k, fx, fy, w, h) {
+    const fi = focal[g];
     const far = Math.max(Math.hypot(fx, fy), Math.hypot(w - fx, fy), Math.hypot(fx, h - fy), Math.hypot(w - fx, h - fy));
-    return (far / (L[i].pr * t.s * k)) * 1.08;
+    return (far / (L[fi].pr * T[fi].s * k)) * 1.08;
   }
-  return { solve, maskPath, zoomMax };
+  return { solve, pick, maskPath, zoomMax };
 }
 export { makeLetterCore };
