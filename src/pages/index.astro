@@ -1,0 +1,267 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import site from '../data/site.json';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order || b.data.year - a.data.year,
+);
+
+const nameLetters = [...site.name.split(' ')[0]];
+---
+
+<Base>
+  <section class="hero wrap">
+    <p class="mono status">
+      {site.available && <span class="dot" />}
+      {site.available ? 'Disponible para proyectos freelance' : site.role}
+    </p>
+    <h1 aria-label={site.name}>
+      {
+        nameLetters.map((l, i) => (
+          <span class="letter" style={`--i:${i}`} aria-hidden="true">
+            {l}
+          </span>
+        ))
+      }
+    </h1>
+    <div class="hero-foot">
+      <p class="intro">{site.intro}</p>
+      <p class="mono role">{site.role}<br />Santiago, Chile</p>
+    </div>
+    {
+      site.reel && (
+        <a class="reel mono" href={site.reel} target="_blank" rel="noopener">
+          ▶ Ver reel
+        </a>
+      )
+    }
+  </section>
+
+  <section id="trabajo" class="work wrap">
+    <header class="section-head">
+      <h2>Trabajo seleccionado</h2>
+      <span class="mono">{String(projects.length).padStart(2, '0')} proyectos</span>
+    </header>
+    <div class="grid">
+      {projects.map((project, i) => <ProjectCard project={project} index={i} />)}
+    </div>
+  </section>
+
+  <section id="sobre-mi" class="about wrap">
+    <h2>Sobre mí</h2>
+    <div>
+      <p class="about-text">{site.about}</p>
+      <p class="links">
+        <a href={`mailto:${site.email}`} class="big-link">{site.email}</a>
+        <a href={site.linkedin} target="_blank" rel="noopener" class="mono">LinkedIn ↗</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Reproduce el loop de cada tarjeta al pasar el cursor; en pantallas táctiles, al quedar visible.
+  function initPreviews() {
+    const coarse = matchMedia('(pointer: coarse)').matches;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    document.querySelectorAll<HTMLElement>('[data-card]').forEach((card) => {
+      const video = card.querySelector<HTMLVideoElement>('[data-preview]');
+      if (!video) return;
+      const play = () => {
+        video.play().then(() => card.classList.add('is-playing')).catch(() => {});
+      };
+      const stop = () => {
+        card.classList.remove('is-playing');
+        video.pause();
+      };
+      if (coarse) {
+        new IntersectionObserver(
+          ([e]) => (e.intersectionRatio > 0.7 ? play() : stop()),
+          { threshold: [0, 0.7] },
+        ).observe(card);
+      } else {
+        card.addEventListener('mouseenter', play);
+        card.addEventListener('focus', play);
+        card.addEventListener('mouseleave', stop);
+        card.addEventListener('blur', stop);
+      }
+    });
+  }
+  document.addEventListener('astro:page-load', initPreviews);
+</script>
+
+<style>
+  .hero {
+    padding-top: clamp(3rem, 10vh, 7rem);
+    padding-bottom: clamp(3rem, 8vh, 6rem);
+  }
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2bb34a;
+    box-shadow: 0 0 0 0 #2bb34a88;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    70% {
+      box-shadow: 0 0 0 10px #2bb34a00;
+    }
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(5rem, 22vw, 20rem);
+    line-height: 0.82;
+    letter-spacing: -0.04em;
+    margin: 0;
+    display: flex;
+  }
+  /* Cada letra entra con rebote y responde al cursor con squash & stretch */
+  .letter {
+    display: inline-block;
+    transform-origin: 50% 100%;
+    opacity: 0;
+    transform: translateY(40%) scaleY(0.6);
+    animation: drop 0.9s var(--spring) forwards;
+    animation-delay: calc(0.06s * var(--i));
+    cursor: default;
+  }
+  @keyframes drop {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .letter:hover {
+    animation: squash 0.6s var(--spring);
+    color: var(--accent);
+    opacity: 1;
+  }
+  @keyframes squash {
+    0% {
+      transform: none;
+    }
+    25% {
+      transform: scale(1.18, 0.78);
+    }
+    55% {
+      transform: scale(0.9, 1.12) translateY(-12%);
+    }
+    100% {
+      transform: none;
+    }
+  }
+  .hero-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .intro {
+    font-family: var(--display);
+    font-size: clamp(1.3rem, 2.4vw, 2rem);
+    line-height: 1.2;
+    max-width: 30ch;
+    margin: 0;
+  }
+  .role {
+    color: var(--muted);
+    margin: 0;
+    text-align: right;
+  }
+  .reel {
+    display: inline-block;
+    margin-top: 2rem;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.8rem 1.2rem;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-top: 1.5px solid var(--ink);
+    padding-top: 1rem;
+    margin-bottom: 2rem;
+    gap: 1rem;
+  }
+  .section-head .mono {
+    white-space: nowrap;
+  }
+  h2 {
+    font-family: var(--display);
+    font-weight: 650;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    margin: 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3.5rem 2rem;
+  }
+  .grid :global(.featured) {
+    grid-column: 1 / -1;
+  }
+  .grid :global(.featured .media) {
+    aspect-ratio: 21 / 9;
+  }
+  @media (max-width: 760px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .grid :global(.featured .media) {
+      aspect-ratio: 16 / 10;
+    }
+  }
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    margin-top: 8rem;
+    border-top: 1.5px solid var(--ink);
+    padding-top: 1rem;
+  }
+  .about-text {
+    font-size: 1.25rem;
+    max-width: 60ch;
+    margin-top: 0;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: baseline;
+  }
+  .big-link {
+    font-family: var(--display);
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .big-link:hover {
+    color: var(--accent);
+  }
+  @media (max-width: 760px) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+    .role {
+      text-align: left;
+    }
+  }
+</style>

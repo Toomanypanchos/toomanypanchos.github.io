@@ -1,0 +1,113 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import site from '../data/site.json';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const { title, description = site.intro, image } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
+const ogImage = image ? new URL(image, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <ClientRouter />
+  </head>
+  <body>
+    <header class="topbar wrap">
+      <a href="/" class="brand">{site.name}</a>
+      <nav class="mono">
+        <a href="/#trabajo">Trabajo</a>
+        <a href="/#sobre-mi">Sobre mí</a>
+        <a href={`mailto:${site.email}`} class="cta">Escríbeme</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="foot wrap mono">
+      <span>© {new Date().getFullYear()} {site.name}</span>
+      <span>
+        <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        · <a href={`mailto:${site.email}`}>{site.email}</a>
+      </span>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 1.25rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  .brand {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+  }
+  nav {
+    display: flex;
+    gap: 1.4rem;
+    align-items: center;
+  }
+  nav a {
+    text-decoration: none;
+  }
+  nav a:hover {
+    color: var(--accent);
+  }
+  .cta {
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    padding: 0.45rem 0.9rem;
+    transition: background 0.2s, color 0.2s;
+  }
+  .cta:hover {
+    background: var(--ink);
+    color: var(--paper) !important;
+  }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-block: 3rem 2rem;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    margin-top: 6rem;
+  }
+  @media (max-width: 640px) {
+    nav a:not(.cta) {
+      display: none;
+    }
+  }
+</style>

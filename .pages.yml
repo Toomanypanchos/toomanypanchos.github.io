@@ -1,0 +1,137 @@
+media:
+  input: public/media
+  output: /media
+  categories: [image, video]
+  rename: safe
+
+content:
+  - name: proyectos
+    label: Proyectos
+    type: collection
+    path: src/content/projects
+    filename: '{primary}.md'
+    create:
+      label: Nuevo proyecto
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: year
+        label: Año
+        type: number
+        required: true
+      - name: client
+        label: Cliente
+        type: string
+        description: Déjalo vacío si es un proyecto personal.
+      - name: role
+        label: Tu rol
+        type: string
+        required: true
+        description: 'Ej: Animación de personajes, dirección de arte'
+      - name: summary
+        label: Resumen
+        type: text
+        required: true
+        description: Una o dos frases. Es lo que se lee en la tarjeta de la portada.
+      - name: tags
+        label: Etiquetas
+        type: string
+        list: true
+      - name: cover
+        label: Imagen de portada
+        type: image
+        required: true
+        description: Formato 16:9 recomendado, JPG o WebP de menos de 500 KB.
+      - name: accent
+        label: Color del proyecto
+        type: string
+        default: '#ff4d1f'
+        description: Color en hexadecimal. Tiñe la ficha del proyecto.
+      - name: preview
+        label: Loop de previsualización
+        type: file
+        options:
+          extensions: [mp4, webm]
+        description: Video MP4 mudo de 3 a 6 segundos y menos de 3 MB. Se reproduce al pasar el cursor por la tarjeta.
+      - name: video
+        label: Link del video completo
+        type: string
+        description: Link de YouTube o Vimeo.
+      - name: process
+        label: Proceso
+        type: object
+        list: true
+        description: 'Etapas del trabajo, en orden. Ej: Boceto, Styleframe, Animatic, Final.'
+        fields:
+          - name: label
+            label: Etapa
+            type: string
+          - name: image
+            label: Imagen
+            type: image
+          - name: note
+            label: Nota
+            type: text
+      - name: gallery
+        label: Galería
+        type: image
+        list: true
+      - name: credits
+        label: Créditos
+        type: object
+        list: true
+        fields:
+          - name: role
+            label: Rol
+            type: string
+          - name: name
+            label: Nombre
+            type: string
+      - name: order
+        label: Orden en la portada
+        type: number
+        default: 100
+        description: Los números más bajos aparecen primero.
+      - name: featured
+        label: Destacado
+        type: boolean
+        description: Muestra la tarjeta en tamaño grande.
+      - name: draft
+        label: Borrador
+        type: boolean
+        description: Si está marcado, el proyecto no se publica.
+      - name: body
+        label: Texto del proyecto
+        type: rich-text
+
+  - name: sitio
+    label: Datos del sitio
+    type: file
+    path: src/data/site.json
+    fields:
+      - name: name
+        label: Nombre
+        type: string
+      - name: role
+        label: Especialidad
+        type: string
+      - name: intro
+        label: Frase de portada
+        type: text
+      - name: about
+        label: Sobre mí
+        type: text
+      - name: email
+        label: Correo
+        type: string
+      - name: linkedin
+        label: LinkedIn
+        type: string
+      - name: reel
+        label: Link del reel
+        type: string
+      - name: available
+        label: Disponible para proyectos
+        type: boolean
