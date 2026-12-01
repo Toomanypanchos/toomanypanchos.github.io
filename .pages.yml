@@ -45,12 +45,11 @@ content:
           values:
             - { value: pa, label: 'Pa · Diseño 3D' }
             - { value: n, label: 'N · Animación 2D' }
-            - { value: ch, label: 'Ch · Personajes' }
-            - { value: o, label: 'O · Motion graphics' }
+            - { value: ch, label: 'Ch · Visualización de datos' }
+            - { value: o, label: 'O · Branding' }
             - { value: ca, label: 'Ca · Ilustración' }
-            - { value: br, label: 'Br · Branding' }
-            - { value: er, label: 'Er · Visualización de datos' }
-            - { value: a, label: 'A · Experimentos' }
+            - { value: brer, label: 'Brer · Motion graphics' }
+            - { value: a, label: 'A · UX/UI' }
       - name: cover
         label: Imagen de portada
         type: image

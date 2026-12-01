@@ -4,7 +4,7 @@ year: 2025
 client: Agencia de ejemplo
 role: Motion graphics y dirección de arte
 summary: Una pieza de motion para redes. Texto provisorio.
-categories: [o, br]
+categories: [o, brer]
 cover: /media/ejemplo-2-portada.svg
 process:
   - label: Styleframe

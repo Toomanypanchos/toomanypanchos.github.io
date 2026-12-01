@@ -70,6 +70,7 @@ function makeLetterCore(L, M) {
     for (let it = 0; it < 200; it++) {
       let moved = false;
       for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
+        if (active.includes(i) && active.includes(j)) continue; // el grupo activo crece como una sola pieza
         const need = rest[i][j], a = Bx[i], b = Bx[j];
         if (a[2] + need < b[0] || b[2] + need < a[0] || a[3] + need < b[1] || b[3] + need < a[1]) continue;
         const g = gap(P[i], P[j]);

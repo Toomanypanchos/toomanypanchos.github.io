@@ -107,7 +107,8 @@ const data = {
   let running = false, last = 0, layer = 0, t: number | undefined, lastTap = 0, leaving = false;
 
   const solved: { x: number; y: number; s: number }[][] = [];
-  const grow = (c: Cell, n: number) => (n > 1 ? 1.22 : 1.3) + Math.max(0, 1 - c.r / 180) * 0.35;
+  const grow = (c: Cell) => 1.3 + Math.max(0, 1 - c.r / 180) * 0.35;
+  const gScale = (G: Group) => (G.letters.length === 1 ? grow(C[G.letters[0]]) : 1.24 - 0.025 * (G.letters.length - 1));
 
   function retarget(origin: number | null) {
     const now = performance.now(), o = origin != null ? C[origin] : null, G = g !== null ? GR[g] : null;
@@ -117,14 +118,15 @@ const data = {
       const n = G.letters.length;
       C.forEach((c, j) => {
         if (G.letters.includes(j)) {
-          T[j].s = grow(c, n);
-          if (n > 1) { T[j].x = (c.cx - G.cx) * 0.14; T[j].y = (c.cy - G.cy) * 0.14; }
+          // El grupo escala como una pieza alrededor de su centro: sus letras conservan el encaje original
+          const gs = gScale(G);
+          T[j].s = gs; T[j].x = (c.cx - G.cx) * (gs - 1); T[j].y = (c.cy - G.cy) * (gs - 1);
         } else {
           let fmax = 0;
           G.letters.forEach((hi) => {
             const hc = C[hi], vx = c.cx - hc.cx, vy = c.cy - hc.cy, d = Math.hypot(vx, vy) || 1;
             const f = Math.exp(-Math.max(0, d - (hc.r + c.r) * 0.5) / 300);
-            const push = (((grow(hc, n) - 1) * hc.r * 2.1 + 16) * f) / Math.sqrt(n);
+            const push = (((gScale(G) - 1) * hc.r * 2.1 + 16) * f) / Math.sqrt(n);
             T[j].x += (vx / d) * push; T[j].y += (vy / d) * push; fmax = Math.max(fmax, f);
           });
           T[j].s = 1 - 0.1 * fmax;
@@ -230,8 +232,9 @@ const data = {
     ptr = { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k };
     if (g !== null && !calm && h !== null) {
       // Leve imán hacia el cursor, solo en la letra bajo él; es menor que el margen entre letras
-      const m = sim[h];
-      m.nx = m.bx + (ptr.x - C[h].cx) * 0.03; m.ny = m.by + (ptr.y - C[h].cy) * 0.03;
+      // Leve imán hacia el cursor: mueve al grupo entero por igual, así no se desarma
+      const G = GR[g], ox = (ptr.x - G.cx) * 0.03, oy = (ptr.y - G.cy) * 0.03;
+      G.letters.forEach((li) => { sim[li].nx = sim[li].bx + ox; sim[li].ny = sim[li].by + oy; });
       kick();
     }
   });

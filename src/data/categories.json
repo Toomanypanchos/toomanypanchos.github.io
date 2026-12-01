@@ -23,16 +23,16 @@
         3,
         4
       ],
-      "name": "Personajes",
-      "blurb": "Diseño y desarrollo de personajes, de la idea al model sheet."
+      "name": "Visualización de datos",
+      "blurb": "Datos convertidos en piezas que se entienden."
     },
     {
       "key": "o",
       "letters": [
         5
       ],
-      "name": "Motion graphics",
-      "blurb": "Piezas en movimiento para marcas, campañas y redes."
+      "name": "Branding",
+      "blurb": "Identidades y sistemas visuales que también se mueven."
     },
     {
       "key": "ca",
@@ -44,30 +44,23 @@
       "blurb": "Imágenes fijas, styleframes y encargos editoriales."
     },
     {
-      "key": "br",
+      "key": "brer",
       "letters": [
         8,
-        9
-      ],
-      "name": "Branding",
-      "blurb": "Identidades y sistemas visuales que también se mueven."
-    },
-    {
-      "key": "er",
-      "letters": [
+        9,
         10,
         11
       ],
-      "name": "Visualización de datos",
-      "blurb": "Datos convertidos en piezas que se entienden."
+      "name": "Motion graphics",
+      "blurb": "Piezas en movimiento para marcas, campañas y redes."
     },
     {
       "key": "a",
       "letters": [
         12
       ],
-      "name": "Experimentos",
-      "blurb": "Proyectos personales, pruebas y cosas a medio camino."
+      "name": "UX/UI",
+      "blurb": "Interfaces y experiencias digitales, del flujo al detalle."
     }
   ]
 }
