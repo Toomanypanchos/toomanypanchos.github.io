@@ -90,7 +90,8 @@ const data = {
     g.cx = g.letters.reduce((s, i) => s + C[i].cx, 0) / g.letters.length;
     g.cy = g.letters.reduce((s, i) => s + C[i].cy, 0) / g.letters.length;
   });
-  const core = makeLetterCore(C, 14, GR.map((g) => g.letters));
+  // Margen de 22 px entre grupos: deja espacio para el rebote sin que se toquen
+  const core = makeLetterCore(C, 22, GR.map((g) => g.letters));
 
   const stage = document.getElementById('stage')!;
   const inner = document.getElementById('stage-in')!;
@@ -105,7 +106,8 @@ const data = {
   let k = 1;
   new ResizeObserver(() => { k = stage.clientWidth / 1320; inner.style.setProperty('--k', k.toFixed(4)); }).observe(stage);
 
-  const sim = C.map(() => ({ bx: 0, by: 0, x: 0, y: 0, s: 1, vx: 0, vy: 0, vs: 0, tx: 0, ty: 0, ts: 1, nx: 0, ny: 0, ns: 1, at: 0 }));
+  // Un estado de resorte por grupo: desplazamiento de su centro (x, y) y escala (s)
+  const sim = GR.map(() => ({ bx: 0, by: 0, x: 0, y: 0, s: 1, vx: 0, vy: 0, vs: 0, tx: 0, ty: 0, ts: 1, nx: 0, ny: 0, ns: 1, at: 0, rot: 0 }));
   let g: number | null = null, pending: number | null = null, ptr: { x: number; y: number } | null = null;
   let running = false, last = 0, layer = 0, t: number | undefined, lastTap = 0, leaving = false;
   const solved: Tf[][] = [];
@@ -144,29 +146,55 @@ const data = {
 
   function retarget() {
     const now = performance.now(), G = g !== null ? GR[g] : null;
-    const T = G && !calm ? layout(g!) : C.map(() => ({ x: 0, y: 0, s: 1 }));
-    C.forEach((c, j) => {
-      const m = sim[j];
-      m.nx = m.bx = T[j].x; m.ny = m.by = T[j].y; m.ns = T[j].s;
-      // Cada grupo sale entero; la onda parte desde el centro del grupo activo
-      const H = GR[gOf[j]];
-      m.at = now + (G ? Math.hypot(H.cx - G.cx, H.cy - G.cy) : 0) / 6;
+    const T = G && !calm ? layout(g!) : null;
+    GR.forEach((H, hi) => {
+      const m = sim[hi], l = H.letters[0];
+      const s = T ? T[l].s : 1;
+      m.ns = s;
+      m.nx = m.bx = T ? T[l].x - (C[l].cx - H.cx) * (s - 1) : 0;
+      m.ny = m.by = T ? T[l].y - (C[l].cy - H.cy) * (s - 1) : 0;
+      // La onda sale desde el grupo activo y llega a los demás según su distancia
+      m.at = now + (G && hi !== g ? Math.hypot(H.cx - G.cx, H.cy - G.cy) / 3 : 0);
     });
     kick();
   }
   function kick() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
-  function tick(now: number) {
-    const dt = Math.min(0.032, (now - last) / 1000); last = now;
+
+  // Parámetros del efecto líquido
+  const FEEL = {
+    k: 90, d: 9, dRest: 13, // resorte de posición: d bajo = rebota más; al volver a reposo se amortigua más
+    ks: 80, ds: 11, // resorte de escala
+    stretch: 1 / 6000, stretchMax: 0.16, // estirar y aplastar según la velocidad
+    tilt: 1 / 250, tiltMax: 2.5, // inclinación en grados según la velocidad horizontal
+  };
+  function tick(nowT: number) {
+    const dt = Math.min(0.032, (nowT - last) / 1000); last = nowT;
     let moving = false;
-    sim.forEach((m, i) => {
-      if (now >= m.at) { m.tx = m.nx; m.ty = m.ny; m.ts = m.ns; }
-      const K = 110, Dp = 14, KS = 72, DS = 13;
-      m.vx += (K * (m.tx - m.x) - Dp * m.vx) * dt; m.x += m.vx * dt;
-      m.vy += (K * (m.ty - m.y) - Dp * m.vy) * dt; m.y += m.vy * dt;
-      m.vs += (KS * (m.ts - m.s) - DS * m.vs) * dt; m.s += m.vs * dt;
-      if (Math.abs(m.vx) + Math.abs(m.vy) + Math.abs(m.vs) * 100 > 0.02 || Math.abs(m.tx - m.x) + Math.abs(m.ty - m.y) > 0.05 || Math.abs(m.ts - m.s) > 0.0005 || now < m.at) moving = true;
-      els[i].style.transform = `translate(${m.x.toFixed(2)}px,${m.y.toFixed(2)}px) scale(${m.s.toFixed(4)})`;
-      els[i].style.zIndex = gOf[i] === g ? '3' : '1';
+    GR.forEach((H, hi) => {
+      const m = sim[hi];
+      if (nowT >= m.at) { m.tx = m.nx; m.ty = m.ny; m.ts = m.ns; }
+      const d = m.tx === 0 && m.ty === 0 ? FEEL.dRest : FEEL.d;
+      m.vx += (FEEL.k * (m.tx - m.x) - d * m.vx) * dt; m.x += m.vx * dt;
+      m.vy += (FEEL.k * (m.ty - m.y) - d * m.vy) * dt; m.y += m.vy * dt;
+      m.vs += (FEEL.ks * (m.ts - m.s) - FEEL.ds * m.vs) * dt; m.s += m.vs * dt;
+      if (Math.abs(m.vx) + Math.abs(m.vy) + Math.abs(m.vs) * 100 > 0.02 || Math.abs(m.tx - m.x) + Math.abs(m.ty - m.y) > 0.05 || Math.abs(m.ts - m.s) > 0.0005 || nowT < m.at) moving = true;
+      // Deformación del grupo completo: escala, estiramiento en la dirección del movimiento e inclinación
+      const sp = Math.hypot(m.vx, m.vy), e = Math.min(FEEL.stretchMax, sp * FEEL.stretch);
+      const ph = Math.atan2(m.vy, m.vx), cph = Math.cos(ph), sph = Math.sin(ph);
+      const rot = (Math.max(-FEEL.tiltMax, Math.min(FEEL.tiltMax, m.vx * FEEL.tilt)) * Math.PI) / 180;
+      const a1 = 1 + e, a2 = 1 - e * 0.7;
+      // E = R(ph) · diag(a1, a2) · R(-ph)
+      const e11 = a1 * cph * cph + a2 * sph * sph, e12 = (a1 - a2) * cph * sph, e22 = a1 * sph * sph + a2 * cph * cph;
+      const cr = Math.cos(rot), sr = Math.sin(rot);
+      // M = s · R(rot) · E
+      const M11 = m.s * (cr * e11 - sr * e12), M12 = m.s * (cr * e12 - sr * e22);
+      const M21 = m.s * (sr * e11 + cr * e12), M22 = m.s * (sr * e12 + cr * e22);
+      H.letters.forEach((i) => {
+        const rx = C[i].cx - H.cx, ry = C[i].cy - H.cy;
+        const dx = m.x + M11 * rx + M12 * ry - rx, dy = m.y + M21 * rx + M22 * ry - ry;
+        els[i].style.transform = `translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px) matrix(${M11.toFixed(4)},${M21.toFixed(4)},${M12.toFixed(4)},${M22.toFixed(4)},0,0)`;
+        els[i].style.zIndex = hi === g ? '3' : '1';
+      });
     });
     if (moving) requestAnimationFrame(tick); else running = false;
   }
@@ -195,7 +223,10 @@ const data = {
   const cancel = () => { pending = null; clearTimeout(t); };
 
   // Grupo bajo un punto de la pantalla, según dónde están las letras en este instante
-  const now = (): Tf[] => sim.map((m) => ({ x: m.x, y: m.y, s: m.s }));
+  const now = (): Tf[] => C.map((c, i) => {
+    const H = GR[gOf[i]], m = sim[gOf[i]];
+    return { s: m.s, x: m.x + (c.cx - H.cx) * (m.s - 1), y: m.y + (c.cy - H.cy) * (m.s - 1) };
+  });
   function groupAt(cx: number, cy: number) {
     const r = stage.getBoundingClientRect();
     return core.pick((cx - r.left) / k, (cy - r.top) / k, now());
@@ -208,15 +239,17 @@ const data = {
     const G = GR[gi], T = now();
     const r = stage.getBoundingClientRect(), W = innerWidth, H = innerHeight;
     const start = core.maskPath(gi, T, k, r.left, r.top, 1);
-    const Z = core.zoomMax(gi, T, k, start.fx, start.fy, W, H);
+    // El grupo viaja hacia el centro de la pantalla mientras crece
+    const Z = core.zoomMax(gi, T, k, W / 2, H / 2, W, H);
     const cover = Math.max(W / 1320, H / 910);
     const img = { x: r.left, y: r.top, w: 1320 * k, h: 910 * k };
     const end = { x: (W - 1320 * cover) / 2, y: (H - 910 * cover) / 2, w: 1320 * cover, h: 910 * cover };
     zoomImg.style.backgroundImage = zoom.style.backgroundImage = G.cover ? `url("${G.cover}")` : 'none';
     zoom.classList.add('on');
-    const p = { z: 1, q: 0 };
+    const p = { z: 1, q: 0, c: 0 };
     const draw = () => {
-      zoom.style.clipPath = `path(evenodd,'${core.maskPath(gi, T, k, r.left, r.top, p.z).d}')`;
+      const mx = start.fx + (W / 2 - start.fx) * p.c, my = start.fy + (H / 2 - start.fy) * p.c;
+      zoom.style.clipPath = `path(evenodd,'${core.maskPath(gi, T, k, r.left, r.top, p.z, mx, my).d}')`;
       zoomImg.style.transform = `translate(${img.x + (end.x - img.x) * p.q}px,${img.y + (end.y - img.y) * p.q}px)`;
       zoomImg.style.width = img.w + (end.w - img.w) * p.q + 'px';
       zoomImg.style.height = img.h + (end.h - img.h) * p.q + 'px';
@@ -224,6 +257,7 @@ const data = {
     draw();
     gsap.timeline({ onComplete: () => { location.href = href; } })
       .to(els.filter((_, j) => gOf[j] !== gi), { opacity: 0.25, duration: 0.35, ease: 'power2.out' }, 0)
+      .to(p, { c: 1, duration: 0.7, ease: 'power3.inOut', onUpdate: draw }, 0)
       .to(p, { z: Z, duration: 0.95, ease: 'expo.in', onUpdate: draw }, 0)
       .to(p, { q: 1, duration: 0.95, ease: 'power3.inOut', onUpdate: draw }, 0)
       .to(cap, { opacity: 0, duration: 0.25 }, 0);
@@ -239,8 +273,8 @@ const data = {
     else if (gi >= 0) cancel();
     if (g !== null && !calm) {
       // Leve imán hacia el cursor: mueve al grupo entero por igual
-      const G = GR[g], ox = (ptr.x - G.cx) * 0.03, oy = (ptr.y - G.cy) * 0.03;
-      G.letters.forEach((li) => { sim[li].nx = sim[li].bx + ox; sim[li].ny = sim[li].by + oy; });
+      const G = GR[g], m = sim[g];
+      m.nx = m.bx + (ptr.x - G.cx) * 0.04; m.ny = m.by + (ptr.y - G.cy) * 0.04;
       kick();
     }
   });

@@ -121,13 +121,15 @@ function makeLetterCore(L, M, groups) {
   // Contorno del grupo g en pantalla, ampliado Z veces alrededor del punto más grueso de su letra más gruesa.
   // k: escala del dibujo; ox, oy: esquina del escenario en pantalla.
   const focal = groups.map((G) => G.reduce((b, i) => (L[i].pr > L[b].pr ? i : b), G[0]));
-  function maskPath(g, T, k, ox, oy, Z) {
+  // mx, my: hacia dónde se desplaza el punto focal (para llevar el grupo al centro de la pantalla).
+  function maskPath(g, T, k, ox, oy, Z, mx, my) {
     const fi = focal[g], l = L[fi], p0 = at(fi, T[fi], l.x + l.px, l.y + l.py);
     const f = [ox + k * p0[0], oy + k * p0[1]];
+    const sx = (mx ?? f[0]) - f[0], sy = (my ?? f[1]) - f[1];
     let s = '';
     groups[g].forEach((i) => xf(i, T[i]).forEach((r) => {
       r.forEach(([a, b], n) => {
-        const X = f[0] + (ox + a * k - f[0]) * Z, Y = f[1] + (oy + b * k - f[1]) * Z;
+        const X = f[0] + sx + (ox + a * k - f[0]) * Z, Y = f[1] + sy + (oy + b * k - f[1]) * Z;
         s += (n ? 'L' : 'M') + X.toFixed(1) + ' ' + Y.toFixed(1);
       });
       s += 'Z';
