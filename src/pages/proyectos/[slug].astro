@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Glyphs from '../../components/Glyphs.astro';
 import { projects, categories, catName } from '../../lib/data';
 import { render } from 'astro:content';
 
@@ -13,7 +12,6 @@ const d = p.data;
 const { Content } = await render(p);
 const cats = await categories();
 const main = cats.find((c) => c.key === d.categories[0])!;
-const nextCat = cats.find((c) => c.key === next.data.categories[0])!;
 
 // Convierte un link de YouTube o Vimeo en su versión para incrustar
 function embed(url?: string) {
@@ -30,13 +28,18 @@ const video = embed(d.video);
 <Base title={d.title} description={d.summary} image={d.cover}>
   <article class="wrap">
     <a href={`/categoria/${main.key}/`} class="mono ul">← {main.name}</a>
-    <div class="head">
-      <Glyphs letters={main.letters} scale="clamp(0.16px, 0.024vw, 0.32px)" morph={false} />
-      <div class="head-t">
-        <p class="mono red" style="margin:0 0 10px">{d.categories.map(catName).join(' · ')}</p>
-        <h1 class="disp h1" data-split>{d.title}</h1>
-      </div>
-    </div>
+    <h1 class="disp h1 proj-title" data-split>{d.title}</h1>
+    <ul class="stickers" aria-label="Categorías">
+      {
+        d.categories.map((k, i) => (
+          <li>
+            <a href={`/categoria/${k}/`} class={`sticker spring s${i % 3}`} style={`--r:${[-2.5, 1.8, -1.2, 2.4][i % 4]}deg`}>
+              {catName(k)} <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
     <dl class="meta">
       <div><dt class="mono">Cliente</dt><dd>{d.client || 'Personal'}</dd></div>
       <div><dt class="mono">Mi rol</dt><dd>{d.role}</dd></div>
@@ -112,9 +115,8 @@ const video = embed(d.video);
     {
       next.id !== p.id && (
         <a href={`/proyectos/${next.id}/`} class="next lift">
-          <Glyphs letters={nextCat.letters} scale="clamp(0.12px, 0.018vw, 0.24px)" morph={false} pop={false} />
           <span>
-            <span class="mono mute" style="display:block">Siguiente · {nextCat.label}</span>
+            <span class="mono mute" style="display:block">Siguiente proyecto</span>
             <span class="t">{next.data.title} →</span>
           </span>
         </a>

@@ -141,6 +141,38 @@ button { font: inherit; color: inherit; }
 /* Aparición con scroll: el estado inicial solo aplica si hay JS y movimiento */
 .js-motion [data-reveal] { opacity: 0; transform: translateY(40px); }
 
+/* Título de categoría */
+.cat-title { margin-top: 28px; }
+
+/* Tarjeta de proyecto: solo la portada; la información aparece al pasar el cursor */
+.pcard { position: relative; display: block; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; background: rgba(127, 127, 127, 0.15); isolation: isolate; }
+.pcard-img, .pcard-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pcard-img img { transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.5s; }
+.pcard-info { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: baseline; padding: 48px 20px 18px; color: var(--cream); background: linear-gradient(to top, rgba(18, 14, 12, 0.88) 0%, rgba(18, 14, 12, 0.6) 55%, transparent 100%); }
+.pcard-t { font-family: var(--disp); font-weight: 700; font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.03em; line-height: 1.05; }
+.pcard-y { opacity: 0.8; }
+.pcard-info p { grid-column: 1 / -1; margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: #e7ddcf; }
+@media (hover: hover) {
+  .pcard-info { transform: translateY(101%); transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.2, 1.05); }
+  .pcard-info > * { opacity: 0; transform: translateY(14px); transition: opacity 0.35s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .pcard:hover .pcard-info, .pcard:focus-visible .pcard-info { transform: none; }
+  .pcard:hover .pcard-info > *, .pcard:focus-visible .pcard-info > * { opacity: 1; transform: none; }
+  .pcard:hover .pcard-info > :nth-child(2) { transition-delay: 0.05s; }
+  .pcard:hover .pcard-info > :nth-child(3) { transition-delay: 0.1s; }
+  .pcard:hover .pcard-img img, .pcard:focus-visible .pcard-img img { transform: scale(1.06); filter: saturate(1.1); }
+}
+
+/* Página de proyecto: categorías como etiquetas giradas, enlazadas a su categoría */
+.proj-title { margin-top: 28px; }
+.stickers { list-style: none; display: flex; flex-wrap: wrap; gap: 12px 14px; margin: 26px 0 0; padding: 0; }
+.sticker { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px 12px 22px; border-radius: 14px 18px 12px 20px; font-family: var(--disp); font-weight: 700; font-size: clamp(17px, 1.6vw, 21px); letter-spacing: -0.02em; transform: rotate(var(--r, 0deg)); box-shadow: 0 2px 0 rgba(27, 24, 32, 0.9); }
+.sticker span { font-family: var(--body); font-weight: 600; font-size: 0.85em; transition: transform 0.4s var(--spring); }
+.sticker.s0 { background: var(--red); color: var(--cream); }
+.sticker.s1 { background: var(--ink); color: var(--cream); }
+.sticker.s2 { background: #f2c9b0; color: var(--ink); }
+.sticker.spring:hover { transform: rotate(0deg) translateY(-4px) scale(1.05); }
+.sticker:hover span { transform: translate(3px, -3px); }
+
 /* Páginas de categoría: oscuro teñido con el tono de su foto, y la foto de fondo con baja opacidad */
 .theme-dark { background: var(--page-bg); color: var(--cream); }
 .theme-dark .pill { border-color: var(--cream); }
