@@ -9,7 +9,7 @@ summary: >
 categories:
   - pa
   - o
-cover: /media/01.gif
+cover: /media/gondola.gif
 gallery:
   - /media/ambienta-1.jpg
   - /media/ambienta-2.jpg
