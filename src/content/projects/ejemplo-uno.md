@@ -4,8 +4,8 @@ year: 2026
 client: Marca de ejemplo
 role: Animación de personajes 2D
 summary: Tarjeta de ejemplo destacada. Reemplázala desde el panel con tu proyecto más fuerte.
-categories: [n, ch]
-cover: /media/ejemplo-1-portada.svg
+categories: [n, brer]
+cover: /media/oficina-personajes.webp
 process:
   - label: Boceto
     image: /media/ejemplo-1-boceto.svg

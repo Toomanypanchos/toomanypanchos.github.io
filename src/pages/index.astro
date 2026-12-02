@@ -1,45 +1,52 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
-import { LETTERS, categories, catName } from '../lib/data';
+import { LETTERS, LETTERS_V, STAGE_H, STAGE_V, categories, catName } from '../lib/data';
 
 const cats = await categories();
 const gOf: number[] = [];
 cats.forEach((c, gi) => c.letters.forEach((i) => (gOf[i] = gi)));
 const total = new Set(cats.flatMap((c) => c.items.map((p) => p.id))).size;
 const data = {
-  cells: LETTERS,
+  layouts: { h: { cells: LETTERS, ...STAGE_H }, v: { cells: LETTERS_V, ...STAGE_V } },
   groups: cats.map((c) => ({ key: c.key, letters: c.letters, name: c.name, label: c.label, count: c.items.length, cover: c.cover })),
   gOf,
 };
+// Dos composiciones del nombre: horizontal para pantallas anchas y vertical para pantallas en retrato
+const stages = [
+  { id: 'h', L: LETTERS, S: STAGE_H },
+  { id: 'v', L: LETTERS_V, S: STAGE_V },
+];
 ---
 
 <Base home>
   <button slot="nav" class="pill spring" id="view-btn" aria-pressed="false">Ver lista</button>
 
-  <div class="stage-wrap">
-    <div class="stage" id="stage">
-      <div class="stage-in" id="stage-in">
-        {
-          LETTERS.map((l, i) => {
-            const c = cats[gOf[i]];
-            return (
-              <a
-                class="lt"
-                href={`/categoria/${c.key}/`}
-                data-i={i}
-                aria-label={`${c.label}: ${c.name}, ${c.items.length} proyectos`}
-                style={`left:${l.x}px;top:${l.y}px;width:${l.w}px;height:${l.h}px;clip-path:path(evenodd,'${l.d}');transform-origin:${l.ox}px ${l.oy}px;animation-delay:${(0.15 + i * 0.07).toFixed(2)}s`}
-              >
-                <span class="lt-f" style={`left:${-l.x}px;top:${-l.y}px`} />
-                <span class="lt-f" style={`left:${-l.x}px;top:${-l.y}px`} />
-              </a>
-            );
-          })
-        }
+  {
+    stages.map(({ id, L, S }) => (
+      <div class={`stage-wrap stage-${id}`}>
+        <div class="stage" data-layout={id} style={`--sw:${S.w};--sh:${S.h}`}>
+          <div class="stage-in">
+            {L.map((l, i) => {
+              const c = cats[gOf[i]];
+              return (
+                <a
+                  class="lt"
+                  href={`/categoria/${c.key}/`}
+                  data-i={i}
+                  aria-label={`${c.label}: ${c.name}, ${c.items.length} proyectos`}
+                  style={`left:${l.x}px;top:${l.y}px;width:${l.w}px;height:${l.h}px;clip-path:path(evenodd,'${l.d}');transform-origin:${l.ox}px ${l.oy}px;animation-delay:${(0.15 + i * 0.07).toFixed(2)}s`}
+                >
+                  <span class="lt-f" style={`left:${-l.x}px;top:${-l.y}px`} />
+                  <span class="lt-f" style={`left:${-l.x}px;top:${-l.y}px`} />
+                </a>
+              );
+            })}
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
+    ))
+  }
 
   <p class="cap" id="cap" aria-live="polite">{site.role}</p>
 
@@ -73,244 +80,263 @@ const data = {
 </Base>
 
 <script>
-  // Portada: cada grupo de letras es una categoría y se comporta como un solo cuerpo rígido.
-  // Bajo el cursor, el grupo crece alrededor de su centro y empuja a los demás grupos (también rígidos);
+  // Portada: cada grupo de letras es una categoría y se comporta como un cuerpo blando pero entero.
+  // Bajo el cursor, el grupo crece, abre el espacio entre sus letras y empuja a los demás grupos;
   // un solucionador de choques usa el contorno real de las letras para que nunca se pisen.
-  // Todo el contorno del grupo es clicable (agujeros y huecos incluidos).
-  // Al hacer clic, el grupo se abre como ventana sobre su foto hasta cubrir la pantalla (GSAP) y cambia de página.
+  // Todo el contorno del grupo es clicable. Al hacer clic, el grupo viaja al centro y crece hasta
+  // cubrir la pantalla con su foto (GSAP), y cambia de página.
+  // Hay dos composiciones (horizontal y vertical); se usa la que está visible.
   import gsap from 'gsap';
   import { makeLetterCore } from '../scripts/letters-core.js';
 
   type Cell = { cx: number; cy: number; r: number; x: number; y: number; w: number; h: number; d: string; px: number; py: number; pr: number };
-  type Group = { key: string; letters: number[]; name: string; label: string; count: number; cover: string; cx: number; cy: number };
+  type GroupData = { key: string; letters: number[]; name: string; label: string; count: number; cover: string };
+  type Group = GroupData & { cx: number; cy: number };
   type Tf = { x: number; y: number; s: number };
-  const D = JSON.parse(document.getElementById('home-data')!.textContent!) as { cells: Cell[]; groups: Group[]; gOf: number[] };
-  const C = D.cells, GR = D.groups, gOf = D.gOf;
-  GR.forEach((g) => {
-    g.cx = g.letters.reduce((s, i) => s + C[i].cx, 0) / g.letters.length;
-    g.cy = g.letters.reduce((s, i) => s + C[i].cy, 0) / g.letters.length;
-  });
-  // Margen de 22 px entre grupos: deja espacio para el rebote sin que se toquen
-  const core = makeLetterCore(C, 22, GR.map((g) => g.letters));
-
-  const stage = document.getElementById('stage')!;
-  const inner = document.getElementById('stage-in')!;
-  const els = Array.from(inner.querySelectorAll<HTMLAnchorElement>('.lt'));
-  const layers = [0, 1].map((k) => els.map((el) => el.querySelectorAll<HTMLElement>('.lt-f')[k]));
+  const D = JSON.parse(document.getElementById('home-data')!.textContent!) as {
+    layouts: Record<string, { cells: Cell[]; w: number; h: number }>;
+    groups: GroupData[];
+    gOf: number[];
+  };
+  const gOf = D.gOf;
   const cap = document.getElementById('cap')!;
   const zoom = document.getElementById('zoom')!, zoomImg = document.getElementById('zoom-img')!;
   const idle = cap.textContent!;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const touch = matchMedia('(hover: none)').matches;
-
-  let k = 1;
-  new ResizeObserver(() => { k = stage.clientWidth / 1320; inner.style.setProperty('--k', k.toFixed(4)); }).observe(stage);
-
-  // Un estado de resorte por grupo: desplazamiento de su centro (x, y) y escala (s)
-  const sim = GR.map(() => ({ bx: 0, by: 0, x: 0, y: 0, s: 1, vx: 0, vy: 0, vs: 0, tx: 0, ty: 0, ts: 1, nx: 0, ny: 0, ns: 1, at: 0, sp: 0, vsp: 0, tsp: 0, nsp: 0 }));
-  let g: number | null = null, pending: number | null = null, ptr: { x: number; y: number } | null = null;
-  let running = false, last = 0, layer = 0, t: number | undefined, lastTap = 0, leaving = false;
-  const solved: Tf[][] = [];
-
-  const grow = (c: Cell) => 1.3 + Math.max(0, 1 - c.r / 180) * 0.35;
-  // Al crecer, las letras de un grupo también abren el espacio entre ellas
-  const SPREAD = 0.12;
-  const gSpread = (G: Group) => (G.letters.length > 1 ? SPREAD : 0);
-  const gScale = (G: Group) => (G.letters.length === 1 ? grow(C[G.letters[0]]) : 1.24 - 0.025 * (G.letters.length - 1));
-
-  // Destino de cada letra con el grupo gi activo. Los demás grupos reciben un solo empuje (promedio de sus letras)
-  // y se encogen un poco alrededor de su propio centro, así nunca se desarman.
-  function layout(gi: number): Tf[] {
-    if (solved[gi]) return solved[gi];
-    const G = GR[gi], gs = gScale(G), n = G.letters.length;
-    const T: Tf[] = C.map(() => ({ x: 0, y: 0, s: 1 }));
-    GR.forEach((H, hi) => {
-      if (hi === gi) {
-        const f = gs * (1 + gSpread(H));
-        H.letters.forEach((j) => { const c = C[j]; T[j] = { s: gs, x: (c.cx - H.cx) * (f - 1), y: (c.cy - H.cy) * (f - 1) }; });
-        return;
-      }
-      let dx = 0, dy = 0, fmax = 0;
-      H.letters.forEach((j) => {
-        const c = C[j];
-        G.letters.forEach((a) => {
-          const ac = C[a], vx = c.cx - ac.cx, vy = c.cy - ac.cy, d = Math.hypot(vx, vy) || 1;
-          const f = Math.exp(-Math.max(0, d - (ac.r + c.r) * 0.5) / 300);
-          const push = (((gs - 1) * ac.r * 2.1 + 16) * f) / Math.sqrt(n);
-          dx += (vx / d) * push; dy += (vy / d) * push; fmax = Math.max(fmax, f);
-        });
-      });
-      dx /= H.letters.length; dy /= H.letters.length;
-      const s = 1 - 0.08 * fmax;
-      H.letters.forEach((j) => { const c = C[j]; T[j] = { s, x: (c.cx - H.cx) * (s - 1) + dx, y: (c.cy - H.cy) * (s - 1) + dy }; });
-    });
-    core.solve(T, gi);
-    return (solved[gi] = T);
-  }
-
-  function retarget() {
-    const now = performance.now(), G = g !== null ? GR[g] : null;
-    const T = G && !calm ? layout(g!) : null;
-    GR.forEach((H, hi) => {
-      const m = sim[hi], l = H.letters[0];
-      const s = T ? T[l].s : 1, sp = T && hi === g ? gSpread(H) : 0, f = s * (1 + sp);
-      m.ns = s; m.nsp = sp;
-      m.nx = m.bx = T ? T[l].x - (C[l].cx - H.cx) * (f - 1) : 0;
-      m.ny = m.by = T ? T[l].y - (C[l].cy - H.cy) * (f - 1) : 0;
-      // La onda sale desde el grupo activo y llega a los demás según su distancia
-      m.at = now + (G && hi !== g ? Math.hypot(H.cx - G.cx, H.cy - G.cy) / 3 : 0);
-    });
-    kick();
-  }
-  function kick() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
+  let leaving = false;
 
   // Parámetros del efecto líquido
   const FEEL = {
     k: 90, d: 9, dRest: 13, // resorte de posición: d bajo = rebota más; al volver a reposo se amortigua más
-    ks: 80, ds: 11, // resorte de escala
+    ks: 80, ds: 11, // resorte de escala y de separación
     stretch: 1 / 6000, stretchMax: 0.16, // estirar y aplastar según la velocidad
     tilt: 1 / 250, tiltMax: 2.5, // inclinación en grados según la velocidad horizontal
   };
-  function tick(nowT: number) {
-    const dt = Math.min(0.032, (nowT - last) / 1000); last = nowT;
-    let moving = false;
-    GR.forEach((H, hi) => {
-      const m = sim[hi];
-      if (nowT >= m.at) { m.tx = m.nx; m.ty = m.ny; m.ts = m.ns; m.tsp = m.nsp; }
-      const d = m.tx === 0 && m.ty === 0 ? FEEL.dRest : FEEL.d;
-      m.vx += (FEEL.k * (m.tx - m.x) - d * m.vx) * dt; m.x += m.vx * dt;
-      m.vy += (FEEL.k * (m.ty - m.y) - d * m.vy) * dt; m.y += m.vy * dt;
-      m.vs += (FEEL.ks * (m.ts - m.s) - FEEL.ds * m.vs) * dt; m.s += m.vs * dt;
-      m.vsp += (FEEL.ks * (m.tsp - m.sp) - FEEL.ds * m.vsp) * dt; m.sp += m.vsp * dt;
-      if (Math.abs(m.vx) + Math.abs(m.vy) + Math.abs(m.vs) * 100 > 0.02 || Math.abs(m.tx - m.x) + Math.abs(m.ty - m.y) > 0.05 || Math.abs(m.ts - m.s) > 0.0005 || Math.abs(m.tsp - m.sp) + Math.abs(m.vsp) > 0.0005 || nowT < m.at) moving = true;
-      // Deformación del grupo completo: escala, estiramiento en la dirección del movimiento e inclinación
-      const sp = Math.hypot(m.vx, m.vy), e = Math.min(FEEL.stretchMax, sp * FEEL.stretch);
-      const ph = Math.atan2(m.vy, m.vx), cph = Math.cos(ph), sph = Math.sin(ph);
-      const rot = (Math.max(-FEEL.tiltMax, Math.min(FEEL.tiltMax, m.vx * FEEL.tilt)) * Math.PI) / 180;
-      const a1 = 1 + e, a2 = 1 - e * 0.7;
-      // E = R(ph) · diag(a1, a2) · R(-ph)
-      const e11 = a1 * cph * cph + a2 * sph * sph, e12 = (a1 - a2) * cph * sph, e22 = a1 * sph * sph + a2 * cph * cph;
-      const cr = Math.cos(rot), sr = Math.sin(rot);
-      // M = s · R(rot) · E
-      const M11 = m.s * (cr * e11 - sr * e12), M12 = m.s * (cr * e12 - sr * e22);
-      const M21 = m.s * (sr * e11 + cr * e12), M22 = m.s * (sr * e12 + cr * e22);
-      H.letters.forEach((i) => {
-        const rx = C[i].cx - H.cx, ry = C[i].cy - H.cy;
-        const q = 1 + m.sp; // la separación aleja el centro de cada letra sin agrandarla más
-        const dx = m.x + q * (M11 * rx + M12 * ry) - rx, dy = m.y + q * (M21 * rx + M22 * ry) - ry;
-        els[i].style.transform = `translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px) matrix(${M11.toFixed(4)},${M21.toFixed(4)},${M12.toFixed(4)},${M22.toFixed(4)},0,0)`;
-        els[i].style.zIndex = hi === g ? '3' : '1';
+  // Al crecer, las letras de un grupo también abren el espacio entre ellas
+  const SPREAD = 0.12;
+
+  function mount(stage: HTMLElement) {
+    const LY = D.layouts[stage.dataset.layout!], C = LY.cells, SW = LY.w, SH = LY.h;
+    const GR: Group[] = D.groups.map((g) => ({
+      ...g,
+      cx: g.letters.reduce((s, i) => s + C[i].cx, 0) / g.letters.length,
+      cy: g.letters.reduce((s, i) => s + C[i].cy, 0) / g.letters.length,
+    }));
+    // Margen de 22 px entre grupos: deja espacio para el rebote sin que se toquen
+    const core = makeLetterCore(C, 22, GR.map((g) => g.letters));
+    const inner = stage.querySelector<HTMLElement>('.stage-in')!;
+    const els = Array.from(inner.querySelectorAll<HTMLAnchorElement>('.lt'));
+    const layers = [0, 1].map((k) => els.map((el) => el.querySelectorAll<HTMLElement>('.lt-f')[k]));
+
+    let k = 1;
+    new ResizeObserver(() => { k = stage.clientWidth / SW; inner.style.setProperty('--k', k.toFixed(4)); }).observe(stage);
+
+    const sim = GR.map(() => ({ bx: 0, by: 0, x: 0, y: 0, s: 1, vx: 0, vy: 0, vs: 0, tx: 0, ty: 0, ts: 1, nx: 0, ny: 0, ns: 1, at: 0, sp: 0, vsp: 0, tsp: 0, nsp: 0 }));
+    let g: number | null = null, pending: number | null | undefined = undefined, ptr: { x: number; y: number } | null = null;
+    let running = false, last = 0, layer = 0, t: number | undefined;
+    const solved: Tf[][] = [];
+
+    const grow = (c: Cell) => 1.3 + Math.max(0, 1 - c.r / 180) * 0.35;
+    const gSpread = (G: Group) => (G.letters.length > 1 ? SPREAD : 0);
+    const gScale = (G: Group) => (G.letters.length === 1 ? grow(C[G.letters[0]]) : 1.24 - 0.025 * (G.letters.length - 1));
+
+    // Destino de cada letra con el grupo gi activo. Los demás grupos reciben un solo empuje (promedio de sus letras)
+    // y se encogen un poco alrededor de su propio centro, así nunca se desarman.
+    function layout(gi: number): Tf[] {
+      if (solved[gi]) return solved[gi];
+      const G = GR[gi], gs = gScale(G), n = G.letters.length;
+      const T: Tf[] = C.map(() => ({ x: 0, y: 0, s: 1 }));
+      GR.forEach((H, hi) => {
+        if (hi === gi) {
+          const f = gs * (1 + gSpread(H));
+          H.letters.forEach((j) => { const c = C[j]; T[j] = { s: gs, x: (c.cx - H.cx) * (f - 1), y: (c.cy - H.cy) * (f - 1) }; });
+          return;
+        }
+        let dx = 0, dy = 0, fmax = 0;
+        H.letters.forEach((j) => {
+          const c = C[j];
+          G.letters.forEach((a) => {
+            const ac = C[a], vx = c.cx - ac.cx, vy = c.cy - ac.cy, d = Math.hypot(vx, vy) || 1;
+            const f = Math.exp(-Math.max(0, d - (ac.r + c.r) * 0.5) / 300);
+            const push = (((gs - 1) * ac.r * 2.1 + 16) * f) / Math.sqrt(n);
+            dx += (vx / d) * push; dy += (vy / d) * push; fmax = Math.max(fmax, f);
+          });
+        });
+        dx /= H.letters.length; dy /= H.letters.length;
+        const s = 1 - 0.08 * fmax;
+        H.letters.forEach((j) => { const c = C[j]; T[j] = { s, x: (c.cx - H.cx) * (s - 1) + dx, y: (c.cy - H.cy) * (s - 1) + dy }; });
       });
-    });
-    if (moving) requestAnimationFrame(tick); else running = false;
-  }
-
-  function activate(ng: number | null) {
-    if (leaving || ng === g) return;
-    g = ng;
-    retarget();
-    if (g === null) {
-      layers.forEach((L) => L.forEach((s) => (s.style.opacity = '0')));
-      cap.textContent = idle; cap.classList.remove('on');
-      return;
+      core.solve(T, gi);
+      return (solved[gi] = T);
     }
-    const G = GR[g];
-    layer = 1 - layer;
-    if (G.cover) layers[layer].forEach((s) => (s.style.backgroundImage = `url("${G.cover}")`));
-    layers[layer].forEach((s) => (s.style.opacity = G.cover ? '1' : '0'));
-    layers[1 - layer].forEach((s) => (s.style.opacity = '0'));
-    cap.textContent = G.name; cap.classList.add('on');
-  }
-  const later = (ng: number | null, ms: number) => {
-    if (ng === pending) return;
-    pending = ng; clearTimeout(t);
-    t = window.setTimeout(() => { pending = null; activate(ng); }, ms);
-  };
-  const cancel = () => { pending = null; clearTimeout(t); };
 
-  // Grupo bajo un punto de la pantalla, según dónde están las letras en este instante
-  const now = (): Tf[] => C.map((c, i) => {
-    const H = GR[gOf[i]], m = sim[gOf[i]];
-    const f = m.s * (1 + m.sp);
-    return { s: m.s, x: m.x + (c.cx - H.cx) * (f - 1), y: m.y + (c.cy - H.cy) * (f - 1) };
-  });
-  function groupAt(cx: number, cy: number) {
-    const r = stage.getBoundingClientRect();
-    return core.pick((cx - r.left) / k, (cy - r.top) / k, now());
-  }
-
-  // Salida: el grupo entero se abre como ventana sobre su foto hasta llenar la pantalla
-  function leave(gi: number, href: string) {
-    if (calm) { location.href = href; return; }
-    leaving = true;
-    const G = GR[gi], T = now();
-    const r = stage.getBoundingClientRect(), W = innerWidth, H = innerHeight;
-    const start = core.maskPath(gi, T, k, r.left, r.top, 1);
-    // El grupo viaja hacia el centro de la pantalla mientras crece
-    const Z = core.zoomMax(gi, T, k, W / 2, H / 2, W, H);
-    const cover = Math.max(W / 1320, H / 910);
-    const img = { x: r.left, y: r.top, w: 1320 * k, h: 910 * k };
-    const end = { x: (W - 1320 * cover) / 2, y: (H - 910 * cover) / 2, w: 1320 * cover, h: 910 * cover };
-    zoomImg.style.backgroundImage = zoom.style.backgroundImage = G.cover ? `url("${G.cover}")` : 'none';
-    zoom.classList.add('on');
-    // Un solo progreso (u) mueve todo a la vez: viaje al centro, ampliación y reencuadre de la foto.
-    // La ampliación avanza en escala logarítmica, que el ojo percibe como un crecimiento parejo.
-    const p = { u: 0 }, lz = Math.log(Z);
-    const draw = () => {
-      const u = p.u, z = Math.exp(lz * u);
-      const mx = start.fx + (W / 2 - start.fx) * u, my = start.fy + (H / 2 - start.fy) * u;
-      zoom.style.clipPath = `path(evenodd,'${core.maskPath(gi, T, k, r.left, r.top, z, mx, my).d}')`;
-      zoomImg.style.transform = `translate(${img.x + (end.x - img.x) * u}px,${img.y + (end.y - img.y) * u}px)`;
-      zoomImg.style.width = img.w + (end.w - img.w) * u + 'px';
-      zoomImg.style.height = img.h + (end.h - img.h) * u + 'px';
-    };
-    draw();
-    gsap.timeline({ onComplete: () => { location.href = href; } })
-      .to(els.filter((_, j) => gOf[j] !== gi), { opacity: 0, duration: 0.45, ease: 'power2.out' }, 0)
-      .to(cap, { opacity: 0, duration: 0.25 }, 0)
-      .to(p, { u: 1, duration: 1.1, ease: 'power3.inOut', onUpdate: draw }, 0);
-  }
-
-  stage.addEventListener('mousemove', (e) => {
-    if (touch || leaving) return;
-    const r = stage.getBoundingClientRect();
-    ptr = { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k };
-    const gi = core.pick(ptr.x, ptr.y, now());
-    stage.style.cursor = gi >= 0 ? 'pointer' : '';
-    if (gi >= 0 && gi !== g) later(gi, 110);
-    else if (gi >= 0) cancel();
-    if (g !== null && !calm) {
-      // Leve imán hacia el cursor: mueve al grupo entero por igual
-      const G = GR[g], m = sim[g];
-      m.nx = m.bx + (ptr.x - G.cx) * 0.04; m.ny = m.by + (ptr.y - G.cy) * 0.04;
+    function retarget() {
+      const now = performance.now(), G = g !== null ? GR[g] : null;
+      const T = G && !calm ? layout(g!) : null;
+      GR.forEach((H, hi) => {
+        const m = sim[hi], l = H.letters[0];
+        const s = T ? T[l].s : 1, sp = T && hi === g ? gSpread(H) : 0, f = s * (1 + sp);
+        m.ns = s; m.nsp = sp;
+        m.nx = m.bx = T ? T[l].x - (C[l].cx - H.cx) * (f - 1) : 0;
+        m.ny = m.by = T ? T[l].y - (C[l].cy - H.cy) * (f - 1) : 0;
+        // La onda sale desde el grupo activo y llega a los demás según su distancia
+        m.at = now + (G && hi !== g ? Math.hypot(H.cx - G.cx, H.cy - G.cy) / 3 : 0);
+      });
       kick();
     }
-  });
-  stage.addEventListener('mouseleave', () => { ptr = null; stage.style.cursor = ''; later(null, 180); });
+    function kick() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
+    function tick(nowT: number) {
+      const dt = Math.min(0.032, (nowT - last) / 1000); last = nowT;
+      let moving = false;
+      GR.forEach((H, hi) => {
+        const m = sim[hi];
+        if (nowT >= m.at) { m.tx = m.nx; m.ty = m.ny; m.ts = m.ns; m.tsp = m.nsp; }
+        const d = m.tx === 0 && m.ty === 0 ? FEEL.dRest : FEEL.d;
+        m.vx += (FEEL.k * (m.tx - m.x) - d * m.vx) * dt; m.x += m.vx * dt;
+        m.vy += (FEEL.k * (m.ty - m.y) - d * m.vy) * dt; m.y += m.vy * dt;
+        m.vs += (FEEL.ks * (m.ts - m.s) - FEEL.ds * m.vs) * dt; m.s += m.vs * dt;
+        m.vsp += (FEEL.ks * (m.tsp - m.sp) - FEEL.ds * m.vsp) * dt; m.sp += m.vsp * dt;
+        if (Math.abs(m.vx) + Math.abs(m.vy) + Math.abs(m.vs) * 100 > 0.02 || Math.abs(m.tx - m.x) + Math.abs(m.ty - m.y) > 0.05 || Math.abs(m.ts - m.s) > 0.0005 || Math.abs(m.tsp - m.sp) + Math.abs(m.vsp) > 0.0005 || nowT < m.at) moving = true;
+        // Deformación del grupo completo: escala, estiramiento en la dirección del movimiento e inclinación
+        const sp = Math.hypot(m.vx, m.vy), e = Math.min(FEEL.stretchMax, sp * FEEL.stretch);
+        const ph = Math.atan2(m.vy, m.vx), cph = Math.cos(ph), sph = Math.sin(ph);
+        const rot = (Math.max(-FEEL.tiltMax, Math.min(FEEL.tiltMax, m.vx * FEEL.tilt)) * Math.PI) / 180;
+        const a1 = 1 + e, a2 = 1 - e * 0.7;
+        const e11 = a1 * cph * cph + a2 * sph * sph, e12 = (a1 - a2) * cph * sph, e22 = a1 * sph * sph + a2 * cph * cph;
+        const cr = Math.cos(rot), sr = Math.sin(rot);
+        const M11 = m.s * (cr * e11 - sr * e12), M12 = m.s * (cr * e12 - sr * e22);
+        const M21 = m.s * (sr * e11 + cr * e12), M22 = m.s * (sr * e12 + cr * e22);
+        H.letters.forEach((i) => {
+          const rx = C[i].cx - H.cx, ry = C[i].cy - H.cy;
+          const q = 1 + m.sp; // la separación aleja el centro de cada letra sin agrandarla más
+          const dx = m.x + q * (M11 * rx + M12 * ry) - rx, dy = m.y + q * (M21 * rx + M22 * ry) - ry;
+          els[i].style.transform = `translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px) matrix(${M11.toFixed(4)},${M21.toFixed(4)},${M12.toFixed(4)},${M22.toFixed(4)},0,0)`;
+          els[i].style.zIndex = hi === g ? '3' : '1';
+        });
+      });
+      if (moving) requestAnimationFrame(tick); else running = false;
+    }
 
-  // Un solo manejador de clics para todo el escenario: letra, agujero o hueco dentro del contorno del grupo
-  stage.addEventListener('click', (e) => {
-    const a = (e.target as Element).closest<HTMLAnchorElement>('a.lt');
-    const gi = e.detail === 0 && a ? gOf[Number(a.dataset.i)] : groupAt(e.clientX, e.clientY);
-    if (gi < 0) return;
-    const href = `/categoria/${GR[gi].key}/`;
-    if (e.metaKey || e.ctrlKey || e.shiftKey) { if (!a) window.open(href, '_blank'); return; }
-    e.preventDefault();
-    if (leaving) return;
-    if (touch && g !== gi) { lastTap = Date.now(); activate(gi); return; }
-    cancel(); activate(gi);
-    try { sessionStorage.setItem('lastCat', String(gi)); } catch {}
-    leave(gi, href);
-  });
-  els.forEach((el, i) => el.addEventListener('focus', () => { cancel(); activate(gOf[i]); }));
+    function activate(ng: number | null) {
+      if (leaving || ng === g) return;
+      g = ng;
+      retarget();
+      if (g === null) {
+        layers.forEach((L) => L.forEach((s) => (s.style.opacity = '0')));
+        cap.textContent = idle; cap.classList.remove('on');
+        return;
+      }
+      const G = GR[g];
+      layer = 1 - layer;
+      if (G.cover) layers[layer].forEach((s) => (s.style.backgroundImage = `url("${G.cover}")`));
+      layers[layer].forEach((s) => (s.style.opacity = G.cover ? '1' : '0'));
+      layers[1 - layer].forEach((s) => (s.style.opacity = '0'));
+      cap.textContent = G.name; cap.classList.add('on');
+    }
+    const later = (ng: number | null, ms: number) => {
+      if (ng === pending) return;
+      pending = ng; clearTimeout(t);
+      t = window.setTimeout(() => { pending = undefined; activate(ng); }, ms);
+    };
+    const cancel = () => { pending = undefined; clearTimeout(t); };
 
-  if (touch) setInterval(() => { if (!leaving && Date.now() - lastTap > 6000) activate(((g ?? -1) + 1) % GR.length); }, 3200);
+    // Posición de cada letra en este instante
+    const now = (): Tf[] => C.map((c, i) => {
+      const H = GR[gOf[i]], m = sim[gOf[i]], f = m.s * (1 + m.sp);
+      return { s: m.s, x: m.x + (c.cx - H.cx) * (f - 1), y: m.y + (c.cy - H.cy) * (f - 1) };
+    });
+    function groupAt(cx: number, cy: number) {
+      const r = stage.getBoundingClientRect();
+      return core.pick((cx - r.left) / k, (cy - r.top) / k, now());
+    }
+
+    // Salida: el grupo entero viaja al centro y crece hasta llenar la pantalla con su foto
+    function leave(gi: number, href: string) {
+      if (calm) { location.href = href; return; }
+      leaving = true;
+      const G = GR[gi], T = now();
+      const r = stage.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+      const start = core.maskPath(gi, T, k, r.left, r.top, 1);
+      const Z = core.zoomMax(gi, T, k, W / 2, H / 2, W, H);
+      const cover = Math.max(W / SW, H / SH);
+      const img = { x: r.left, y: r.top, w: SW * k, h: SH * k };
+      const end = { x: (W - SW * cover) / 2, y: (H - SH * cover) / 2, w: SW * cover, h: SH * cover };
+      zoomImg.style.backgroundImage = zoom.style.backgroundImage = G.cover ? `url("${G.cover}")` : 'none';
+      zoom.classList.add('on');
+      // Un solo progreso (u) mueve todo a la vez: viaje al centro, ampliación (logarítmica) y reencuadre de la foto
+      const p = { u: 0 }, lz = Math.log(Z);
+      const draw = () => {
+        const u = p.u, z = Math.exp(lz * u);
+        const mx = start.fx + (W / 2 - start.fx) * u, my = start.fy + (H / 2 - start.fy) * u;
+        zoom.style.clipPath = `path(evenodd,'${core.maskPath(gi, T, k, r.left, r.top, z, mx, my).d}')`;
+        zoomImg.style.transform = `translate(${img.x + (end.x - img.x) * u}px,${img.y + (end.y - img.y) * u}px)`;
+        zoomImg.style.width = img.w + (end.w - img.w) * u + 'px';
+        zoomImg.style.height = img.h + (end.h - img.h) * u + 'px';
+      };
+      draw();
+      gsap.timeline({ onComplete: () => { location.href = href; } })
+        .to(els.filter((_, j) => gOf[j] !== gi), { opacity: 0, duration: 0.45, ease: 'power2.out' }, 0)
+        .to(cap, { opacity: 0, duration: 0.25 }, 0)
+        .to(p, { u: 1, duration: 1.1, ease: 'power3.inOut', onUpdate: draw }, 0);
+    }
+
+    stage.addEventListener('mousemove', (e) => {
+      if (touch || leaving) return;
+      const r = stage.getBoundingClientRect();
+      ptr = { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k };
+      const gi = core.pick(ptr.x, ptr.y, now());
+      stage.style.cursor = gi >= 0 ? 'pointer' : '';
+      if (gi >= 0 && gi !== g) later(gi, 110);
+      else if (gi >= 0) cancel();
+      if (g !== null && !calm) {
+        // Leve imán hacia el cursor: mueve al grupo entero
+        const G = GR[g], m = sim[g];
+        m.nx = m.bx + (ptr.x - G.cx) * 0.04; m.ny = m.by + (ptr.y - G.cy) * 0.04;
+        kick();
+      }
+    });
+    stage.addEventListener('mouseleave', () => { ptr = null; stage.style.cursor = ''; later(null, 180); });
+
+    // Un solo manejador de clics para todo el escenario: letra, agujero o hueco dentro del contorno del grupo
+    let lastTap = 0;
+    stage.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a.lt');
+      const gi = e.detail === 0 && a ? gOf[Number(a.dataset.i)] : groupAt(e.clientX, e.clientY);
+      if (gi < 0) return;
+      const href = `/categoria/${GR[gi].key}/`;
+      if (e.metaKey || e.ctrlKey || e.shiftKey) { if (!a) window.open(href, '_blank'); return; }
+      e.preventDefault();
+      if (leaving) return;
+      if (touch && g !== gi) { lastTap = Date.now(); activate(gi); return; }
+      cancel(); activate(gi);
+      leave(gi, href);
+    });
+    els.forEach((el, i) => el.addEventListener('focus', () => { cancel(); activate(gOf[i]); }));
+
+    // Calcula la composición de cada grupo en segundo plano, para que el primer hover no tenga tirones
+    const warm = (gi: number) => { if (gi < GR.length) { layout(gi); setTimeout(() => warm(gi + 1), 30); } };
+    if (!calm) setTimeout(() => warm(0), 1500);
+
+    return {
+      stage,
+      activate,
+      next: () => { if (!leaving && Date.now() - lastTap > 6000) activate(((g ?? -1) + 1) % GR.length); },
+    };
+  }
+
+  const ctls = Array.from(document.querySelectorAll<HTMLElement>('.stage')).map(mount);
+  const active = () => ctls.find((c) => c.stage.offsetParent !== null) ?? ctls[0];
+  // Al cambiar de orientación, la composición que se oculta vuelve a reposo
+  matchMedia('(max-aspect-ratio: 4/5)').addEventListener('change', () => ctls.forEach((c) => c.activate(null)));
+
+  if (touch) setInterval(() => active().next(), 3200);
 
   window.addEventListener('pageshow', (e) => {
     if (!e.persisted) return;
     leaving = false; zoom.classList.remove('on'); zoom.style.clipPath = ''; cap.style.opacity = '';
-    els.forEach((el) => (el.style.opacity = ''));
-    activate(null);
+    document.querySelectorAll<HTMLElement>('.lt').forEach((el) => (el.style.opacity = ''));
+    ctls.forEach((c) => c.activate(null));
   });
 
   const btn = document.getElementById('view-btn')!;
@@ -318,10 +344,6 @@ const data = {
     const on = document.body.classList.toggle('list');
     btn.setAttribute('aria-pressed', String(on));
     btn.textContent = on ? 'Ver nombre' : 'Ver lista';
-    activate(null);
+    ctls.forEach((c) => c.activate(null));
   });
-
-  // Calcula la composición de cada grupo en segundo plano, para que el primer hover no tenga tirones
-  const warm = (gi: number) => { if (gi < GR.length) { layout(gi); setTimeout(() => warm(gi + 1), 30); } };
-  if (!calm) setTimeout(() => warm(0), 1500);
 </script>

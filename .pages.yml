@@ -55,6 +55,10 @@ content:
         type: image
         required: true
         description: Formato 16:9 recomendado, JPG o WebP de menos de 500 KB.
+      - name: homeCover
+        label: Foto para las letras de la portada
+        type: image
+        description: Opcional. Úsala si la portada tiene mucho blanco o tonos claros, porque se confunden con el fondo crema. Ideal con colores medios o saturados.
       - name: preview
         label: Loop de previsualización
         type: file
