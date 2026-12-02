@@ -25,13 +25,6 @@ process:
     images:
       - /media/ddhh-introduccion.mp4
       - /media/ddhh-breve-historia.mp4
-  - label: Final
-    images:
-      - /media/ejemplo-1-final.svg
-gallery:
-  - /media/ejemplo-1-final.svg
-  - /media/ejemplo-1-styleframe.svg
-  - /media/ejemplo-1-animatic.svg
 credits:
   - role: Dirección
     name: Nombre de ejemplo
