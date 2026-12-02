@@ -78,7 +78,21 @@ const video = embed(d.video);
           </div>
           {d.process.map((s, i) => (
             <div class="step" role="tabpanel" id={`step-${i}`} aria-labelledby={`tab-${i}`} hidden={i !== 0}>
-              {s.image && <img src={s.image} alt={s.label ?? ''} loading="lazy" />}
+              {s.images.length === 1 && <img src={s.images[0]} alt={s.label ?? ''} loading="lazy" />}
+              {s.images.length > 1 && (
+                <div class="reel" data-reel>
+                  <div class="reel-track" tabindex="0" data-lenis-prevent aria-label={`Imágenes de ${s.label ?? 'la etapa'}`}>
+                    {s.images.map((src, j) => (
+                      <img src={src} alt={`${s.label ?? 'Etapa'} ${j + 1} de ${s.images.length}`} loading="lazy" />
+                    ))}
+                  </div>
+                  <div class="reel-ui">
+                    <button class="pill spring" data-prev aria-label="Imagen anterior">←</button>
+                    <span class="mono" data-count>1 / {s.images.length}</span>
+                    <button class="pill spring" data-next aria-label="Imagen siguiente">→</button>
+                  </div>
+                </div>
+              )}
               <div>
                 {s.label && <p class="big-say" style="font-size:34px">{s.label}</p>}
                 {s.note && <p class="prose">{s.note}</p>}
@@ -142,6 +156,22 @@ const video = embed(d.video);
     t.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') pick((i + 1) % tabs.length);
       if (e.key === 'ArrowLeft') pick((i - 1 + tabs.length) % tabs.length);
+    });
+  });
+
+  // Carruseles de imágenes dentro de cada etapa del proceso
+  document.querySelectorAll<HTMLElement>('[data-reel]').forEach((reel) => {
+    const track = reel.querySelector<HTMLElement>('.reel-track')!;
+    const imgs = Array.from(track.querySelectorAll('img'));
+    const count = reel.querySelector('[data-count]')!;
+    const at = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i: number) => track.scrollTo({ left: Math.max(0, Math.min(imgs.length - 1, i)) * track.clientWidth, behavior: 'smooth' });
+    reel.querySelector('[data-prev]')!.addEventListener('click', () => go(at() - 1));
+    reel.querySelector('[data-next]')!.addEventListener('click', () => go(at() + 1));
+    track.addEventListener('scroll', () => { count.textContent = `${at() + 1} / ${imgs.length}`; }, { passive: true });
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(at() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(at() - 1); }
     });
   });
 

@@ -22,9 +22,24 @@ const projects = defineCollection({
     lottie: z.string().nullish(),
     // El panel permite dejar campos vacíos: aquí se aceptan y las entradas incompletas se descartan
     process: z
-      .array(z.object({ label: z.string().nullish(), image: z.string().nullish(), note: z.string().nullish() }))
+      .array(
+        z.object({
+          label: z.string().nullish(),
+          images: z.union([z.string(), z.array(z.string().nullish())]).nullish(),
+          image: z.string().nullish(), // forma antigua: una sola imagen
+          note: z.string().nullish(),
+        }),
+      )
       .default([])
-      .transform((a) => a.filter((s) => s.label || s.image)),
+      .transform((a) =>
+        a
+          .map((s) => {
+            const list = Array.isArray(s.images) ? s.images : s.images ? [s.images] : [];
+            const images = [...list, s.image].filter((x): x is string => !!x);
+            return { label: s.label, note: s.note, images };
+          })
+          .filter((s) => s.label || s.images.length),
+      ),
     gallery: z
       .array(z.string().nullish())
       .default([])

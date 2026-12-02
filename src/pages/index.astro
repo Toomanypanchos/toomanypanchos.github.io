@@ -117,7 +117,9 @@ const stages = [
     ks: 80, ds: 11, // resorte de escala y de separación
     stretch: 1 / 6000, stretchMax: 0.16, // estirar y aplastar según la velocidad
     tilt: 1 / 250, tiltMax: 2.5, // inclinación en grados según la velocidad horizontal
-    pulse: 0.014, pulsePeriod: 1.9, // respiración suave del grupo activo (amplitud y segundos por ciclo)
+    // Gota: al activarse, el grupo da un rebote corto y desde él sale una onda hacia los demás grupos
+    drop: 0.03, dropPeriod: 0.42, dropDecay: 0.28, // rebote de escala del grupo (amplitud, segundos por ciclo, amortiguación)
+    wave: 10, waveSpeed: 1.8, waveReach: 450, // onda: px máximos, px por ms, distancia de atenuación
   };
   // Al crecer, las letras de un grupo también abren el espacio entre ellas
   const SPREAD = 0.12;
@@ -147,7 +149,7 @@ const stages = [
     let k = 1;
     new ResizeObserver(() => { k = stage.clientWidth / SW; inner.style.setProperty('--k', k.toFixed(4)); }).observe(stage);
 
-    const sim = GR.map(() => ({ bx: 0, by: 0, x: 0, y: 0, s: 1, vx: 0, vy: 0, vs: 0, tx: 0, ty: 0, ts: 1, nx: 0, ny: 0, ns: 1, at: 0, sp: 0, vsp: 0, tsp: 0, nsp: 0, pa: 0 }));
+    const sim = GR.map(() => ({ bx: 0, by: 0, x: 0, y: 0, s: 1, vx: 0, vy: 0, vs: 0, tx: 0, ty: 0, ts: 1, nx: 0, ny: 0, ns: 1, at: 0, sp: 0, vsp: 0, tsp: 0, nsp: 0, drop: -1e9, rip: -1e9, rx: 0, ry: 0, ra: 0 }));
     let g: number | null = null, pending: number | null | undefined = undefined, ptr: { x: number; y: number } | null = null;
     let running = false, last = 0, layer = 0, t: number | undefined;
     const solved: Tf[][] = [];
@@ -222,19 +224,27 @@ const stages = [
         const cr = Math.cos(rot), sr = Math.sin(rot);
         const M11 = m.s * (cr * e11 - sr * e12), M12 = m.s * (cr * e12 - sr * e22);
         let M21 = m.s * (sr * e11 + cr * e12), M22 = m.s * (sr * e12 + cr * e22);
-        // Pulso: el grupo activo respira estirándose a lo ancho mientras se encoge a lo alto, y al revés
-        m.pa += ((hi === g && !calm ? 1 : 0) - m.pa) * Math.min(1, dt * 3);
-        let N11 = M11, N12 = M12;
-        if (m.pa > 0.001) {
-          const w = (nowT / 1000) * ((2 * Math.PI) / FEEL.pulsePeriod);
-          const bx = 1 + FEEL.pulse * m.pa * Math.sin(w), by = 1 + FEEL.pulse * m.pa * Math.sin(w + 2.2);
-          N11 = M11 * bx; M21 = M21 * bx; N12 = M12 * by; M22 = M22 * by;
+        let N11 = M11, N12 = M12, wx = 0, wy = 0;
+        // Gota: rebote de escala amortiguado en el grupo recién activado
+        const td = (nowT - m.drop) / 1000;
+        if (td >= 0 && td < 1.4) {
+          const b = 1 + FEEL.drop * Math.exp(-td / FEEL.dropDecay) * Math.sin((2 * Math.PI * td) / FEEL.dropPeriod);
+          N11 *= b; N12 *= b; M21 *= b; M22 *= b;
           moving = true;
+        }
+        // Onda: los demás grupos se desplazan hacia afuera y vuelven, cuando la onda les llega
+        const tw = (nowT - m.rip) / 1000;
+        if (tw > -1 && tw < 1.4) {
+          moving = true;
+          if (tw >= 0) {
+            const a = m.ra * Math.exp(-tw / 0.3) * Math.sin((2 * Math.PI * tw) / 0.5);
+            wx = m.rx * a; wy = m.ry * a;
+          }
         }
         H.letters.forEach((i) => {
           const rx = C[i].cx - H.cx, ry = C[i].cy - H.cy;
           const q = 1 + m.sp; // la separación aleja el centro de cada letra sin agrandarla más
-          const dx = m.x + q * (N11 * rx + N12 * ry) - rx, dy = m.y + q * (M21 * rx + M22 * ry) - ry;
+          const dx = m.x + wx + q * (N11 * rx + N12 * ry) - rx, dy = m.y + wy + q * (M21 * rx + M22 * ry) - ry;
           els[i].style.transform = `translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px) matrix(${N11.toFixed(4)},${M21.toFixed(4)},${N12.toFixed(4)},${M22.toFixed(4)},0,0)`;
           els[i].style.zIndex = hi === g ? '3' : '1';
         });
@@ -254,6 +264,17 @@ const stages = [
       }
       const G = GR[g];
       setTone(G);
+      if (!calm) {
+        const t0 = performance.now();
+        GR.forEach((H, hi) => {
+          const m = sim[hi];
+          if (hi === g) { m.drop = t0; return; }
+          const vx = H.cx - G.cx, vy = H.cy - G.cy, d = Math.hypot(vx, vy) || 1;
+          m.rip = t0 + d / FEEL.waveSpeed;
+          m.rx = vx / d; m.ry = vy / d;
+          m.ra = FEEL.wave * Math.exp(-d / FEEL.waveReach);
+        });
+      }
       layer = 1 - layer;
       if (G.cover) layers[layer].forEach((s) => (s.style.backgroundImage = `url("${G.cover}")`));
       layers[layer].forEach((s) => (s.style.opacity = G.cover ? '1' : '0'));

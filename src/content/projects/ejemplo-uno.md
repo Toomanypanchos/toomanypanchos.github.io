@@ -8,14 +8,20 @@ categories: [n, brer]
 cover: /media/oficina-personajes.webp
 process:
   - label: Boceto
-    image: /media/ejemplo-1-boceto.svg
+    images:
+      - /media/ejemplo-1-boceto.svg
+      - /media/ejemplo-1-styleframe.svg
+      - /media/ejemplo-1-animatic.svg
     note: Aquí va una línea sobre qué se decidió en esta etapa.
   - label: Styleframe
-    image: /media/ejemplo-1-styleframe.svg
+    images:
+      - /media/ejemplo-1-styleframe.svg
   - label: Animatic
-    image: /media/ejemplo-1-animatic.svg
+    images:
+      - /media/ejemplo-1-animatic.svg
   - label: Final
-    image: /media/ejemplo-1-final.svg
+    images:
+      - /media/ejemplo-1-final.svg
 gallery:
   - /media/ejemplo-1-final.svg
   - /media/ejemplo-1-styleframe.svg

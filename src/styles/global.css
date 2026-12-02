@@ -108,8 +108,16 @@ button { font: inherit; color: inherit; }
 .big-say { margin: 0; font-family: var(--disp); font-weight: 700; font-size: clamp(28px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -0.03em; }
 .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
 .step { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: start; }
-.step img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; background: var(--sand); }
+/* Las imágenes de proceso se muestran completas, sin recortar */
+.step img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 20px; background: var(--sand); }
 .step[hidden] { display: none; }
+/* Carrusel de imágenes de una etapa */
+.reel { min-width: 0; }
+.reel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 20px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.reel-track::-webkit-scrollbar { display: none; }
+.reel-track img { flex: 0 0 100%; scroll-snap-align: start; border-radius: 0; }
+.reel-ui { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.reel-ui .pill { padding: 8px 14px; }
 .gal { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
 .gal img { width: 100%; border-radius: 20px; }
 .lottie { aspect-ratio: 16 / 9; border-radius: 20px; background: var(--paper); overflow: hidden; }

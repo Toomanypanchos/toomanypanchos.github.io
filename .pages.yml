@@ -84,9 +84,12 @@ content:
           - name: label
             label: Etapa
             type: string
-          - name: image
-            label: Imagen
+          - name: images
+            label: Imágenes
             type: image
+            description: Puedes subir varias. Se muestran como un carrusel dentro de la etapa.
+            options:
+              multiple: true
           - name: note
             label: Nota
             type: text

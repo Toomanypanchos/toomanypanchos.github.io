@@ -8,9 +8,11 @@ categories: [pa, o]
 cover: /media/muro-de-luz.webp
 process:
   - label: Styleframe
-    image: /media/ejemplo-2-styleframe.svg
+    images:
+      - /media/ejemplo-2-styleframe.svg
   - label: Final
-    image: /media/ejemplo-2-final.svg
+    images:
+      - /media/ejemplo-2-final.svg
 order: 2
 ---
 
