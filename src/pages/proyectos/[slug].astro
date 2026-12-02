@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { projects, categories, catName } from '../../lib/data';
+import { projects, catName } from '../../lib/data';
+import { sized, sizedAll, type Img } from '../../lib/imgsize';
 import { render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -10,11 +11,9 @@ export async function getStaticPaths() {
 const { p, next } = Astro.props;
 const d = p.data;
 const { Content } = await render(p);
-const cats = await categories();
-const main = cats.find((c) => c.key === d.categories[0])!;
 
 // Convierte un link de YouTube o Vimeo en su versión para incrustar
-function embed(url?: string) {
+function embed(url?: string | null) {
   if (!url) return null;
   const yt = url.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
   if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0`;
@@ -23,80 +22,110 @@ function embed(url?: string) {
   return null;
 }
 const video = embed(d.video);
+const cover = await sized(d.cover);
+
+// Diseño de cada etapa según sus imágenes:
+// una → todo el ancho; dos o tres → fila de igual altura; cuatro o más → tira horizontal que se arrastra
+const steps = await Promise.all(
+  d.process.map(async (s, i) => {
+    const imgs = await sizedAll(s.images);
+    const kind = imgs.length === 0 ? 'text' : imgs.length === 1 ? 'one' : imgs.length <= 3 ? 'row' : 'strip';
+    return { ...s, n: String(i + 1).padStart(2, '0'), imgs, kind };
+  }),
+);
+
+// Galería en filas alternadas de 1, 2 y 3 imágenes de igual altura (ninguna se recorta)
+const gallery = await sizedAll(d.gallery);
+const rows: Img[][] = [];
+for (let i = 0, k = 0; i < gallery.length; k++) {
+  const size = [1, 2, 3, 2][k % 4];
+  rows.push(gallery.slice(i, i + size));
+  i += size;
+}
+const nextCover = await sized(next.data.cover);
 ---
 
 <Base title={d.title} description={d.summary} image={d.cover}>
-  <article class="wrap">
-    <a href={`/categoria/${main.key}/`} class="mono ul">← {main.name}</a>
-    <h1 class="disp h1 proj-title" data-split>{d.title}</h1>
-    <ul class="stickers" aria-label="Categorías">
-      {
-        d.categories.map((k, i) => (
-          <li>
-            <a href={`/categoria/${k}/`} class={`sticker spring s${i % 3}`} style={`--r:${[-2.5, 1.8, -1.2, 2.4][i % 4]}deg`}>
-              {catName(k)} <span aria-hidden="true">↗</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    <dl class="meta">
-      <div><dt class="mono">Cliente</dt><dd>{d.client || 'Personal'}</dd></div>
-      <div><dt class="mono">Mi rol</dt><dd>{d.role}</dd></div>
-      <div><dt class="mono">Año</dt><dd>{d.year}</dd></div>
-    </dl>
+  <article class="proj">
+    <header class="wrap proj-head">
+      <a href={`/categoria/${d.categories[0]}/`} class="mono ul">← {catName(d.categories[0])}</a>
+      <h1 class="disp proj-title" data-split>{d.title}</h1>
+      <ul class="stickers" aria-label="Categorías">
+        {
+          d.categories.map((k, i) => (
+            <li>
+              <a href={`/categoria/${k}/`} class={`sticker spring s${i % 3}`} style={`--r:${[-2.5, 1.8, -1.2, 2.4][i % 4]}deg`}>
+                {catName(k)} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </header>
 
-    <div class="hero" style={`view-transition-name:vt-cover-${p.id}`} id="hero">
-      <img src={d.cover} alt={`Portada de ${d.title}`} />
+    <!-- Portada a todo el ancho -->
+    <div class="proj-hero" style={`view-transition-name:vt-cover-${p.id};--a:${cover.a}`} id="hero">
+      <img src={d.cover} alt={`Portada de ${d.title}`} width={cover.w} height={cover.h} data-zoom data-parallax />
       {video && <button class="pill red big spring play" id="play" data-src={video}>▶ Ver pieza</button>}
     </div>
 
-    <div class="sec two" data-reveal>
-      <p class="big-say">{d.summary}</p>
-      <div class="prose"><Content /></div>
-    </div>
+    <section class="wrap proj-intro" data-reveal>
+      <p class="proj-lede">{d.summary}</p>
+      <div class="proj-side">
+        <dl class="proj-meta">
+          <div><dt class="mono">Cliente</dt><dd>{d.client || 'Personal'}</dd></div>
+          <div><dt class="mono">Mi rol</dt><dd>{d.role}</dd></div>
+          <div><dt class="mono">Año</dt><dd>{d.year}</dd></div>
+        </dl>
+        <div class="prose"><Content /></div>
+      </div>
+    </section>
 
     {
       d.lottie && (
-        <div class="sec" data-reveal>
-          <p class="mono" style="margin:0 0 18px">En movimiento</p>
+        <section class="wide sec" data-reveal>
           <div class="lottie" data-lottie={d.lottie} />
-        </div>
+        </section>
       )
     }
 
     {
-      d.process.length > 0 && (
-        <section class="sec" data-reveal>
-          <p class="mono" style="margin:0 0 18px">Proceso</p>
-          <div class="tabs" role="tablist" aria-label="Etapas del proceso">
-            {d.process.map((s, i) => (
-              <button class="pill spring" role="tab" id={`tab-${i}`} aria-controls={`step-${i}`} aria-selected={i === 0 ? 'true' : 'false'} aria-pressed={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
-                {String(i + 1).padStart(2, '0')} {s.label ?? 'Etapa'}
-              </button>
-            ))}
-          </div>
-          {d.process.map((s, i) => (
-            <div class="step" role="tabpanel" id={`step-${i}`} aria-labelledby={`tab-${i}`} hidden={i !== 0}>
-              {s.images.length === 1 && <img src={s.images[0]} alt={s.label ?? ''} loading="lazy" />}
-              {s.images.length > 1 && (
-                <div class="reel" data-reel>
-                  <div class="reel-track" tabindex="0" data-lenis-prevent aria-label={`Imágenes de ${s.label ?? 'la etapa'}`}>
-                    {s.images.map((src, j) => (
-                      <img src={src} alt={`${s.label ?? 'Etapa'} ${j + 1} de ${s.images.length}`} loading="lazy" />
-                    ))}
-                  </div>
-                  <div class="reel-ui">
+      steps.length > 0 && (
+        <section class="sec proc" aria-label="Proceso">
+          <p class="wrap mono proc-kicker">Proceso</p>
+          {steps.map((s) => (
+            <div class={`stage stage-${s.kind}`}>
+              <div class="stage-label">
+                <span class="mono red">{s.n}</span>
+                {s.label && <h2 class="stage-t">{s.label}</h2>}
+                {s.note && <p>{s.note}</p>}
+                {s.kind === 'strip' && (
+                  <div class="strip-ui">
                     <button class="pill spring" data-prev aria-label="Imagen anterior">←</button>
-                    <span class="mono" data-count>1 / {s.images.length}</span>
+                    <span class="mono" data-count>1 / {s.imgs.length}</span>
                     <button class="pill spring" data-next aria-label="Imagen siguiente">→</button>
                   </div>
+                )}
+              </div>
+              {s.kind === 'one' && (
+                <figure class="stage-media">
+                  <img src={s.imgs[0].src} width={s.imgs[0].w} height={s.imgs[0].h} alt={s.label ?? ''} loading="lazy" data-zoom data-reveal-img style={`--a:${s.imgs[0].a}`} />
+                </figure>
+              )}
+              {s.kind === 'row' && (
+                <div class="stage-media jrow">
+                  {s.imgs.map((im, j) => (
+                    <img src={im.src} width={im.w} height={im.h} alt={`${s.label ?? 'Etapa'} ${j + 1}`} loading="lazy" data-zoom data-reveal-img style={`flex-grow:${im.a.toFixed(3)}`} />
+                  ))}
                 </div>
               )}
-              <div>
-                {s.label && <p class="big-say" style="font-size:34px">{s.label}</p>}
-                {s.note && <p class="prose">{s.note}</p>}
-              </div>
+              {s.kind === 'strip' && (
+                <div class="strip" data-strip tabindex="0" data-lenis-prevent aria-label={`Imágenes de ${s.label ?? 'la etapa'}`}>
+                  {s.imgs.map((im, j) => (
+                    <img src={im.src} width={im.w} height={im.h} alt={`${s.label ?? 'Etapa'} ${j + 1} de ${s.imgs.length}`} loading="lazy" draggable="false" data-zoom style={`--a:${im.a.toFixed(3)}`} />
+                  ))}
+                </div>
+              )}
             </div>
           ))}
         </section>
@@ -104,10 +133,14 @@ const video = embed(d.video);
     }
 
     {
-      d.gallery.length > 0 && (
-        <section class="sec gal">
-          {d.gallery.map((src) => (
-            <img src={src} alt="" loading="lazy" data-reveal class="lift" />
+      rows.length > 0 && (
+        <section class="wide sec gal2" aria-label="Galería">
+          {rows.map((row) => (
+            <div class="jrow">
+              {row.map((im) => (
+                <img src={im.src} width={im.w} height={im.h} alt="" loading="lazy" data-zoom data-reveal-img style={`flex-grow:${im.a.toFixed(3)}`} />
+              ))}
+            </div>
           ))}
         </section>
       )
@@ -115,7 +148,7 @@ const video = embed(d.video);
 
     {
       d.credits.length > 0 && (
-        <section class="sec" data-reveal>
+        <section class="wrap sec" data-reveal>
           <p class="mono" style="margin:0 0 14px">Créditos</p>
           <dl class="meta" style="border:0;margin:0;padding:0">
             {d.credits.map((c) => (
@@ -128,52 +161,188 @@ const video = embed(d.video);
 
     {
       next.id !== p.id && (
-        <a href={`/proyectos/${next.id}/`} class="next lift">
-          <span>
-            <span class="mono mute" style="display:block">Siguiente proyecto</span>
-            <span class="t">{next.data.title} →</span>
+        <a href={`/proyectos/${next.id}/`} class="next-band" aria-label={`Siguiente proyecto: ${next.data.title}`}>
+          <div class="next-img" style={`view-transition-name:vt-cover-${next.id}`}>
+            <img src={next.data.cover} alt="" width={nextCover.w} height={nextCover.h} loading="lazy" />
+          </div>
+          <span class="wrap next-txt">
+            <span class="mono">Siguiente proyecto</span>
+            <span class="next-t">{next.data.title} →</span>
           </span>
         </a>
       )
     }
   </article>
+
+  <!-- Vista ampliada de imágenes -->
+  <div class="lb" id="lb" hidden>
+    <div class="lb-bg" data-close></div>
+    <img class="lb-img" alt="" />
+    <button class="lb-btn lb-close" data-close aria-label="Cerrar">✕</button>
+    <button class="lb-btn lb-prev" data-prev aria-label="Imagen anterior">←</button>
+    <button class="lb-btn lb-next" data-next aria-label="Imagen siguiente">→</button>
+    <span class="lb-count mono" aria-live="polite"></span>
+  </div>
 </Base>
 
 <script>
-  // Pestañas del proceso con teclado (flechas izquierda/derecha)
-  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-  const pick = (i: number) =>
-    tabs.forEach((t, k) => {
-      const on = k === i;
-      t.setAttribute('aria-selected', String(on));
-      t.setAttribute('aria-pressed', String(on));
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(`step-${k}`)!.hidden = !on;
-      if (on) t.focus({ preventScroll: true });
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lenis = () => (window as any).__lenis;
+
+  if (!calm) {
+    // Portada: leve parallax al hacer scroll
+    const hero = document.querySelector<HTMLElement>('[data-parallax]');
+    if (hero) gsap.fromTo(hero, { yPercent: -4, scale: 1.08 }, { yPercent: 6, scale: 1.02, ease: 'none', scrollTrigger: { trigger: hero.parentElement, start: 'top top', end: 'bottom top', scrub: true } });
+
+    // Imágenes: se abren desde un recorte al entrar en pantalla
+    gsap.utils.toArray<HTMLElement>('[data-reveal-img]').forEach((el) => {
+      gsap.fromTo(
+        el,
+        { clipPath: 'inset(10% 6% 10% 6% round 28px)', scale: 1.06, opacity: 0.4 },
+        { clipPath: 'inset(0% 0% 0% 0% round 18px)', scale: 1, opacity: 1, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } },
+      );
     });
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => pick(i));
-    t.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') pick((i + 1) % tabs.length);
-      if (e.key === 'ArrowLeft') pick((i - 1 + tabs.length) % tabs.length);
+    // Tiras horizontales: las imágenes entran en cascada
+    document.querySelectorAll<HTMLElement>('[data-strip]').forEach((strip) => {
+      gsap.from(strip.querySelectorAll('img'), { x: 120, opacity: 0, duration: 1, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: strip, start: 'top 85%', once: true } });
     });
+  }
+
+  // Tiras: arrastrar con el mouse, flechas y contador
+  document.querySelectorAll<HTMLElement>('.stage-strip').forEach((stage) => {
+    const strip = stage.querySelector<HTMLElement>('[data-strip]')!;
+    const imgs = Array.from(strip.querySelectorAll('img'));
+    const count = stage.querySelector('[data-count]');
+    const current = () => {
+      const x = strip.scrollLeft + 1;
+      let i = 0;
+      imgs.forEach((im, k) => { if (im.offsetLeft - strip.offsetLeft <= x + 40) i = k; });
+      return i;
+    };
+    const go = (i: number) => {
+      const k = Math.max(0, Math.min(imgs.length - 1, i));
+      strip.scrollTo({ left: imgs[k].offsetLeft - strip.offsetLeft - parseFloat(getComputedStyle(strip).paddingLeft), behavior: 'smooth' });
+    };
+    stage.querySelector('[data-prev]')?.addEventListener('click', () => go(current() - 1));
+    stage.querySelector('[data-next]')?.addEventListener('click', () => go(current() + 1));
+    strip.addEventListener('scroll', () => { if (count) count.textContent = `${current() + 1} / ${imgs.length}`; }, { passive: true });
+    strip.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+    });
+    // arrastre con inercia
+    let down = false, sx = 0, sl = 0, moved = 0, v = 0, lx = 0, lt = 0, pid = 0;
+    strip.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      down = true; moved = 0; sx = lx = e.clientX; sl = strip.scrollLeft; lt = performance.now(); pid = e.pointerId;
+    });
+    strip.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const now = performance.now();
+      v = (e.clientX - lx) / Math.max(1, now - lt); lx = e.clientX; lt = now;
+      moved = Math.max(moved, Math.abs(e.clientX - sx));
+      if (moved < 6) return; // aún es un clic, no un arrastre
+      if (!strip.classList.contains('drag')) { strip.classList.add('drag'); strip.setPointerCapture(pid); }
+      strip.scrollLeft = sl - (e.clientX - sx);
+    });
+    const up = () => {
+      if (!down) return;
+      down = false;
+      if (!strip.classList.contains('drag')) return;
+      strip.classList.remove('drag');
+      strip.scrollBy({ left: -v * 320, behavior: 'smooth' });
+    };
+    strip.addEventListener('pointerup', up);
+    strip.addEventListener('pointercancel', up);
+    // un arrastre no debe abrir la vista ampliada
+    strip.addEventListener('click', (e) => { if (moved > 6) { e.stopPropagation(); e.preventDefault(); } }, true);
   });
 
-  // Carruseles de imágenes dentro de cada etapa del proceso
-  document.querySelectorAll<HTMLElement>('[data-reel]').forEach((reel) => {
-    const track = reel.querySelector<HTMLElement>('.reel-track')!;
-    const imgs = Array.from(track.querySelectorAll('img'));
-    const count = reel.querySelector('[data-count]')!;
-    const at = () => Math.round(track.scrollLeft / track.clientWidth);
-    const go = (i: number) => track.scrollTo({ left: Math.max(0, Math.min(imgs.length - 1, i)) * track.clientWidth, behavior: 'smooth' });
-    reel.querySelector('[data-prev]')!.addEventListener('click', () => go(at() - 1));
-    reel.querySelector('[data-next]')!.addEventListener('click', () => go(at() + 1));
-    track.addEventListener('scroll', () => { count.textContent = `${at() + 1} / ${imgs.length}`; }, { passive: true });
-    track.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(at() + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(at() - 1); }
+  // Vista ampliada: la imagen crece desde su lugar hasta llenar la pantalla
+  const lb = document.getElementById('lb')!;
+  const big = lb.querySelector<HTMLImageElement>('.lb-img')!;
+  const counter = lb.querySelector('.lb-count')!;
+  const items = Array.from(document.querySelectorAll<HTMLImageElement>('[data-zoom]'));
+  let at = -1, busy = false;
+  const fit = (im: HTMLImageElement) => {
+    const W = innerWidth, H = innerHeight, pad = innerWidth < 640 ? 12 : 56;
+    const a = (im.naturalWidth || +im.getAttribute('width')!) / (im.naturalHeight || +im.getAttribute('height')!);
+    let w = W - pad * 2, h = w / a;
+    if (h > H - pad * 2) { h = H - pad * 2; w = h * a; }
+    return { left: (W - w) / 2, top: (H - h) / 2, width: w, height: h };
+  };
+  const rectOf = (el: HTMLElement) => { const r = el.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; };
+  function show(i: number, from?: HTMLElement) {
+    at = (i + items.length) % items.length;
+    const src = items[at];
+    big.src = src.currentSrc || src.src;
+    big.alt = src.alt;
+    counter.textContent = `${at + 1} / ${items.length}`;
+    const end = fit(src);
+    if (from && !calm) {
+      gsap.fromTo(big, { ...rectOf(from), borderRadius: 18 }, { ...end, borderRadius: 6, duration: 0.7, ease: 'expo.out' });
+    } else {
+      gsap.fromTo(big, { ...end, opacity: 0, scale: 0.96 }, { ...end, opacity: 1, scale: 1, duration: calm ? 0 : 0.4, ease: 'power2.out' });
+    }
+  }
+  function open(i: number) {
+    if (busy) return;
+    lb.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    lenis()?.stop();
+    gsap.fromTo(lb.querySelector('.lb-bg'), { opacity: 0 }, { opacity: 1, duration: calm ? 0 : 0.45 });
+    gsap.fromTo(lb.querySelectorAll('.lb-btn, .lb-count'), { opacity: 0 }, { opacity: 1, duration: 0.3, delay: 0.25 });
+    show(i, items[i]);
+    lb.querySelector<HTMLElement>('.lb-close')!.focus({ preventScroll: true });
+  }
+  function close() {
+    if (lb.hidden || busy) return;
+    busy = true;
+    const back = items[at];
+    const r = back.getBoundingClientRect();
+    const visible = r.bottom > 0 && r.top < innerHeight;
+    gsap.to(lb.querySelector('.lb-bg'), { opacity: 0, duration: 0.4 });
+    gsap.to(lb.querySelectorAll('.lb-btn, .lb-count'), { opacity: 0, duration: 0.2 });
+    gsap.to(big, {
+      ...(visible && !calm ? { ...rectOf(back), borderRadius: 18 } : { opacity: 0 }),
+      duration: calm ? 0 : 0.55,
+      ease: 'expo.inOut',
+      onComplete: () => {
+        lb.hidden = true; busy = false;
+        gsap.set(big, { clearProps: 'all' });
+        document.documentElement.style.overflow = '';
+        lenis()?.start();
+        back.focus?.({ preventScroll: true });
+      },
     });
+  }
+  items.forEach((im, i) => {
+    im.tabIndex = 0;
+    im.setAttribute('role', 'button');
+    im.setAttribute('aria-label', `Ampliar imagen ${i + 1} de ${items.length}`);
+    im.addEventListener('click', () => open(i));
+    im.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
   });
+  lb.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', close));
+  lb.querySelector('.lb-prev')!.addEventListener('click', () => show(at - 1));
+  lb.querySelector('.lb-next')!.addEventListener('click', () => show(at + 1));
+  addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight') show(at + 1);
+    if (e.key === 'ArrowLeft') show(at - 1);
+  });
+  // deslizar en pantallas táctiles
+  let tx = 0;
+  lb.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+  });
+  addEventListener('resize', () => { if (!lb.hidden) gsap.set(big, fit(items[at])); });
 
   // El video se carga solo al pedirlo, para no pesar en la primera visita
   const play = document.getElementById('play');
@@ -193,13 +362,7 @@ const video = embed(d.video);
       if (!e.isIntersecting) return;
       io.disconnect();
       const { default: lottie } = await import('lottie-web/build/player/lottie_light');
-      lottie.loadAnimation({
-        container: box,
-        renderer: 'svg',
-        loop: true,
-        autoplay: !matchMedia('(prefers-reduced-motion: reduce)').matches,
-        path: box.dataset.lottie,
-      });
+      lottie.loadAnimation({ container: box, renderer: 'svg', loop: true, autoplay: !calm, path: box.dataset.lottie });
     }, { rootMargin: '200px' }).observe(box);
   }
 </script>
