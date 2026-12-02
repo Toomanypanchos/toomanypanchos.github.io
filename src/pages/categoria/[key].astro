@@ -8,6 +8,15 @@ export async function getStaticPaths() {
 }
 const cats = await categories();
 const cur = cats.find((c) => c.key === Astro.props.key)!;
+// Formas irregulares para los botones de categoría, con cortes como el lettering del nombre
+const SHAPES = [
+  'polygon(0 7%, 98% 0, 100% 91%, 3% 100%)',
+  'polygon(3% 0, 100% 9%, 96% 100%, 0 92%)',
+  'polygon(0 0, 95% 6%, 100% 100%, 5% 93%)',
+  'polygon(2% 11%, 100% 0, 97% 95%, 0 100%)',
+  'polygon(0 4%, 100% 0, 98% 100%, 4% 90%)',
+];
+const TILT = [-1.6, 1.1, -0.7, 1.7, -1.2, 0.8, -1.9];
 ---
 
 <Base title={cur.name} description={cur.blurb} image={cur.cover || undefined} darkBg={cur.tone.bg}>
@@ -18,9 +27,16 @@ const cur = cats.find((c) => c.key === Astro.props.key)!;
 
     <nav class="chips" aria-label="Categorías">
       {
-        cats.map((c) => (
-          <a href={`/categoria/${c.key}/`} class="pill spring" aria-current={c.key === cur.key ? 'page' : undefined}>
-            {c.name}
+        cats.map((c, i) => (
+          <a
+            href={`/categoria/${c.key}/`}
+            class="chip"
+            aria-current={c.key === cur.key ? 'page' : undefined}
+            style={`--cp:${SHAPES[i % SHAPES.length]};--r:${TILT[i % TILT.length]}deg`}
+            data-r={TILT[i % TILT.length]}
+          >
+            {c.cover && <span class="chip-img" style={`background-image:url("${c.cover}")`} aria-hidden="true" />}
+            <span class="chip-t">{c.name}</span>
           </a>
         ))
       }
@@ -51,6 +67,46 @@ const cur = cats.find((c) => c.key === Astro.props.key)!;
 </Base>
 
 <script>
+  import gsap from 'gsap';
+
+  // Botones de categoría con el mismo comportamiento que los grupos de letras:
+  // el que está bajo el cursor crece con un rebote elástico, se endereza y empuja a sus vecinos
+  const chips = Array.from(document.querySelectorAll<HTMLElement>('.chip'));
+  const nav = document.querySelector<HTMLElement>('.chips');
+  const tilt = chips.map((c) => Number(c.dataset.r));
+  if (nav && matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    chips.forEach((c, i) => gsap.set(c, { rotation: tilt[i] }));
+    nav.classList.add('js-chips');
+    let active = -1;
+    chips.forEach((c, i) => {
+      c.addEventListener('mouseenter', () => {
+        active = i;
+        gsap.to(c, { scale: 1.14, rotation: 0, duration: 0.8, ease: 'elastic.out(1, 0.42)', overwrite: 'auto' });
+        const rc = c.getBoundingClientRect();
+        chips.forEach((o, j) => {
+          if (j === i) return;
+          const ro = o.getBoundingClientRect();
+          const dx = ro.left + ro.width / 2 - (rc.left + rc.width / 2), dy = ro.top + ro.height / 2 - (rc.top + rc.height / 2);
+          const d = Math.hypot(dx, dy) || 1, f = Math.exp(-d / 260);
+          gsap.to(o, {
+            x: (dx / d) * 16 * f, y: (dy / d) * 10 * f, scale: 1 - 0.05 * f, rotation: tilt[j],
+            duration: 0.9, delay: d / 2400, ease: 'elastic.out(1, 0.5)', overwrite: 'auto',
+          });
+        });
+      });
+      // leve imán hacia el cursor en el botón activo
+      c.addEventListener('mousemove', (e) => {
+        if (active !== i) return;
+        const r = c.getBoundingClientRect();
+        gsap.to(c, { x: (e.clientX - r.left - r.width / 2) * 0.18, y: (e.clientY - r.top - r.height / 2) * 0.3, duration: 0.5, ease: 'power3.out', overwrite: false });
+      });
+    });
+    nav.addEventListener('mouseleave', () => {
+      active = -1;
+      chips.forEach((o, j) => gsap.to(o, { x: 0, y: 0, scale: 1, rotation: tilt[j], duration: 1, ease: 'elastic.out(1, 0.5)', overwrite: 'auto' }));
+    });
+  }
+
   // El loop de previsualización se reproduce solo al pasar el cursor (y se carga en ese momento)
   if (matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll<HTMLElement>('.pcard').forEach((card) => {
