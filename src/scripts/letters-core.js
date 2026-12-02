@@ -141,6 +141,12 @@ function makeLetterCore(L, M, groups) {
     const far = Math.max(Math.hypot(fx, fy), Math.hypot(w - fx, fy), Math.hypot(fx, h - fy), Math.hypot(w - fx, h - fy));
     return (far / (L[fi].pr * T[fi].s * k)) * 1.08;
   }
-  return { solve, pick, maskPath, zoomMax };
+  // Distancia mínima entre el grupo ag y los demás (para verificar holguras)
+  function minGap(T, ag) {
+    let m = Infinity;
+    for (const i of groups[ag]) for (let j = 0; j < L.length; j++) if (gOf[j] !== ag) m = Math.min(m, gap(xf(i, T[i]), xf(j, T[j])));
+    return m;
+  }
+  return { solve, pick, maskPath, zoomMax, minGap };
 }
 export { makeLetterCore };

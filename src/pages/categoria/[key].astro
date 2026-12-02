@@ -33,6 +33,7 @@ const cur = cats.find((c) => c.key === Astro.props.key)!;
             <a href={`/proyectos/${p.id}/`} class="pcard" data-reveal>
               <div class="pcard-img" style={`view-transition-name:vt-cover-${p.id}`}>
                 <img src={p.data.cover} alt="" loading="lazy" decoding="async" />
+                {p.data.preview && <video src={p.data.preview} muted loop playsinline preload="none" aria-hidden="true" />}
               </div>
               <div class="pcard-info">
                 <span class="pcard-t">{p.data.title}</span>
@@ -48,3 +49,15 @@ const cur = cats.find((c) => c.key === Astro.props.key)!;
     }
   </section>
 </Base>
+
+<script>
+  // El loop de previsualización se reproduce solo al pasar el cursor (y se carga en ese momento)
+  if (matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('.pcard').forEach((card) => {
+      const v = card.querySelector('video');
+      if (!v) return;
+      card.addEventListener('mouseenter', () => { v.play().catch(() => {}); card.classList.add('playing'); });
+      card.addEventListener('mouseleave', () => { v.pause(); card.classList.remove('playing'); });
+    });
+  }
+</script>

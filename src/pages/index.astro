@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
-import { LETTERS, LETTERS_V, STAGE_H, STAGE_V, categories, catName } from '../lib/data';
+import { LETTERS, LETTERS_V, STAGE_H, STAGE_V, categories } from '../lib/data';
 
 const cats = await categories();
 // Cada composición agrupa sus letras de forma distinta (en vertical: Bre y Ra)
@@ -63,17 +63,12 @@ const stages = [
       cats.map((c) => (
         <section>
           <a href={`/categoria/${c.key}/`} class="cat-row">
-            <span class="mono">{c.n}</span>
-            <b>{c.label}</b>
             <span class="nm">{c.name}</span>
-            <span class="mono">{c.items.length} →</span>
+            <span aria-hidden="true">→</span>
           </a>
           {c.items.map((p) => (
             <a href={`/proyectos/${p.id}/`} class="p-row">
-              <span />
-              <span>
-                {p.data.title} <span class="mute" style="font-weight:500;font-size:14px">· {p.data.categories.map(catName).join(' · ')}</span>
-              </span>
+              <span>{p.data.title}</span>
               <span class="mono">{p.data.year}</span>
             </a>
           ))}
@@ -122,6 +117,7 @@ const stages = [
     ks: 80, ds: 11, // resorte de escala y de separación
     stretch: 1 / 6000, stretchMax: 0.16, // estirar y aplastar según la velocidad
     tilt: 1 / 250, tiltMax: 2.5, // inclinación en grados según la velocidad horizontal
+    pulse: 0.014, pulsePeriod: 1.9, // respiración suave del grupo activo (amplitud y segundos por ciclo)
   };
   // Al crecer, las letras de un grupo también abren el espacio entre ellas
   const SPREAD = 0.12;
@@ -151,7 +147,7 @@ const stages = [
     let k = 1;
     new ResizeObserver(() => { k = stage.clientWidth / SW; inner.style.setProperty('--k', k.toFixed(4)); }).observe(stage);
 
-    const sim = GR.map(() => ({ bx: 0, by: 0, x: 0, y: 0, s: 1, vx: 0, vy: 0, vs: 0, tx: 0, ty: 0, ts: 1, nx: 0, ny: 0, ns: 1, at: 0, sp: 0, vsp: 0, tsp: 0, nsp: 0 }));
+    const sim = GR.map(() => ({ bx: 0, by: 0, x: 0, y: 0, s: 1, vx: 0, vy: 0, vs: 0, tx: 0, ty: 0, ts: 1, nx: 0, ny: 0, ns: 1, at: 0, sp: 0, vsp: 0, tsp: 0, nsp: 0, pa: 0 }));
     let g: number | null = null, pending: number | null | undefined = undefined, ptr: { x: number; y: number } | null = null;
     let running = false, last = 0, layer = 0, t: number | undefined;
     const solved: Tf[][] = [];
@@ -225,12 +221,21 @@ const stages = [
         const e11 = a1 * cph * cph + a2 * sph * sph, e12 = (a1 - a2) * cph * sph, e22 = a1 * sph * sph + a2 * cph * cph;
         const cr = Math.cos(rot), sr = Math.sin(rot);
         const M11 = m.s * (cr * e11 - sr * e12), M12 = m.s * (cr * e12 - sr * e22);
-        const M21 = m.s * (sr * e11 + cr * e12), M22 = m.s * (sr * e12 + cr * e22);
+        let M21 = m.s * (sr * e11 + cr * e12), M22 = m.s * (sr * e12 + cr * e22);
+        // Pulso: el grupo activo respira estirándose a lo ancho mientras se encoge a lo alto, y al revés
+        m.pa += ((hi === g && !calm ? 1 : 0) - m.pa) * Math.min(1, dt * 3);
+        let N11 = M11, N12 = M12;
+        if (m.pa > 0.001) {
+          const w = (nowT / 1000) * ((2 * Math.PI) / FEEL.pulsePeriod);
+          const bx = 1 + FEEL.pulse * m.pa * Math.sin(w), by = 1 + FEEL.pulse * m.pa * Math.sin(w + 2.2);
+          N11 = M11 * bx; M21 = M21 * bx; N12 = M12 * by; M22 = M22 * by;
+          moving = true;
+        }
         H.letters.forEach((i) => {
           const rx = C[i].cx - H.cx, ry = C[i].cy - H.cy;
           const q = 1 + m.sp; // la separación aleja el centro de cada letra sin agrandarla más
-          const dx = m.x + q * (M11 * rx + M12 * ry) - rx, dy = m.y + q * (M21 * rx + M22 * ry) - ry;
-          els[i].style.transform = `translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px) matrix(${M11.toFixed(4)},${M21.toFixed(4)},${M12.toFixed(4)},${M22.toFixed(4)},0,0)`;
+          const dx = m.x + q * (N11 * rx + N12 * ry) - rx, dy = m.y + q * (M21 * rx + M22 * ry) - ry;
+          els[i].style.transform = `translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px) matrix(${N11.toFixed(4)},${M21.toFixed(4)},${N12.toFixed(4)},${M22.toFixed(4)},0,0)`;
           els[i].style.zIndex = hi === g ? '3' : '1';
         });
       });

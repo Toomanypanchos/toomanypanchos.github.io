@@ -72,15 +72,15 @@ const video = embed(d.video);
           <div class="tabs" role="tablist" aria-label="Etapas del proceso">
             {d.process.map((s, i) => (
               <button class="pill spring" role="tab" id={`tab-${i}`} aria-controls={`step-${i}`} aria-selected={i === 0 ? 'true' : 'false'} aria-pressed={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
-                {String(i + 1).padStart(2, '0')} {s.label}
+                {String(i + 1).padStart(2, '0')} {s.label ?? 'Etapa'}
               </button>
             ))}
           </div>
           {d.process.map((s, i) => (
             <div class="step" role="tabpanel" id={`step-${i}`} aria-labelledby={`tab-${i}`} hidden={i !== 0}>
-              <img src={s.image} alt={s.label} loading="lazy" />
+              {s.image && <img src={s.image} alt={s.label ?? ''} loading="lazy" />}
               <div>
-                <p class="big-say" style="font-size:34px">{s.label}</p>
+                {s.label && <p class="big-say" style="font-size:34px">{s.label}</p>}
                 {s.note && <p class="prose">{s.note}</p>}
               </div>
             </div>

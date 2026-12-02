@@ -11,20 +11,28 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     year: z.coerce.number(),
-    client: z.string().optional(),
-    role: z.string(),
+    client: z.string().nullish(),
+    role: z.string().transform((s) => s.trim()),
     summary: z.string(),
     categories: z.array(z.enum(keys)).min(1),
     cover: z.string(),
-    homeCover: z.string().optional(),
-    preview: z.string().optional(),
-    video: z.string().optional(),
-    lottie: z.string().optional(),
+    homeCover: z.string().nullish(),
+    preview: z.string().nullish(),
+    video: z.string().nullish(),
+    lottie: z.string().nullish(),
+    // El panel permite dejar campos vacíos: aquí se aceptan y las entradas incompletas se descartan
     process: z
-      .array(z.object({ label: z.string(), image: z.string(), note: z.string().optional() }))
-      .default([]),
-    gallery: z.array(z.string()).default([]),
-    credits: z.array(z.object({ role: z.string(), name: z.string() })).default([]),
+      .array(z.object({ label: z.string().nullish(), image: z.string().nullish(), note: z.string().nullish() }))
+      .default([])
+      .transform((a) => a.filter((s) => s.label || s.image)),
+    gallery: z
+      .array(z.string().nullish())
+      .default([])
+      .transform((a) => a.filter((s): s is string => !!s)),
+    credits: z
+      .array(z.object({ role: z.string().nullish(), name: z.string().nullish() }))
+      .default([])
+      .transform((a) => a.filter((c) => c.role && c.name)),
     order: z.coerce.number().default(100),
     draft: z.boolean().default(false),
   }),

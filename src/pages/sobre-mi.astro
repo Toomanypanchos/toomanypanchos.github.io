@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Glyphs from '../components/Glyphs.astro';
 import site from '../data/site.json';
 import { categories } from '../lib/data';
 const cats = await categories();
@@ -25,15 +24,11 @@ const tones = [
   </section>
 
   <section class="wrap sec">
-    <p class="mono" style="margin:0 0 22px">Lo que hago · una categoría por grupo de letras</p>
+    <p class="mono" style="margin:0 0 22px">Lo que hago</p>
     <div class="cards4">
       {
         cats.map((c, i) => (
           <a href={`/categoria/${c.key}/`} class="svc lift" data-reveal style={`background:${tones[i % 4][0]};color:${tones[i % 4][1]}`}>
-            <span style="display:flex;justify-content:space-between;align-items:flex-start">
-              <span class="mono" style="opacity:.75">{c.n}</span>
-              <Glyphs letters={c.letters} scale="0.11px" morph={false} pop={false} />
-            </span>
             <h3>{c.name}</h3>
             <p>{c.blurb}</p>
           </a>

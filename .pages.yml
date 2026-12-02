@@ -130,8 +130,9 @@ content:
         label: Bajada bajo el nombre
         type: string
       - name: intro
-        label: Frase de portada
+        label: Descripción para buscadores y redes
         type: text
+        description: Una o dos frases. Aparece en Google y al compartir el link.
       - name: about
         label: Sobre mí
         type: text

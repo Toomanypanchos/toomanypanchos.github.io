@@ -13,7 +13,8 @@ interface Props {
 
 const { title, description = site.intro, image, home = false, darkBg } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
-const ogImage = image ? new URL(image, Astro.site).href : undefined;
+// Sin imagen propia, se usa el lettering como imagen para compartir
+const ogImage = new URL(image || '/og.png', Astro.site).href;
 const path = Astro.url.pathname;
 ---
 
@@ -26,7 +27,7 @@ const path = Astro.url.pathname;
     <meta name="description" content={description} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-motion")</script>
     {
