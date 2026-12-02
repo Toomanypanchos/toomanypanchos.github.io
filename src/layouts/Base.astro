@@ -7,16 +7,18 @@ interface Props {
   description?: string;
   image?: string;
   home?: boolean;
+  /** Fondo oscuro teñido (páginas de categoría) */
+  darkBg?: string;
 }
 
-const { title, description = site.intro, image, home = false } = Astro.props;
+const { title, description = site.intro, image, home = false, darkBg } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
 const ogImage = image ? new URL(image, Astro.site).href : undefined;
 const path = Astro.url.pathname;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" class={darkBg ? 'theme-dark' : undefined} style={darkBg ? `--page-bg:${darkBg}` : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -27,6 +29,14 @@ const path = Astro.url.pathname;
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-motion")</script>
+    {
+      darkBg && (
+        <script is:inline>
+          // Si se llega desde el zoom de la portada, la página arranca con la foto a pantalla completa
+          try { if (sessionStorage.getItem('zoomTo') === location.pathname) { document.documentElement.classList.add('from-zoom'); sessionStorage.removeItem('zoomTo'); } } catch (e) {}
+        </script>
+      )
+    }
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -36,6 +46,7 @@ const path = Astro.url.pathname;
     />
   </head>
   <body class={home ? 'is-home' : ''}>
+    <slot name="bg" />
     <a class="skip" href="#main">Saltar al contenido</a>
     <header class="top wrap">
       {

@@ -37,7 +37,7 @@ export async function categories() {
         labelV: label(lettersV, lettersV_ as any),
         items,
         cover,
-        tone: await toneOf(cover, first?.homeTone),
+        tone: await toneOf(cover),
       };
     }),
   );

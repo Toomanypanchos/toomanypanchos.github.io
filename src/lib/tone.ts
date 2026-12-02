@@ -1,12 +1,11 @@
-// Analiza una imagen al compilar el sitio para decidir el fondo de la portada.
-// Si la foto tiene más zonas casi blancas que casi negras, sus bordes se pierden en el crema:
-// se usa un fondo oscuro teñido con el tono dominante de la foto. Si no, se mantiene el crema.
+// Analiza una imagen al compilar el sitio y devuelve un fondo oscuro teñido con su tono dominante.
+// Se usa en la portada mientras un grupo está activo y en la página de esa categoría.
 import sharp from 'sharp';
 import path from 'node:path';
 
 const cache = new Map<string, Tone>();
 export type Tone = { bg: string; dark: boolean };
-const CREAM: Tone = { bg: '#f4ece0', dark: false };
+const INK: Tone = { bg: '#1b1820', dark: true };
 
 function hsl(h: number, s: number, l: number) {
   const a = s * Math.min(l, 1 - l);
@@ -17,21 +16,17 @@ function hsl(h: number, s: number, l: number) {
   return `#${f(0)}${f(8)}${f(4)}`;
 }
 
-export async function toneOf(src: string, mode: 'auto' | 'claro' | 'oscuro' = 'auto'): Promise<Tone> {
-  if (!src) return CREAM;
-  const key = src + mode;
+export async function toneOf(src: string): Promise<Tone> {
+  if (!src) return INK;
+  const key = src;
   if (cache.has(key)) return cache.get(key)!;
-  let tone = CREAM;
+  let tone = INK;
   try {
     const file = path.join(process.cwd(), 'public', src.replace(/^\//, ''));
     const { data } = await sharp(file).removeAlpha().resize(64, 40, { fit: 'cover' }).raw().toBuffer({ resolveWithObject: true });
-    let light = 0, darkN = 0, sx = 0, sy = 0, wt = 0;
-    const n = data.length / 3;
+    let sx = 0, sy = 0, wt = 0;
     for (let i = 0; i < data.length; i += 3) {
       const r = data[i] / 255, g = data[i + 1] / 255, b = data[i + 2] / 255;
-      const L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-      if (L > 0.8) light++;
-      if (L < 0.18) darkN++;
       const mx = Math.max(r, g, b), mn = Math.min(r, g, b), c = mx - mn;
       if (c > 0) {
         let h = mx === r ? ((g - b) / c) % 6 : mx === g ? (b - r) / c + 2 : (r - g) / c + 4;
@@ -40,10 +35,9 @@ export async function toneOf(src: string, mode: 'auto' | 'claro' | 'oscuro' = 'a
       }
     }
     const hue = ((Math.atan2(sy, sx) / (2 * Math.PI)) + 1) % 1;
-    const goDark = mode === 'oscuro' || (mode === 'auto' && light / n > darkN / n);
-    tone = goDark ? { bg: hsl(hue, 0.22, 0.13), dark: true } : CREAM;
+    tone = wt > 0 ? { bg: hsl(hue, 0.22, 0.12), dark: true } : INK;
   } catch {
-    tone = mode === 'oscuro' ? { bg: '#1b1820', dark: true } : CREAM;
+    tone = INK;
   }
   cache.set(key, tone);
   return tone;

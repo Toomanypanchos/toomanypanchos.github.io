@@ -107,7 +107,7 @@ const stages = [
   // Fondo de la portada: crema o un oscuro teñido con el tono de la foto activa (calculado al compilar)
   const setTone = (G: GroupData | null) => {
     body.style.setProperty('--home-bg', G ? G.bg : '');
-    body.classList.toggle('dark', !!G && G.dark);
+    body.classList.toggle('dark', !!G);
   };
   const cap = document.getElementById('cap')!;
   const zoom = document.getElementById('zoom')!, zoomImg = document.getElementById('zoom-img')!;
@@ -125,6 +125,11 @@ const stages = [
   };
   // Al crecer, las letras de un grupo también abren el espacio entre ellas
   const SPREAD = 0.12;
+  // Reacción en vivo al cursor
+  const LIVE = {
+    follow: 0.1, followMax: 30, // el grupo activo acompaña al cursor (fracción de la distancia, tope en px)
+    flee: 20, fleeReach: 260, // los demás grupos se apartan del cursor (px máximos, alcance)
+  };
 
   function mount(stage: HTMLElement) {
     const LY = D.layouts[stage.dataset.layout!], C = LY.cells, SW = LY.w, SH = LY.h, gOf = LY.gOf;
@@ -197,7 +202,7 @@ const stages = [
         // La onda sale desde el grupo activo y llega a los demás según su distancia
         m.at = now + (G && hi !== g ? Math.hypot(H.cx - G.cx, H.cy - G.cy) / 3 : 0);
       });
-      kick();
+      if (ptr && !calm) live(); else kick();
     }
     function kick() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
     function tick(nowT: number) {
@@ -275,9 +280,9 @@ const stages = [
       const r = stage.getBoundingClientRect(), W = innerWidth, H = innerHeight;
       const start = core.maskPath(gi, T, k, r.left, r.top, 1);
       const Z = core.zoomMax(gi, T, k, W / 2, H / 2, W, H);
-      const cover = Math.max(W / SW, H / SH);
+      // La foto pasa de su caja dentro del nombre a cubrir la pantalla: el mismo encuadre que el fondo de la categoría
       const img = { x: r.left, y: r.top, w: SW * k, h: SH * k };
-      const end = { x: (W - SW * cover) / 2, y: (H - SH * cover) / 2, w: SW * cover, h: SH * cover };
+      const end = { x: 0, y: 0, w: W, h: H };
       zoomImg.style.backgroundImage = zoom.style.backgroundImage = G.cover ? `url("${G.cover}")` : 'none';
       zoom.classList.add('on');
       // Un solo progreso (u) mueve todo a la vez: viaje al centro, ampliación (logarítmica) y reencuadre de la foto
@@ -291,6 +296,8 @@ const stages = [
         zoomImg.style.height = img.h + (end.h - img.h) * u + 'px';
       };
       draw();
+      try { sessionStorage.setItem('zoomTo', new URL(href, location.href).pathname); } catch {}
+      zoom.style.backgroundColor = G.bg;
       gsap.timeline({ onComplete: () => { location.href = href; } })
         .to(els.filter((_, j) => gOf[j] !== gi), { opacity: 0, duration: 0.45, ease: 'power2.out' }, 0)
         .to(cap, { opacity: 0, duration: 0.25 }, 0)
@@ -305,14 +312,46 @@ const stages = [
       stage.style.cursor = gi >= 0 ? 'pointer' : '';
       if (gi >= 0 && gi !== g) later(gi, 110);
       else if (gi >= 0) cancel();
-      if (g !== null && !calm) {
-        // Leve imán hacia el cursor: mueve al grupo entero
-        const G = GR[g], m = sim[g];
-        m.nx = m.bx + (ptr.x - G.cx) * 0.04; m.ny = m.by + (ptr.y - G.cy) * 0.04;
-        kick();
-      }
+      if (!calm) live();
     });
-    stage.addEventListener('mouseleave', () => { ptr = null; stage.style.cursor = ''; later(null, 180); });
+    // Todo el nombre reacciona al cursor: el grupo activo lo acompaña y los demás se apartan un poco.
+    // Después se vuelve a revisar el choque entre contornos, así el movimiento en vivo tampoco pisa letras.
+    let liveQueued = false;
+    function live() {
+      if (liveQueued) return;
+      liveQueued = true;
+      requestAnimationFrame(() => {
+        liveQueued = false;
+        const T: Tf[] = C.map(() => ({ x: 0, y: 0, s: 1 }));
+        const off: [number, number][] = [];
+        GR.forEach((H, hi) => {
+          const m = sim[hi];
+          let ox = 0, oy = 0;
+          if (ptr) {
+            const cx = H.cx + m.bx, cy = H.cy + m.by;
+            const vx = ptr.x - cx, vy = ptr.y - cy, d = Math.hypot(vx, vy) || 1;
+            if (hi === g) {
+              const f = Math.min(LIVE.followMax, d * LIVE.follow);
+              ox = (vx / d) * f; oy = (vy / d) * f;
+            } else {
+              const f = LIVE.flee * Math.exp(-d / LIVE.fleeReach);
+              ox = (-vx / d) * f; oy = (-vy / d) * f;
+            }
+          }
+          off[hi] = [m.bx + ox, m.by + oy];
+          const f = m.ns * (1 + m.nsp);
+          H.letters.forEach((j) => { T[j] = { s: m.ns, x: off[hi][0] + (C[j].cx - H.cx) * (f - 1), y: off[hi][1] + (C[j].cy - H.cy) * (f - 1) }; });
+        });
+        core.solve(T, g ?? -1);
+        GR.forEach((H, hi) => {
+          const m = sim[hi], l = H.letters[0], f = m.ns * (1 + m.nsp);
+          m.nx = T[l].x - (C[l].cx - H.cx) * (f - 1);
+          m.ny = T[l].y - (C[l].cy - H.cy) * (f - 1);
+        });
+        kick();
+      });
+    }
+    stage.addEventListener('mouseleave', () => { ptr = null; stage.style.cursor = ''; later(null, 180); if (!calm) live(); });
 
     // Un solo manejador de clics para todo el escenario: letra, agujero o hueco dentro del contorno del grupo
     let lastTap = 0;

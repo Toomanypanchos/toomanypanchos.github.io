@@ -12,7 +12,8 @@ const cur = cats.find((c) => c.key === Astro.props.key)!;
 const count = `${cur.items.length} ${cur.items.length === 1 ? 'proyecto' : 'proyectos'}`;
 ---
 
-<Base title={cur.name} description={cur.blurb} image={cur.cover || undefined}>
+<Base title={cur.name} description={cur.blurb} image={cur.cover || undefined} darkBg={cur.tone.bg}>
+  {cur.cover && <div slot="bg" class="cat-bg" style={`background-image:url("${cur.cover}")`} aria-hidden="true" />}
   <section class="wrap">
     <a href="/" class="mono ul">← Volver al nombre</a>
     <div class="head">
