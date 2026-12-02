@@ -50,7 +50,13 @@ button { font: inherit; color: inherit; }
 @media (max-width: 640px) { .hide-sm { display: none !important; } }
 
 /* Portada */
-.is-home { min-height: 100svh; display: flex; flex-direction: column; overflow-x: clip; }
+.is-home { min-height: 100svh; display: flex; flex-direction: column; overflow-x: clip; background-color: var(--home-bg, var(--cream)); transition: background-color 0.7s ease, color 0.4s ease; }
+/* Fondo oscuro cuando la foto activa tiene mucho blanco */
+.is-home.dark { color: var(--cream); }
+.is-home.dark .pill { border-color: var(--cream); transition: transform 0.5s var(--spring), background-color 0.4s, color 0.4s, border-color 0.4s; }
+.is-home.dark .pill.dark { background: var(--cream); color: var(--ink); }
+.is-home.dark .mute { color: #c9bfb0; }
+.is-home.dark .cap.on { color: #ff6b5e; }
 .is-home main { flex: 1; display: flex; flex-direction: column; padding: 0 var(--pad) clamp(18px, 2.6vw, 32px); }
 .stage-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding-block: clamp(20px, 4vh, 48px); }
 .stage { position: relative; width: min(100%, calc((100svh - 270px) * var(--sw) / var(--sh))); min-width: min(100%, 300px); aspect-ratio: var(--sw) / var(--sh); }

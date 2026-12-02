@@ -4,18 +4,24 @@ import site from '../data/site.json';
 import { LETTERS, LETTERS_V, STAGE_H, STAGE_V, categories, catName } from '../lib/data';
 
 const cats = await categories();
-const gOf: number[] = [];
-cats.forEach((c, gi) => c.letters.forEach((i) => (gOf[i] = gi)));
+// Cada composición agrupa sus letras de forma distinta (en vertical: Bre y Ra)
+const gOfH: number[] = [], gOfV: number[] = [];
+cats.forEach((c, gi) => {
+  c.letters.forEach((i) => (gOfH[i] = gi));
+  c.lettersV.forEach((i) => (gOfV[i] = gi));
+});
 const total = new Set(cats.flatMap((c) => c.items.map((p) => p.id))).size;
 const data = {
-  layouts: { h: { cells: LETTERS, ...STAGE_H }, v: { cells: LETTERS_V, ...STAGE_V } },
-  groups: cats.map((c) => ({ key: c.key, letters: c.letters, name: c.name, label: c.label, count: c.items.length, cover: c.cover })),
-  gOf,
+  layouts: {
+    h: { cells: LETTERS, ...STAGE_H, gOf: gOfH, groups: cats.map((c) => c.letters), labels: cats.map((c) => c.label) },
+    v: { cells: LETTERS_V, ...STAGE_V, gOf: gOfV, groups: cats.map((c) => c.lettersV), labels: cats.map((c) => c.labelV) },
+  },
+  groups: cats.map((c) => ({ key: c.key, name: c.name, count: c.items.length, cover: c.cover, bg: c.tone.bg, dark: c.tone.dark })),
 };
 // Dos composiciones del nombre: horizontal para pantallas anchas y vertical para pantallas en retrato
 const stages = [
-  { id: 'h', L: LETTERS, S: STAGE_H },
-  { id: 'v', L: LETTERS_V, S: STAGE_V },
+  { id: 'h', L: LETTERS, S: STAGE_H, gOf: gOfH, lab: (c: (typeof cats)[number]) => c.label },
+  { id: 'v', L: LETTERS_V, S: STAGE_V, gOf: gOfV, lab: (c: (typeof cats)[number]) => c.labelV },
 ];
 ---
 
@@ -23,7 +29,7 @@ const stages = [
   <button slot="nav" class="pill spring" id="view-btn" aria-pressed="false">Ver lista</button>
 
   {
-    stages.map(({ id, L, S }) => (
+    stages.map(({ id, L, S, gOf, lab }) => (
       <div class={`stage-wrap stage-${id}`}>
         <div class="stage" data-layout={id} style={`--sw:${S.w};--sh:${S.h}`}>
           <div class="stage-in">
@@ -34,7 +40,7 @@ const stages = [
                   class="lt"
                   href={`/categoria/${c.key}/`}
                   data-i={i}
-                  aria-label={`${c.label}: ${c.name}, ${c.items.length} proyectos`}
+                  aria-label={`${lab(c)}: ${c.name}, ${c.items.length} proyectos`}
                   style={`left:${l.x}px;top:${l.y}px;width:${l.w}px;height:${l.h}px;clip-path:path(evenodd,'${l.d}');transform-origin:${l.ox}px ${l.oy}px;animation-delay:${(0.15 + i * 0.07).toFixed(2)}s`}
                 >
                   <span class="lt-f" style={`left:${-l.x}px;top:${-l.y}px`} />
@@ -90,15 +96,19 @@ const stages = [
   import { makeLetterCore } from '../scripts/letters-core.js';
 
   type Cell = { cx: number; cy: number; r: number; x: number; y: number; w: number; h: number; d: string; px: number; py: number; pr: number };
-  type GroupData = { key: string; letters: number[]; name: string; label: string; count: number; cover: string };
-  type Group = GroupData & { cx: number; cy: number };
+  type GroupData = { key: string; name: string; count: number; cover: string; bg: string; dark: boolean };
+  type Group = GroupData & { letters: number[]; cx: number; cy: number };
   type Tf = { x: number; y: number; s: number };
   const D = JSON.parse(document.getElementById('home-data')!.textContent!) as {
-    layouts: Record<string, { cells: Cell[]; w: number; h: number }>;
+    layouts: Record<string, { cells: Cell[]; w: number; h: number; gOf: number[]; groups: number[][] }>;
     groups: GroupData[];
-    gOf: number[];
   };
-  const gOf = D.gOf;
+  const body = document.body;
+  // Fondo de la portada: crema o un oscuro teñido con el tono de la foto activa (calculado al compilar)
+  const setTone = (G: GroupData | null) => {
+    body.style.setProperty('--home-bg', G ? G.bg : '');
+    body.classList.toggle('dark', !!G && G.dark);
+  };
   const cap = document.getElementById('cap')!;
   const zoom = document.getElementById('zoom')!, zoomImg = document.getElementById('zoom-img')!;
   const idle = cap.textContent!;
@@ -117,12 +127,16 @@ const stages = [
   const SPREAD = 0.12;
 
   function mount(stage: HTMLElement) {
-    const LY = D.layouts[stage.dataset.layout!], C = LY.cells, SW = LY.w, SH = LY.h;
-    const GR: Group[] = D.groups.map((g) => ({
-      ...g,
-      cx: g.letters.reduce((s, i) => s + C[i].cx, 0) / g.letters.length,
-      cy: g.letters.reduce((s, i) => s + C[i].cy, 0) / g.letters.length,
-    }));
+    const LY = D.layouts[stage.dataset.layout!], C = LY.cells, SW = LY.w, SH = LY.h, gOf = LY.gOf;
+    const GR: Group[] = D.groups.map((g, gi) => {
+      const letters = LY.groups[gi];
+      return {
+        ...g,
+        letters,
+        cx: letters.reduce((s, i) => s + C[i].cx, 0) / letters.length,
+        cy: letters.reduce((s, i) => s + C[i].cy, 0) / letters.length,
+      };
+    });
     // Margen de 22 px entre grupos: deja espacio para el rebote sin que se toquen
     const core = makeLetterCore(C, 22, GR.map((g) => g.letters));
     const inner = stage.querySelector<HTMLElement>('.stage-in')!;
@@ -225,9 +239,11 @@ const stages = [
       if (g === null) {
         layers.forEach((L) => L.forEach((s) => (s.style.opacity = '0')));
         cap.textContent = idle; cap.classList.remove('on');
+        setTone(null);
         return;
       }
       const G = GR[g];
+      setTone(G);
       layer = 1 - layer;
       if (G.cover) layers[layer].forEach((s) => (s.style.backgroundImage = `url("${G.cover}")`));
       layers[layer].forEach((s) => (s.style.opacity = G.cover ? '1' : '0'));
@@ -334,7 +350,7 @@ const stages = [
 
   window.addEventListener('pageshow', (e) => {
     if (!e.persisted) return;
-    leaving = false; zoom.classList.remove('on'); zoom.style.clipPath = ''; cap.style.opacity = '';
+    leaving = false; setTone(null); zoom.classList.remove('on'); zoom.style.clipPath = ''; cap.style.opacity = '';
     document.querySelectorAll<HTMLElement>('.lt').forEach((el) => (el.style.opacity = ''));
     ctls.forEach((c) => c.activate(null));
   });

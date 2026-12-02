@@ -7,7 +7,11 @@
         1
       ],
       "name": "Diseño 3D",
-      "blurb": "Objetos, estructuras y piezas para impresión 3D."
+      "blurb": "Objetos, estructuras y piezas para impresión 3D.",
+      "lettersV": [
+        0,
+        1
+      ]
     },
     {
       "key": "n",
@@ -15,7 +19,10 @@
         2
       ],
       "name": "Animación 2D",
-      "blurb": "Acting, timing y animación cuadro a cuadro."
+      "blurb": "Acting, timing y animación cuadro a cuadro.",
+      "lettersV": [
+        2
+      ]
     },
     {
       "key": "ch",
@@ -24,7 +31,11 @@
         4
       ],
       "name": "Visualización de datos",
-      "blurb": "Datos convertidos en piezas que se entienden."
+      "blurb": "Datos convertidos en piezas que se entienden.",
+      "lettersV": [
+        3,
+        4
+      ]
     },
     {
       "key": "o",
@@ -32,7 +43,10 @@
         5
       ],
       "name": "Branding",
-      "blurb": "Identidades y sistemas visuales que también se mueven."
+      "blurb": "Identidades y sistemas visuales que también se mueven.",
+      "lettersV": [
+        5
+      ]
     },
     {
       "key": "ca",
@@ -41,7 +55,11 @@
         7
       ],
       "name": "Ilustración",
-      "blurb": "Imágenes fijas, styleframes y encargos editoriales."
+      "blurb": "Imágenes fijas, styleframes y encargos editoriales.",
+      "lettersV": [
+        6,
+        7
+      ]
     },
     {
       "key": "brer",
@@ -52,7 +70,12 @@
         11
       ],
       "name": "Motion graphics",
-      "blurb": "Piezas en movimiento para marcas, campañas y redes."
+      "blurb": "Piezas en movimiento para marcas, campañas y redes.",
+      "lettersV": [
+        8,
+        9,
+        10
+      ]
     },
     {
       "key": "a",
@@ -60,7 +83,11 @@
         12
       ],
       "name": "UX/UI",
-      "blurb": "Interfaces y experiencias digitales, del flujo al detalle."
+      "blurb": "Interfaces y experiencias digitales, del flujo al detalle.",
+      "lettersV": [
+        11,
+        12
+      ]
     }
   ]
 }

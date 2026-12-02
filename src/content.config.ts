@@ -17,6 +17,7 @@ const projects = defineCollection({
     categories: z.array(z.enum(keys)).min(1),
     cover: z.string(),
     homeCover: z.string().optional(),
+    homeTone: z.enum(['auto', 'claro', 'oscuro']).default('auto'),
     preview: z.string().optional(),
     video: z.string().optional(),
     lottie: z.string().optional(),

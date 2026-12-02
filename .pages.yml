@@ -58,7 +58,17 @@ content:
       - name: homeCover
         label: Foto para las letras de la portada
         type: image
-        description: Opcional. Úsala si la portada tiene mucho blanco o tonos claros, porque se confunden con el fondo crema. Ideal con colores medios o saturados.
+        description: Opcional. Úsala si la portada no se lee bien dentro de las letras. Ideal con colores medios o saturados.
+      - name: homeTone
+        label: Fondo de la portada al mostrar este proyecto
+        type: select
+        default: auto
+        description: Automático analiza la foto. Si tiene mucho blanco usa un fondo oscuro teñido; si no, el crema.
+        options:
+          values:
+            - { value: auto, label: Automático }
+            - { value: claro, label: Crema }
+            - { value: oscuro, label: Oscuro }
       - name: preview
         label: Loop de previsualización
         type: file
@@ -185,7 +195,11 @@ content:
             label: Clave
             type: string
           - name: letters
-            label: Letras (posiciones)
+            label: Letras en el nombre horizontal (posiciones)
+            type: number
+            list: true
+          - name: lettersV
+            label: Letras en el nombre vertical (posiciones)
             type: number
             list: true
           - name: name
