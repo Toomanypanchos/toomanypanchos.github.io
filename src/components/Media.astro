@@ -4,11 +4,13 @@
 import type { Img } from '../lib/imgsize';
 interface Props { im: Img; alt?: string; style?: string; zoom?: boolean; reveal?: boolean; drag?: boolean }
 const { im, alt = '', style, zoom = true, reveal = true, drag = true } = Astro.props;
+// archivos con "pixel" en el nombre se escalan sin suavizado, para que el pixel art se vea nítido
+const cls = /pixel/i.test(im.src) ? 'px' : undefined;
 ---
 {
   im.video ? (
     <video
-      width={im.w} height={im.h} poster={im.poster} style={style}
+      width={im.w} height={im.h} poster={im.poster} style={style} class={cls}
       muted loop playsinline preload="none" disablepictureinpicture
       data-loop data-reveal-img={reveal ? '' : undefined} aria-label={alt || undefined}
     >
@@ -17,7 +19,7 @@ const { im, alt = '', style, zoom = true, reveal = true, drag = true } = Astro.p
     </video>
   ) : (
     <img
-      src={im.src} width={im.w} height={im.h} alt={alt} style={style} loading="lazy"
+      src={im.src} width={im.w} height={im.h} alt={alt} style={style} class={cls} loading="lazy"
       draggable={drag ? undefined : 'false'} data-zoom={zoom ? '' : undefined} data-reveal-img={reveal ? '' : undefined}
     />
   )

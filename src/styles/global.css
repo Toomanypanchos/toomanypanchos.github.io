@@ -252,3 +252,4 @@ html.from-zoom::view-transition-old(root), html.from-zoom::view-transition-new(r
 }
 
 video[data-loop] { display: block; background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.px { image-rendering: pixelated; }
