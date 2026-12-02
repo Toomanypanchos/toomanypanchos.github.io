@@ -164,9 +164,9 @@ button { font: inherit; color: inherit; }
 .stage-t { margin: 0; font-family: var(--disp); font-weight: 700; font-size: clamp(28px, 3vw, 46px); line-height: 1; letter-spacing: -0.03em; }
 .stage-label p { margin: 6px 0 0; color: #3a3540; font-size: 17px; line-height: 1.5; }
 .stage-media { margin: 0; }
-.stage-one img { display: block; max-width: 100%; max-height: 88svh; width: auto; height: auto; border-radius: 18px; }
+.stage-one img, .stage-one video { display: block; max-width: 100%; max-height: 88svh; width: auto; height: auto; border-radius: 18px; }
 .jrow { display: flex; gap: clamp(10px, 1.2vw, 18px); align-items: flex-start; }
-.jrow img { flex-basis: 0; min-width: 0; width: 100%; height: auto; border-radius: 18px; }
+.jrow img, .jrow video { flex-basis: 0; min-width: 0; width: 100%; height: auto; border-radius: 18px; }
 .gal2 { display: grid; gap: clamp(10px, 1.2vw, 18px); }
 /* Etapas con muchas imágenes: tira horizontal a todo el ancho que se arrastra */
 .stage-strip { grid-template-columns: 1fr; max-width: none; padding-inline: 0; }
@@ -176,7 +176,7 @@ button { font: inherit; color: inherit; }
 .strip-ui .pill { padding: 8px 14px; }
 .strip { display: flex; gap: clamp(10px, 1.2vw, 18px); overflow-x: auto; scroll-snap-type: x proximity; padding: 0 var(--pad) 6px; scroll-padding-inline: var(--pad); height: clamp(300px, 72svh, 780px); cursor: grab; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; overscroll-behavior-x: contain; }
 .strip.drag { cursor: grabbing; scroll-snap-type: none; }
-.strip img { flex: none; height: 100%; width: auto; aspect-ratio: var(--a); object-fit: cover; border-radius: 18px; scroll-snap-align: start; user-select: none; }
+.strip img, .strip video { flex: none; height: 100%; width: auto; aspect-ratio: var(--a); object-fit: cover; border-radius: 18px; scroll-snap-align: start; user-select: none; }
 @media (max-width: 760px) {
   .stage { grid-template-columns: 1fr; }
   .stage-label { position: static; }
@@ -250,3 +250,5 @@ html.from-zoom::view-transition-old(root), html.from-zoom::view-transition-new(r
   *, *::before, *::after { animation: none !important; transition: none !important; }
   @view-transition { navigation: none; }
 }
+
+video[data-loop] { display: block; background: color-mix(in srgb, var(--ink) 8%, transparent); }

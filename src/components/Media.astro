@@ -1,0 +1,24 @@
+---
+// Una imagen o un loop de video. Los videos se reproducen solos, mudos y en bucle,
+// como un GIF, pero solo cargan y corren cuando están en pantalla (ver script en la ficha).
+import type { Img } from '../lib/imgsize';
+interface Props { im: Img; alt?: string; style?: string; zoom?: boolean; reveal?: boolean; drag?: boolean }
+const { im, alt = '', style, zoom = true, reveal = true, drag = true } = Astro.props;
+---
+{
+  im.video ? (
+    <video
+      width={im.w} height={im.h} poster={im.poster} style={style}
+      muted loop playsinline preload="none" disablepictureinpicture
+      data-loop data-reveal-img={reveal ? '' : undefined} aria-label={alt || undefined}
+    >
+      {im.webm && <source src={im.webm} type="video/webm" />}
+      <source src={im.src} type={/\.webm$/i.test(im.src) ? 'video/webm' : 'video/mp4'} />
+    </video>
+  ) : (
+    <img
+      src={im.src} width={im.w} height={im.h} alt={alt} style={style} loading="lazy"
+      draggable={drag ? undefined : 'false'} data-zoom={zoom ? '' : undefined} data-reveal-img={reveal ? '' : undefined}
+    />
+  )
+}

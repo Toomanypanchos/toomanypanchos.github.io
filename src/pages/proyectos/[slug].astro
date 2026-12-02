@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { projects, catName } from '../../lib/data';
 import { sized, sizedAll, type Img } from '../../lib/imgsize';
 import { render } from 'astro:content';
+import Media from '../../components/Media.astro';
 
 export async function getStaticPaths() {
   const all = await projects();
@@ -109,20 +110,20 @@ const nextCover = await sized(next.data.cover);
               </div>
               {s.kind === 'one' && (
                 <figure class="stage-media">
-                  <img src={s.imgs[0].src} width={s.imgs[0].w} height={s.imgs[0].h} alt={s.label ?? ''} loading="lazy" data-zoom data-reveal-img style={`--a:${s.imgs[0].a}`} />
+                  <Media im={s.imgs[0]} alt={s.label ?? ''} style={`--a:${s.imgs[0].a}`} />
                 </figure>
               )}
               {s.kind === 'row' && (
                 <div class="stage-media jrow">
                   {s.imgs.map((im, j) => (
-                    <img src={im.src} width={im.w} height={im.h} alt={`${s.label ?? 'Etapa'} ${j + 1}`} loading="lazy" data-zoom data-reveal-img style={`flex-grow:${im.a.toFixed(3)}`} />
+                    <Media im={im} alt={`${s.label ?? 'Etapa'} ${j + 1}`} style={`flex-grow:${im.a.toFixed(3)}`} />
                   ))}
                 </div>
               )}
               {s.kind === 'strip' && (
                 <div class="strip" data-strip tabindex="0" data-lenis-prevent aria-label={`Imágenes de ${s.label ?? 'la etapa'}`}>
                   {s.imgs.map((im, j) => (
-                    <img src={im.src} width={im.w} height={im.h} alt={`${s.label ?? 'Etapa'} ${j + 1} de ${s.imgs.length}`} loading="lazy" draggable="false" data-zoom style={`--a:${im.a.toFixed(3)}`} />
+                    <Media im={im} alt={`${s.label ?? 'Etapa'} ${j + 1} de ${s.imgs.length}`} style={`--a:${im.a.toFixed(3)}`} reveal={false} drag={false} />
                   ))}
                 </div>
               )}
@@ -138,7 +139,7 @@ const nextCover = await sized(next.data.cover);
           {rows.map((row) => (
             <div class="jrow">
               {row.map((im) => (
-                <img src={im.src} width={im.w} height={im.h} alt="" loading="lazy" data-zoom data-reveal-img style={`flex-grow:${im.a.toFixed(3)}`} />
+                <Media im={im} style={`flex-grow:${im.a.toFixed(3)}`} />
               ))}
             </div>
           ))}
@@ -207,14 +208,14 @@ const nextCover = await sized(next.data.cover);
     });
     // Tiras horizontales: las imágenes entran en cascada
     document.querySelectorAll<HTMLElement>('[data-strip]').forEach((strip) => {
-      gsap.from(strip.querySelectorAll('img'), { x: 120, opacity: 0, duration: 1, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: strip, start: 'top 85%', once: true } });
+      gsap.from(strip.children, { x: 120, opacity: 0, duration: 1, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: strip, start: 'top 85%', once: true } });
     });
   }
 
   // Tiras: arrastrar con el mouse, flechas y contador
   document.querySelectorAll<HTMLElement>('.stage-strip').forEach((stage) => {
     const strip = stage.querySelector<HTMLElement>('[data-strip]')!;
-    const imgs = Array.from(strip.querySelectorAll('img'));
+    const imgs = Array.from(strip.children) as HTMLElement[];
     const count = stage.querySelector('[data-count]');
     const current = () => {
       const x = strip.scrollLeft + 1;
@@ -343,6 +344,16 @@ const nextCover = await sized(next.data.cover);
     if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
   });
   addEventListener('resize', () => { if (!lb.hidden) gsap.set(big, fit(items[at])); });
+
+  // Loops de video: se cargan y reproducen solo mientras están en pantalla
+  const loops = document.querySelectorAll<HTMLVideoElement>('video[data-loop]');
+  const io = new IntersectionObserver((es) => es.forEach(({ target, isIntersecting }) => {
+    const v = target as HTMLVideoElement;
+    if (isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); }
+    else v.pause();
+  }), { rootMargin: '150px' });
+  // con movimiento reducido no se reproducen solos: se muestran los controles
+  loops.forEach((v) => { if (calm) { v.controls = true; v.preload = 'metadata'; } else io.observe(v); });
 
   // El video se carga solo al pedirlo, para no pesar en la primera visita
   const play = document.getElementById('play');

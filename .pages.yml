@@ -85,18 +85,22 @@ content:
             label: Etapa
             type: string
           - name: images
-            label: Imágenes
-            type: image
-            description: Puedes subir varias. Se muestran como un carrusel dentro de la etapa.
+            label: Imágenes y loops
+            type: file
+            description: Puedes subir varias. Imágenes (JPG, WebP, PNG, GIF, SVG) o loops de video MP4/WebM mudos, que se reproducen solos como un GIF. Si subes clip.mp4 y clip.webm, el sitio usa el WebM (más liviano) y el MP4 de respaldo; un clip-poster.jpg se muestra mientras carga.
             options:
               multiple: true
+              extensions: [jpg, jpeg, png, webp, gif, svg, mp4, webm]
           - name: note
             label: Nota
             type: text
       - name: gallery
         label: Galería
-        type: image
+        type: file
         list: true
+        description: Imágenes o loops de video MP4/WebM mudos.
+        options:
+          extensions: [jpg, jpeg, png, webp, gif, svg, mp4, webm]
       - name: credits
         label: Créditos
         type: object

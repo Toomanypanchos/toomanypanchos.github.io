@@ -12,6 +12,7 @@ categories:
   - brer
   - ca
 cover: /media/portada-ddhh.png
+preview: /media/ddhh-introduccion.mp4
 process:
   - label: Storyboard
     images:
@@ -21,6 +22,9 @@ process:
     images:
       - /media/asset-29.png
   - label: Animación
+    images:
+      - /media/ddhh-introduccion.mp4
+      - /media/ddhh-breve-historia.mp4
   - label: Final
     images:
       - /media/ejemplo-1-final.svg

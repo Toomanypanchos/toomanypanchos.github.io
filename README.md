@@ -20,7 +20,8 @@ Al guardar, GitHub vuelve a publicar el sitio solo (1 a 2 minutos). Si un cambio
 
 ## Para que cargue rápido
 - Imágenes en JPG o WebP, máximo ~1800 px de ancho y menos de 500 KB.
-- Loops en MP4 mudo, 3 a 6 s, menos de 3 MB.
+- Loops en MP4 mudo, 3 a 10 s, menos de 3 MB.
+- **Extractos de animación** (en Proceso o Galería): sube un MP4 mudo. Opcionalmente, con el mismo nombre, un `.webm` (más liviano, el sitio lo prefiere) y un `-poster.jpg` (se ve mientras carga y fija la proporción). Se reproducen solos en loop solo cuando están en pantalla, como un GIF pero 4 a 6 veces más livianos. No uses GIF para animación: pesa mucho y pierde color.
 - Videos completos en YouTube o Vimeo; pega el link. Nunca al repositorio.
 
 ## Ajustes finos (para quien edite el código)
