@@ -14,6 +14,8 @@ cover: /media/a-muro-plegable-2-mesa-de-trabajo-1-copia.png
 gallery:
   - /media/asset-14.png
   - /media/asset-17.png
+  - /media/soportes-impresos.webp
+  - /media/whatsapp-image-2026-07-15-at-15-26-35.jpeg
 order: 100
 draft: false
 ---
