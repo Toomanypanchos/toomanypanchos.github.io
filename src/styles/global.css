@@ -50,24 +50,28 @@ button { font: inherit; color: inherit; }
 @media (max-width: 640px) { .hide-sm { display: none !important; } }
 
 /* Portada */
-.is-home { min-height: 100svh; display: flex; flex-direction: column; overflow-x: clip; background-color: var(--home-bg, var(--cream)); transition: background-color 0.7s ease, color 0.4s ease; }
+.is-home { height: 100svh; display: flex; flex-direction: column; overflow-x: clip; background-color: var(--home-bg, var(--cream)); transition: background-color 0.7s ease, color 0.4s ease; }
 /* Fondo oscuro cuando la foto activa tiene mucho blanco */
 .is-home.dark { color: var(--cream); }
 .is-home.dark .pill { border-color: var(--cream); transition: transform 0.5s var(--spring), background-color 0.4s, color 0.4s, border-color 0.4s; }
 .is-home.dark .pill.dark { background: var(--cream); color: var(--ink); }
 .is-home.dark .mute { color: #c9bfb0; }
 .is-home.dark .cap.on { color: #ff6b5e; }
-.is-home main { flex: 1; display: flex; flex-direction: column; padding: 0 var(--pad) clamp(18px, 2.6vw, 32px); }
-.stage-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding-block: clamp(20px, 4vh, 48px); }
-.stage { position: relative; width: min(100%, calc((100svh - 270px) * var(--sw) / var(--sh))); min-width: min(100%, 300px); aspect-ratio: var(--sw) / var(--sh); }
+.is-home main { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 var(--pad) clamp(14px, 2.4vh, 28px); }
+/* La portada cabe completa en una pantalla: el nombre se ajusta al espacio que queda entre la cabecera y la leyenda */
+.is-home.list { height: auto; min-height: 100svh; }
+.stage-wrap { flex: 1; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; margin-block: clamp(8px, 2.5vh, 32px); }
+.stage { position: relative; width: min(100cqw, calc(100cqh * var(--sw) / var(--sh))); aspect-ratio: var(--sw) / var(--sh); }
 .stage-in { position: absolute; left: 0; top: 0; width: calc(var(--sw) * 1px); height: calc(var(--sh) * 1px); transform-origin: 0 0; transform: scale(var(--k, 0.5)); }
 .stage-v { display: none; }
 /* Pantallas en retrato (celulares, tablets verticales): se usa el lettering vertical */
 @media (max-aspect-ratio: 4/5) {
   .stage-h { display: none; }
   .stage-v { display: flex; }
-  .stage-v .stage { width: min(100%, calc((100svh - 190px) * var(--sw) / var(--sh))); min-width: 0; }
 }
+.lt.piece { background: var(--ink); }
+/* Enlace extra (showroom): bloque oscuro con su nombre; al activarse muestra su foto como las letras */
+.lt-label { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; font-family: var(--disp); font-weight: 800; font-size: calc(var(--ph) * 0.36px); letter-spacing: -0.02em; color: var(--cream); text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55); pointer-events: none; white-space: nowrap; }
 .lt { position: absolute; display: block; background: var(--red); overflow: hidden; will-change: transform; animation: pop 0.8s cubic-bezier(0.3, 0.7, 0.3, 1) both; outline: none; }
 .lt:focus-visible { filter: drop-shadow(0 0 0 var(--ink)); background: var(--ink); }
 .lt-f { position: absolute; width: calc(var(--sw) * 1px); height: calc(var(--sh) * 1px); background-size: cover; background-position: center; opacity: 0; transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1); }

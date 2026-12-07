@@ -1,27 +1,41 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
-import { LETTERS, LETTERS_V, STAGE_H, STAGE_V, categories } from '../lib/data';
+import { LETTERS, LETTERS_V, STAGE_H, STAGE_V, EXTRA_CELLS_H, EXTRA_CELLS_V, categories, extras } from '../lib/data';
 
 const cats = await categories();
+const links = await extras();
 // Cada composición agrupa sus letras de forma distinta (en vertical: Bre y Ra)
 const gOfH: number[] = [], gOfV: number[] = [];
 cats.forEach((c, gi) => {
   c.letters.forEach((i) => (gOfH[i] = gi));
   c.lettersV.forEach((i) => (gOfV[i] = gi));
 });
+// Los enlaces extra van después de las 13 letras y forman un grupo cada uno
+const CELLS_H = [...LETTERS, ...EXTRA_CELLS_H], CELLS_V = [...LETTERS_V, ...EXTRA_CELLS_V];
+links.forEach((_, k) => { gOfH[LETTERS.length + k] = cats.length + k; gOfV[LETTERS_V.length + k] = cats.length + k; });
+const extraGroups = links.map((_, k) => [LETTERS.length + k]);
+const extraGroupsV = links.map((_, k) => [LETTERS_V.length + k]);
+type Grp = { key: string; name: string; href: string; aria: string; ariaV: string; external: boolean };
+const allGroups: Grp[] = [
+  ...cats.map((c) => ({ key: c.key, name: c.name, href: `/categoria/${c.key}/`, aria: `${c.label}: ${c.name}, ${c.items.length} proyectos`, ariaV: `${c.labelV}: ${c.name}, ${c.items.length} proyectos`, external: false })),
+  ...links.map((e) => ({ key: e.key, name: e.name, href: e.url, aria: `${e.name} (sitio aparte)`, ariaV: `${e.name} (sitio aparte)`, external: true })),
+];
 const total = new Set(cats.flatMap((c) => c.items.map((p) => p.id))).size;
 const data = {
   layouts: {
-    h: { cells: LETTERS, ...STAGE_H, gOf: gOfH, groups: cats.map((c) => c.letters), labels: cats.map((c) => c.label) },
-    v: { cells: LETTERS_V, ...STAGE_V, gOf: gOfV, groups: cats.map((c) => c.lettersV), labels: cats.map((c) => c.labelV) },
+    h: { cells: CELLS_H, ...STAGE_H, gOf: gOfH, groups: [...cats.map((c) => c.letters), ...extraGroups] },
+    v: { cells: CELLS_V, ...STAGE_V, gOf: gOfV, groups: [...cats.map((c) => c.lettersV), ...extraGroupsV] },
   },
-  groups: cats.map((c) => ({ key: c.key, name: c.name, count: c.items.length, cover: c.cover, bg: c.tone.bg, dark: c.tone.dark })),
+  groups: [
+    ...cats.map((c) => ({ key: c.key, name: c.name, count: c.items.length, cover: c.cover, bg: c.tone.bg, dark: c.tone.dark, href: `/categoria/${c.key}/` })),
+    ...links.map((e) => ({ key: e.key, name: e.name, count: 1, cover: e.cover, bg: e.tone.bg, dark: true, href: e.url })),
+  ],
 };
 // Dos composiciones del nombre: horizontal para pantallas anchas y vertical para pantallas en retrato
 const stages = [
-  { id: 'h', L: LETTERS, S: STAGE_H, gOf: gOfH, lab: (c: (typeof cats)[number]) => c.label },
-  { id: 'v', L: LETTERS_V, S: STAGE_V, gOf: gOfV, lab: (c: (typeof cats)[number]) => c.labelV },
+  { id: 'h', L: CELLS_H as any[], S: STAGE_H, gOf: gOfH, lab: (g: Grp) => g.aria },
+  { id: 'v', L: CELLS_V as any[], S: STAGE_V, gOf: gOfV, lab: (g: Grp) => g.ariaV },
 ];
 ---
 
@@ -34,17 +48,18 @@ const stages = [
         <div class="stage" data-layout={id} style={`--sw:${S.w};--sh:${S.h}`}>
           <div class="stage-in">
             {L.map((l, i) => {
-              const c = cats[gOf[i]];
+              const c = allGroups[gOf[i]];
               return (
                 <a
-                  class="lt"
-                  href={`/categoria/${c.key}/`}
+                  class:list={['lt', { piece: !!l.label }]}
+                  href={c.href}
                   data-i={i}
-                  aria-label={`${lab(c)}: ${c.name}, ${c.items.length} proyectos`}
-                  style={`left:${l.x}px;top:${l.y}px;width:${l.w}px;height:${l.h}px;clip-path:path(evenodd,'${l.d}');transform-origin:${l.ox}px ${l.oy}px;animation-delay:${(0.15 + i * 0.07).toFixed(2)}s`}
+                  aria-label={lab(c)}
+                  style={`left:${l.x}px;top:${l.y}px;width:${l.w}px;height:${l.h}px;clip-path:path(evenodd,'${l.d}');transform-origin:${l.ox}px ${l.oy}px;animation-delay:${(0.15 + i * 0.07).toFixed(2)}s;--ph:${l.h}`}
                 >
                   <span class="lt-f" style={`left:${-l.x}px;top:${-l.y}px`} />
                   <span class="lt-f" style={`left:${-l.x}px;top:${-l.y}px`} />
+                  {l.label && <span class="lt-label" aria-hidden="true">{l.label}</span>}
                 </a>
               );
             })}
@@ -75,6 +90,16 @@ const stages = [
         </section>
       ))
     }
+    {
+      links.map((e) => (
+        <section>
+          <a href={e.url} class="cat-row">
+            <span class="nm">{e.name}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </section>
+      ))
+    }
   </div>
 
   <script type="application/json" id="home-data" set:html={JSON.stringify(data)} />
@@ -91,7 +116,7 @@ const stages = [
   import { makeLetterCore } from '../scripts/letters-core.js';
 
   type Cell = { cx: number; cy: number; r: number; x: number; y: number; w: number; h: number; d: string; px: number; py: number; pr: number };
-  type GroupData = { key: string; name: string; count: number; cover: string; bg: string; dark: boolean };
+  type GroupData = { key: string; name: string; count: number; cover: string; bg: string; dark: boolean; href: string };
   type Group = GroupData & { letters: number[]; cx: number; cy: number };
   type Tf = { x: number; y: number; s: number };
   const D = JSON.parse(document.getElementById('home-data')!.textContent!) as {
@@ -322,7 +347,7 @@ const stages = [
         zoomImg.style.height = img.h + (end.h - img.h) * u + 'px';
       };
       draw();
-      try { sessionStorage.setItem('zoomTo', new URL(href, location.href).pathname); } catch {}
+      try { const u = new URL(href, location.href); if (u.pathname.startsWith('/categoria/')) sessionStorage.setItem('zoomTo', u.pathname); } catch {}
       zoom.style.backgroundColor = G.bg;
       gsap.timeline({ onComplete: () => { location.href = href; } })
         .to(els.filter((_, j) => gOf[j] !== gi), { opacity: 0, duration: 0.45, ease: 'power2.out' }, 0)
@@ -385,7 +410,7 @@ const stages = [
       const a = (e.target as Element).closest<HTMLAnchorElement>('a.lt');
       const gi = e.detail === 0 && a ? gOf[Number(a.dataset.i)] : groupAt(e.clientX, e.clientY);
       if (gi < 0) return;
-      const href = `/categoria/${GR[gi].key}/`;
+      const href = GR[gi].href;
       if (e.metaKey || e.ctrlKey || e.shiftKey) { if (!a) window.open(href, '_blank'); return; }
       e.preventDefault();
       if (leaving) return;

@@ -1,0 +1,13 @@
+{
+  "links": [
+    {
+      "key": "muebles",
+      "name": "Muebles a medida",
+      "label": "Muebles ↗",
+      "url": "https://toomanypanchos.github.io/muebles/",
+      "cover": "/media/muebles-showroom.jpg",
+      "h": { "x": 1300, "y": 760, "w": 252, "h": 104 },
+      "v": { "x": 600, "y": 1168, "w": 186, "h": 92 }
+    }
+  ]
+}

@@ -206,3 +206,50 @@ content:
           - name: blurb
             label: Descripción
             type: text
+
+  - name: enlaces
+    label: Enlaces junto al nombre
+    type: file
+    path: src/data/extras.json
+    fields:
+      - name: links
+        label: Enlaces
+        type: object
+        list: true
+        description: Bloques que aparecen junto al nombre en la portada y se comportan como un grupo de letras. No dependen de las categorías.
+        fields:
+          - name: key
+            label: Clave
+            type: string
+            description: Identificador sin espacios. No lo cambies una vez publicado.
+          - name: name
+            label: Nombre
+            type: string
+            description: Lo que aparece abajo del nombre al pasar el cursor.
+          - name: label
+            label: Texto del botón
+            type: string
+            description: Corto, para que quepa en el bloque (por ejemplo "Muebles ↗").
+          - name: url
+            label: Dirección
+            type: string
+          - name: cover
+            label: Foto
+            type: image
+            description: Se ve a través de las letras al pasar el cursor y llena la pantalla al hacer clic.
+          - name: h
+            label: Posición en el nombre horizontal (avanzado)
+            type: object
+            fields:
+              - { name: x, label: X, type: number }
+              - { name: y, label: Y, type: number }
+              - { name: w, label: Ancho, type: number }
+              - { name: h, label: Alto, type: number }
+          - name: v
+            label: Posición en el nombre vertical (avanzado)
+            type: object
+            fields:
+              - { name: x, label: X, type: number }
+              - { name: y, label: Y, type: number }
+              - { name: w, label: Ancho, type: number }
+              - { name: h, label: Alto, type: number }
