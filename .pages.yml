@@ -147,24 +147,12 @@ content:
         label: Retrato
         type: image
         description: Vertical 4:5, JPG o WebP de menos de 400 KB.
-      - name: education
-        label: Formación
-        type: object
-        list: true
-        fields:
-          - name: title
-            label: Título
-            type: string
-          - name: school
-            label: Institución
-            type: string
-          - name: years
-            label: Años
-            type: string
-      - name: languages
-        label: Idiomas
-        type: string
-        list: true
+      - name: cv
+        label: CV (PDF)
+        type: file
+        options:
+          extensions: [pdf]
+        description: Opcional. Si lo subes, aparece un botón "Ver CV" en Sobre mí.
       - name: email
         label: Correo
         type: string
@@ -174,9 +162,6 @@ content:
       - name: reel
         label: Link del reel
         type: string
-      - name: available
-        label: Disponible para proyectos
-        type: boolean
 
   - name: categorias
     label: Categorías (grupos de letras)

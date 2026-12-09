@@ -37,21 +37,11 @@ const tones = [
     </div>
   </section>
 
-  <section class="wrap sec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px" data-reveal>
-    <div>
-      <p class="mono" style="margin:0 0 16px">Formación</p>
-      <ul class="list">
-        {site.education.map((e) => <li><strong>{e.title}</strong> · {e.school} <span class="mute">{e.years}</span></li>)}
-      </ul>
-    </div>
-    <div>
-      <p class="mono" style="margin:0 0 16px">Idiomas</p>
-      <ul class="list">{site.languages.map((l) => <li>{l}</li>)}</ul>
-    </div>
-  </section>
-
   <section class="wrap sec" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
     <p class="disp" style="font-size:clamp(40px,6vw,84px)">¿Tienes algo que necesita moverse?</p>
-    <a href="/contacto/" class="pill red big spring">Escríbeme →</a>
+    <span style="display:flex;gap:10px;flex-wrap:wrap">
+      <a href="/contacto/" class="pill red big spring">Escríbeme →</a>
+      {site.cv && <a href={site.cv} class="pill big spring" target="_blank" rel="noopener">Ver CV ↗</a>}
+    </span>
   </section>
 </Base>

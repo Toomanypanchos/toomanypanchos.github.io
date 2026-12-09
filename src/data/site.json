@@ -6,23 +6,6 @@
   "email": "buenosdiaspancho@gmail.com",
   "linkedin": "https://www.linkedin.com/in/toomanypanchos",
   "reel": "",
-  "available": true,
   "portrait": "",
-  "education": [
-    {
-      "title": "Diseño",
-      "school": "Universidad de Chile",
-      "years": "2018 — 2024"
-    },
-    {
-      "title": "Ilustración",
-      "school": "Duoc UC",
-      "years": "2016 — 2019"
-    }
-  ],
-  "languages": [
-    "Español nativo",
-    "Inglés avanzado",
-    "Italiano intermedio"
-  ]
+  "cv": ""
 }
