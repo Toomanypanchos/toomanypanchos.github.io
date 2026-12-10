@@ -25,6 +25,8 @@ const projects = defineCollection({
     summary: z.string(),
     categories: z.array(z.string()).min(1).transform((a) => a.map(catKey)),
     featured: z.boolean().default(false),
+    // Si se llena, la tarjeta abre este sitio en vez de una ficha (por ejemplo, Taller Loica)
+    link: z.string().nullish(),
     cover: z.string(),
     homeCover: z.string().nullish(),
     preview: z.string().nullish(),

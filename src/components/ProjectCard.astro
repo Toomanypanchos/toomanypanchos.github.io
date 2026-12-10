@@ -5,13 +5,13 @@ interface Props { p: Project; tags?: string[]; morph?: boolean; reveal?: boolean
 const { p, tags = [], morph = true, reveal = true } = Astro.props;
 ---
 
-<a href={`/proyectos/${p.id}/`} class="pcard" data-reveal={reveal ? '' : undefined}>
+<a href={p.data.link || `/proyectos/${p.id}/`} class="pcard" data-reveal={reveal ? '' : undefined}>
   <div class="pcard-img" style={morph ? `view-transition-name:vt-cover-${p.id}` : undefined}>
     <img src={p.data.cover} alt="" loading="lazy" decoding="async" />
     {p.data.preview && <video src={p.data.preview} muted loop playsinline preload="none" aria-hidden="true" />}
   </div>
   <div class="pcard-info">
-    <span class="pcard-t">{p.data.title}</span>
+    <span class="pcard-t">{p.data.title}{p.data.link && <span aria-hidden="true"> ↗</span>}</span>
     <span class="mono pcard-y">{p.data.year}</span>
     <p>{p.data.summary}</p>
     {tags.length > 0 && <span class="mono pcard-tags">{tags.join(' · ')}</span>}

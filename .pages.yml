@@ -45,6 +45,10 @@ content:
           multiple: true
           search: name
           label: '{name}'
+      - name: link
+        label: Enlace externo
+        type: string
+        description: Opcional. Si lo llenas, la tarjeta del proyecto abre ese sitio en vez de una ficha (por ejemplo, el showroom de Taller Loica).
       - name: featured
         label: Destacado
         type: boolean

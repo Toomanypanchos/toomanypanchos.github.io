@@ -7,7 +7,12 @@ import Media from '../../components/Media.astro';
 
 export async function getStaticPaths() {
   const all = await projects();
-  return all.map((p, i) => ({ params: { slug: p.id }, props: { p, next: all[(i + 1) % all.length] } }));
+  // "Siguiente proyecto" recorre solo los que tienen ficha propia (no los que llevan a otro sitio)
+  const inner = all.filter((p) => !p.data.link);
+  return all.map((p) => {
+    const i = inner.indexOf(p);
+    return { params: { slug: p.id }, props: { p, next: inner[(i + 1) % inner.length] ?? p } };
+  });
 }
 const { p, next } = Astro.props;
 const d = p.data;
@@ -50,6 +55,17 @@ for (let i = 0, k = 0; i < gallery.length; k++) {
 const nextCover = await sized(next.data.cover);
 ---
 
+{
+  d.link ? (
+    <html lang="es">
+      <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="refresh" content={`0;url=${d.link}`} />
+        <title>{d.title}</title>
+      </head>
+      <body><a href={d.link}>Ir a {d.title}</a></body>
+    </html>
+  ) : (
 <Base title={d.title} description={d.summary} image={d.cover}>
   <article class="proj">
     <header class="wrap proj-head">
@@ -189,6 +205,8 @@ const nextCover = await sized(next.data.cover);
     <span class="lb-count mono" aria-live="polite"></span>
   </div>
 </Base>
+  )
+}
 
 <script>
   import gsap from 'gsap';
