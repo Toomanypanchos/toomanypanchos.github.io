@@ -59,6 +59,7 @@ const path = Astro.url.pathname;
         )
       }
       <nav class="nav" aria-label="Principal">
+        <a href="/explorar/" class="pill spring nav-x" aria-current={path.startsWith('/explorar') ? 'page' : undefined}><span class="hide-sm">Explorar por categoría</span><span class="show-sm">Explorar</span></a>
         <a href="/sobre-mi/" class="ul hide-sm" aria-current={path.startsWith('/sobre-mi') ? 'page' : undefined}>Sobre mí</a>
         {site.reel && <a href={site.reel} class="ul hide-sm">Reel</a>}
         <slot name="nav" />

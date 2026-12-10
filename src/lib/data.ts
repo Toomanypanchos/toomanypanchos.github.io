@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import cats from '../data/categories.json';
+import areasJson from '../data/areas.json';
 import letters from '../data/letters.json';
 import lettersV from '../data/letters-v.json';
 import { toneOf } from './tone';
@@ -30,37 +30,51 @@ export async function extras() {
   return Promise.all(LINKS.map(async (e) => ({ ...e, tone: await toneOf(e.cover) })));
 }
 
-export function label(letterIdx: number[], set: { ch: string }[] = letters) {
-  return letterIdx.map((i, k) => (k === 0 ? set[i].ch : set[i].ch.toLowerCase())).join('');
-}
-
 export async function projects(): Promise<Project[]> {
   const all = await getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft);
   return all.sort((a, b) => a.data.order - b.data.order || b.data.year - a.data.year);
 }
 
-export async function categories() {
-  const all = await projects();
+export type Cat = { key: string; name: string; area: 'grafico' | 'industrial'; count: number };
+// Categorías (las que no tienen proyectos también aparecen, con cuenta 0)
+export async function categories(): Promise<Cat[]> {
+  const [cats, all] = await Promise.all([getCollection('categories'), projects()]);
+  return cats
+    .map((c) => ({ key: c.id, name: c.data.name, area: c.data.area, order: c.data.order ?? 100, count: all.filter((p) => p.data.categories.includes(c.id)).length }))
+    .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, 'es'));
+}
+
+export async function catMap() {
+  return new Map((await categories()).map((c) => [c.key, c]));
+}
+export async function catName(key: string) {
+  return (await catMap()).get(key)?.name ?? key;
+}
+
+// Áreas: PANCHO lleva a diseño gráfico y CABRERA a diseño industrial.
+// Un proyecto pertenece a un área si alguna de sus categorías es de esa área.
+export const AREA_PATH: Record<string, string> = { grafico: '/diseno-grafico/', industrial: '/diseno-industrial/' };
+export async function areas() {
+  const [cats, all] = await Promise.all([categories(), projects()]);
   return Promise.all(
-    cats.categories.map(async (c, i) => {
-      const items = all.filter((p) => p.data.categories.includes(c.key));
-      const first = items[0]?.data;
+    areasJson.areas.map(async (a) => {
+      const keys = new Set(cats.filter((c) => c.area === a.key).map((c) => c.key));
+      const items = all.filter((p) => p.data.categories.some((k) => keys.has(k)));
+      // Destacados: los marcados en el panel; si ninguno lo está, se muestran todos los del área
+      const marked = items.filter((p) => p.data.featured);
+      const featured = marked.length ? marked : items;
+      const first = featured[0]?.data;
       const cover = first?.homeCover || first?.cover || '';
-      const lettersV = (c as any).lettersV ?? c.letters;
       return {
-        ...c,
-        lettersV,
-        n: String(i + 1).padStart(2, '0'),
-        label: label(c.letters),
-        labelV: label(lettersV, lettersV_ as any),
+        ...a,
+        href: AREA_PATH[a.key],
+        cats: cats.filter((c) => c.area === a.key),
         items,
+        featured,
+        anyMarked: marked.length > 0,
         cover,
         tone: await toneOf(cover),
       };
     }),
   );
-}
-
-export function catName(key: string) {
-  return cats.categories.find((c) => c.key === key)?.name ?? key;
 }

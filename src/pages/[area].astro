@@ -1,0 +1,61 @@
+---
+// Página de área: Diseño gráfico (PANCHO) o Diseño industrial (CABRERA), con sus proyectos destacados
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { areas, AREA_PATH } from '../lib/data';
+import { SHAPES, TILT } from '../scripts/chips';
+
+export async function getStaticPaths() {
+  const all = await areas();
+  return all.map((a) => ({ params: { area: AREA_PATH[a.key].replaceAll('/', '') }, props: { key: a.key } }));
+}
+const all = await areas();
+const cur = all.find((a) => a.key === Astro.props.key)!;
+const other = all.find((a) => a.key !== cur.key)!;
+---
+
+<Base title={cur.name} description={cur.blurb} image={cur.cover || undefined} darkBg={cur.tone.bg}>
+  {cur.cover && <div slot="bg" class="cat-bg" style={`background-image:url("${cur.cover}")`} aria-hidden="true" />}
+  <section class="wrap">
+    <a href="/" class="mono ul">← Volver al nombre</a>
+    <h1 class="disp h1 cat-title" data-split style="view-transition-name:vt-title">{cur.name}</h1>
+    <p class="lede">{cur.blurb}</p>
+
+    {
+      cur.featured.length ? (
+        <>
+          <p class="mono area-kicker">{cur.anyMarked ? 'Destacados' : 'Proyectos'}</p>
+          <div class="grid grid-area">
+            {cur.featured.map((p) => <ProjectCard p={p} />)}
+          </div>
+        </>
+      ) : (
+        <p class="empty" style="margin-top:40px">Pronto habrá proyectos aquí.</p>
+      )
+    }
+
+    {
+      cur.cats.length > 0 && (
+        <section class="area-cats">
+          <p class="mono area-kicker">Explorar {cur.name.toLowerCase()} por categoría</p>
+          <nav class="chips" aria-label={`Categorías de ${cur.name}`} data-chips>
+            {cur.cats.map((c, i) => (
+              <a href={`/explorar/?c=${c.key}`} class="chip" style={`--cp:${SHAPES[i % SHAPES.length]};--r:${TILT[i % TILT.length]}deg`} data-r={TILT[i % TILT.length]}>
+                <span class="chip-t">{c.name}</span>
+              </a>
+            ))}
+            <a href={other.href} class="chip chip-other" style={`--cp:${SHAPES[2]};--r:1.2deg`} data-r="1.2">
+              <span class="chip-t">{other.name} →</span>
+            </a>
+          </nav>
+        </section>
+      )
+    }
+  </section>
+</Base>
+
+<script>
+  import { jellyChips, cardPreviews } from '../scripts/chips';
+  document.querySelectorAll<HTMLElement>('[data-chips]').forEach(jellyChips);
+  cardPreviews();
+</script>

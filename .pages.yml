@@ -37,19 +37,19 @@ content:
         description: Una o dos frases. Es lo que se lee en la tarjeta de la categoría.
       - name: categories
         label: Categorías
-        type: select
+        type: reference
         required: true
-        description: Elige una o más. Cada una conecta el proyecto con un grupo de letras de tu nombre.
+        description: Elige una o más. Para crear una categoría nueva, ve a "Categorías" en el menú.
         options:
+          collection: categorias
           multiple: true
-          values:
-            - { value: pa, label: 'Pa · Diseño 3D' }
-            - { value: n, label: 'N · Animación 2D' }
-            - { value: ch, label: 'Ch · Visualización de datos' }
-            - { value: o, label: 'O · Branding' }
-            - { value: ca, label: 'Ca · Ilustración' }
-            - { value: brer, label: 'Brer · Motion graphics' }
-            - { value: a, label: 'A · UX/UI' }
+          search: name
+          label: '{name}'
+      - name: featured
+        label: Destacado
+        type: boolean
+        default: false
+        description: Aparece en la página de su área (Diseño gráfico o Diseño industrial). Si ningún proyecto del área está destacado, se muestran todos.
       - name: cover
         label: Imagen de portada
         type: image
@@ -164,33 +164,50 @@ content:
         type: string
 
   - name: categorias
-    label: Categorías (grupos de letras)
-    type: file
-    path: src/data/categories.json
+    label: Categorías
+    type: collection
+    path: src/content/categories
+    format: yaml-frontmatter
+    filename: '{primary}.md'
+    view:
+      primary: name
+      fields: [name, area]
     fields:
-      - name: categories
-        label: Categorías
+      - name: name
+        label: Nombre
+        type: string
+        required: true
+      - name: area
+        label: Área
+        type: select
+        required: true
+        default: grafico
+        description: Diseño gráfico (PANCHO) o diseño industrial (CABRERA).
+        options:
+          values:
+            - { value: grafico, label: Diseño gráfico }
+            - { value: industrial, label: Diseño industrial }
+      - name: order
+        label: Orden
+        type: number
+        description: Opcional. Los números más bajos aparecen primero en el explorador.
+
+  - name: areas
+    label: Áreas (PANCHO y CABRERA)
+    type: file
+    path: src/data/areas.json
+    fields:
+      - name: areas
+        label: Áreas
         type: object
         list: true
-        description: Puedes cambiar nombre y descripción. No cambies la clave ni las letras.
+        description: Cambia nombre y descripción. No cambies la clave ni las letras.
         fields:
-          - name: key
-            label: Clave
-            type: string
-          - name: letters
-            label: Letras en el nombre horizontal (posiciones)
-            type: number
-            list: true
-          - name: lettersV
-            label: Letras en el nombre vertical (posiciones)
-            type: number
-            list: true
-          - name: name
-            label: Nombre
-            type: string
-          - name: blurb
-            label: Descripción
-            type: text
+          - { name: key, label: Clave, type: string }
+          - { name: name, label: Nombre, type: string }
+          - { name: blurb, label: Descripción, type: text }
+          - { name: letters, label: Letras (horizontal), type: number, list: true }
+          - { name: lettersV, label: Letras (vertical), type: number, list: true }
 
   - name: enlaces
     label: Enlaces junto al nombre

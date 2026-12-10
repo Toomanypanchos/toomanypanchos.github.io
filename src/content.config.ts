@@ -1,10 +1,19 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import cats from './data/categories.json';
 
-// Las claves salen de src/data/categories.json (pa, n, ch, o, ca, br, er, a).
-const keys = cats.categories.map((c) => c.key) as [string, ...string[]];
+// Categorías: una por archivo en src/content/categories. Se crean libremente desde Pages CMS.
+const categories = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/categories' }),
+  schema: z.object({
+    name: z.string(),
+    area: z.enum(['grafico', 'industrial']).default('grafico'),
+    order: z.coerce.number().nullish(),
+  }),
+});
+
+// Pages CMS guarda cada categoría como la ruta de su archivo; aquí se reduce a su clave (el nombre del archivo)
+const catKey = (v: string) => v.split('/').pop()!.replace(/\.md$/, '');
 
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
@@ -14,7 +23,8 @@ const projects = defineCollection({
     client: z.string().nullish(),
     role: z.string().transform((s) => s.trim()),
     summary: z.string(),
-    categories: z.array(z.enum(keys)).min(1),
+    categories: z.array(z.string()).min(1).transform((a) => a.map(catKey)),
+    featured: z.boolean().default(false),
     cover: z.string(),
     homeCover: z.string().nullish(),
     preview: z.string().nullish(),
@@ -53,4 +63,4 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+export const collections = { projects, categories };

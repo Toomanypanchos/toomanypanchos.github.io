@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
-import { categories } from '../lib/data';
-const cats = await categories();
+import { areas } from '../lib/data';
+const cats = await areas();
 const tones = [
   ['#e53333', '#f4ece0'],
   ['#1b1820', '#f4ece0'],
@@ -28,7 +28,7 @@ const tones = [
     <div class="cards4">
       {
         cats.map((c, i) => (
-          <a href={`/categoria/${c.key}/`} class="svc lift" data-reveal style={`background:${tones[i % 4][0]};color:${tones[i % 4][1]}`}>
+          <a href={c.href} class="svc lift" data-reveal style={`background:${tones[i % 4][0]};color:${tones[i % 4][1]}`}>
             <h3>{c.name}</h3>
             <p>{c.blurb}</p>
           </a>

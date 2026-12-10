@@ -1,119 +1,16 @@
 ---
-import Base from '../../layouts/Base.astro';
+// Las páginas de categoría se reemplazaron por "Explorar por categoría". Esta ruta redirige los enlaces antiguos.
 import { categories } from '../../lib/data';
-
 export async function getStaticPaths() {
   const cats = await categories();
-  return cats.map((c) => ({ params: { key: c.key }, props: { key: c.key } }));
+  const legacy: Record<string, string> = { pa: 'diseno-3d', n: 'animacion-2d', ch: 'visualizacion-de-datos', o: 'branding', ca: 'ilustracion', brer: 'motion-graphics', a: 'ux-ui' };
+  return [
+    ...cats.map((c) => ({ params: { key: c.key }, props: { to: c.key } })),
+    ...Object.entries(legacy).map(([k, v]) => ({ params: { key: k }, props: { to: v } })),
+  ];
 }
-const cats = await categories();
-const cur = cats.find((c) => c.key === Astro.props.key)!;
-// Formas irregulares para los botones de categoría, con cortes como el lettering del nombre
-const SHAPES = [
-  'polygon(0 7%, 98% 0, 100% 91%, 3% 100%)',
-  'polygon(3% 0, 100% 9%, 96% 100%, 0 92%)',
-  'polygon(0 0, 95% 6%, 100% 100%, 5% 93%)',
-  'polygon(2% 11%, 100% 0, 97% 95%, 0 100%)',
-  'polygon(0 4%, 100% 0, 98% 100%, 4% 90%)',
-];
-const TILT = [-1.6, 1.1, -0.7, 1.7, -1.2, 0.8, -1.9];
+const url = `/explorar/?c=${Astro.props.to}`;
 ---
-
-<Base title={cur.name} description={cur.blurb} image={cur.cover || undefined} darkBg={cur.tone.bg}>
-  {cur.cover && <div slot="bg" class="cat-bg" style={`background-image:url("${cur.cover}")`} aria-hidden="true" />}
-  <section class="wrap">
-    <a href="/" class="mono ul">← Volver al nombre</a>
-    <h1 class="disp h1 cat-title" data-split style="view-transition-name:vt-title">{cur.name}</h1>
-
-    <nav class="chips" aria-label="Categorías">
-      {
-        cats.map((c, i) => (
-          <a
-            href={`/categoria/${c.key}/`}
-            class="chip"
-            aria-current={c.key === cur.key ? 'page' : undefined}
-            style={`--cp:${SHAPES[i % SHAPES.length]};--r:${TILT[i % TILT.length]}deg`}
-            data-r={TILT[i % TILT.length]}
-          >
-            {c.cover && <span class="chip-img" style={`background-image:url("${c.cover}")`} aria-hidden="true" />}
-            <span class="chip-t">{c.name}</span>
-          </a>
-        ))
-      }
-    </nav>
-
-    {
-      cur.items.length ? (
-        <div class="grid">
-          {cur.items.map((p) => (
-            <a href={`/proyectos/${p.id}/`} class="pcard" data-reveal>
-              <div class="pcard-img" style={`view-transition-name:vt-cover-${p.id}`}>
-                <img src={p.data.cover} alt="" loading="lazy" decoding="async" />
-                {p.data.preview && <video src={p.data.preview} muted loop playsinline preload="none" aria-hidden="true" />}
-              </div>
-              <div class="pcard-info">
-                <span class="pcard-t">{p.data.title}</span>
-                <span class="mono pcard-y">{p.data.year}</span>
-                <p>{p.data.summary}</p>
-              </div>
-            </a>
-          ))}
-        </div>
-      ) : (
-        <p class="empty" style="margin-top:40px">Todavía no hay proyectos en esta categoría. Pronto.</p>
-      )
-    }
-  </section>
-</Base>
-
-<script>
-  import gsap from 'gsap';
-
-  // Botones de categoría con el mismo comportamiento que los grupos de letras:
-  // el que está bajo el cursor crece con un rebote elástico, se endereza y empuja a sus vecinos
-  const chips = Array.from(document.querySelectorAll<HTMLElement>('.chip'));
-  const nav = document.querySelector<HTMLElement>('.chips');
-  const tilt = chips.map((c) => Number(c.dataset.r));
-  if (nav && matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    chips.forEach((c, i) => gsap.set(c, { rotation: tilt[i] }));
-    nav.classList.add('js-chips');
-    let active = -1;
-    chips.forEach((c, i) => {
-      c.addEventListener('mouseenter', () => {
-        active = i;
-        gsap.to(c, { scale: 1.14, rotation: 0, duration: 0.8, ease: 'elastic.out(1, 0.42)', overwrite: 'auto' });
-        const rc = c.getBoundingClientRect();
-        chips.forEach((o, j) => {
-          if (j === i) return;
-          const ro = o.getBoundingClientRect();
-          const dx = ro.left + ro.width / 2 - (rc.left + rc.width / 2), dy = ro.top + ro.height / 2 - (rc.top + rc.height / 2);
-          const d = Math.hypot(dx, dy) || 1, f = Math.exp(-d / 260);
-          gsap.to(o, {
-            x: (dx / d) * 16 * f, y: (dy / d) * 10 * f, scale: 1 - 0.05 * f, rotation: tilt[j],
-            duration: 0.9, delay: d / 2400, ease: 'elastic.out(1, 0.5)', overwrite: 'auto',
-          });
-        });
-      });
-      // leve imán hacia el cursor en el botón activo
-      c.addEventListener('mousemove', (e) => {
-        if (active !== i) return;
-        const r = c.getBoundingClientRect();
-        gsap.to(c, { x: (e.clientX - r.left - r.width / 2) * 0.18, y: (e.clientY - r.top - r.height / 2) * 0.3, duration: 0.5, ease: 'power3.out', overwrite: false });
-      });
-    });
-    nav.addEventListener('mouseleave', () => {
-      active = -1;
-      chips.forEach((o, j) => gsap.to(o, { x: 0, y: 0, scale: 1, rotation: tilt[j], duration: 1, ease: 'elastic.out(1, 0.5)', overwrite: 'auto' }));
-    });
-  }
-
-  // El loop de previsualización se reproduce solo al pasar el cursor (y se carga en ese momento)
-  if (matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll<HTMLElement>('.pcard').forEach((card) => {
-      const v = card.querySelector('video');
-      if (!v) return;
-      card.addEventListener('mouseenter', () => { v.play().catch(() => {}); card.classList.add('playing'); });
-      card.addEventListener('mouseleave', () => { v.pause(); card.classList.remove('playing'); });
-    });
-  }
-</script>
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8" /><meta http-equiv="refresh" content={`0;url=${url}`} /><link rel="canonical" href={url} /><title>Explorar</title></head>
+<body><a href={url}>Ir a explorar por categoría</a></body></html>

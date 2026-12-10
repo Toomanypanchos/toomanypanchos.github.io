@@ -10,8 +10,8 @@ summary: >-
   en fortalecer sus herramientas para la generación de proyectos escalables
   dentro de su comunidad.
 categories:
-  - ca
-  - ch
+  - src/content/categories/ilustracion.md
+  - src/content/categories/visualizacion-de-datos.md
 cover: /media/ilustracion-risas.webp
 homeCover: /media/01.png
 preview: /media/interactivo.mp4

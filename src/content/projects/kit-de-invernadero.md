@@ -10,8 +10,8 @@ summary: >-
   el armado y reconocimiento de piezas complejas a equipos de montaje en
   Centroamérica.
 categories:
-  - pa
-  - a
+  - src/content/categories/diseno-3d.md
+  - src/content/categories/ux-ui.md
 cover: /media/presentation-manual-invernaderos.png
 process:
   - label: Interpretacion y modelado de piezas

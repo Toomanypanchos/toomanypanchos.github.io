@@ -7,8 +7,8 @@ summary: >
   Diseño y fabricación de Exhibidores, PDQ y productos POP en base a cartón,
   para diversos clientes.
 categories:
-  - pa
-  - o
+  - src/content/categories/diseno-3d.md
+  - src/content/categories/branding.md
 cover: /media/gondola.gif
 gallery:
   - /media/ambienta-1.jpg

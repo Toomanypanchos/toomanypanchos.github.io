@@ -8,8 +8,8 @@ summary: >-
   involucrando graficas para: Display, actividades didácticas, comunicación de
   información y políticas en formato digital e impreso. 
 categories:
-  - o
-  - a
+  - src/content/categories/branding.md
+  - src/content/categories/ux-ui.md
 cover: /media/a-muro-plegable-2-mesa-de-trabajo-1-copia.png
 gallery:
   - /media/asset-14.png

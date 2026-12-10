@@ -5,9 +5,9 @@ client: DelCora
 role: "Ilustrador, Dirección de arte "
 summary: Desarrollo visual de videojuego con estilo pixel art.
 categories:
-  - ca
-  - n
-  - a
+  - src/content/categories/ilustracion.md
+  - src/content/categories/animacion-2d.md
+  - src/content/categories/ux-ui.md
 cover: /media/juego-menu.webp
 process:
   - images:

@@ -1,0 +1,116 @@
+---
+// Explorar por categoría: se marcan una o varias categorías (y se puede escribir) para ver los proyectos que las tienen
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects, categories, areas } from '../lib/data';
+import { SHAPES, TILT } from '../scripts/chips';
+
+const [all, cats, ars] = await Promise.all([projects(), categories(), areas()]);
+const byKey = new Map(cats.map((c) => [c.key, c]));
+const groups = ars.map((a) => ({ ...a, list: cats.filter((c) => c.area === a.key) }));
+const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+---
+
+<Base title="Explorar por categoría" description="Todos los proyectos, filtrados por categoría." darkBg="#1b1820">
+  <section class="wrap">
+    <a href="/" class="mono ul">← Volver al nombre</a>
+    <h1 class="disp h1 cat-title" data-split>Explorar por categoría</h1>
+
+    <div class="xp-tools">
+      <label class="xp-search">
+        <span class="mono">Buscar</span>
+        <input type="search" id="xp-q" placeholder="Título, cliente o palabra" autocomplete="off" />
+      </label>
+      <button class="pill spring" id="xp-clear" hidden>Limpiar filtros</button>
+    </div>
+
+    {
+      groups.map((g) => (
+        <div class="xp-group">
+          <p class="mono area-kicker">{g.name}</p>
+          <div class="chips" data-chips role="group" aria-label={`Categorías de ${g.name}`}>
+            {g.list.map((c, i) => (
+              <button type="button" class="chip" data-key={c.key} aria-pressed="false" style={`--cp:${SHAPES[i % SHAPES.length]};--r:${TILT[i % TILT.length]}deg`} data-r={TILT[i % TILT.length]}>
+                <span class="chip-t">{c.name} <small>{c.count}</small></span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+
+    <p class="mono xp-count" id="xp-count" aria-live="polite">{all.length} proyectos</p>
+    <div class="grid" id="xp-grid">
+      {
+        all.map((p) => (
+          <div class="xp-item" data-cats={p.data.categories.join(' ')} data-text={norm(`${p.data.title} ${p.data.client ?? ''} ${p.data.summary} ${p.data.role}`)}>
+            <ProjectCard p={p} reveal={false} tags={p.data.categories.map((k) => byKey.get(k)?.name).filter(Boolean) as string[]} />
+          </div>
+        ))
+      }
+    </div>
+    <p class="empty" id="xp-empty" hidden>Ningún proyecto con esas categorías todavía.</p>
+  </section>
+</Base>
+
+<script>
+  import gsap from 'gsap';
+  import { Flip } from 'gsap/Flip';
+  import { jellyChips, cardPreviews } from '../scripts/chips';
+  gsap.registerPlugin(Flip);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-chips]').forEach(jellyChips);
+  cardPreviews();
+
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip[data-key]'));
+  const items = Array.from(document.querySelectorAll<HTMLElement>('.xp-item'));
+  const q = document.getElementById('xp-q') as HTMLInputElement;
+  const count = document.getElementById('xp-count')!;
+  const empty = document.getElementById('xp-empty')!;
+  const clear = document.getElementById('xp-clear')!;
+  const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+
+  // Estado inicial desde la dirección (?c=ilustracion,branding&q=texto): se puede compartir un filtro
+  const params = new URLSearchParams(location.search);
+  const sel = new Set((params.get('c') || '').split(',').filter(Boolean));
+  q.value = params.get('q') || '';
+
+  function apply(animate = true) {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(sel.has(c.dataset.key!))));
+    const words = norm(q.value).split(/\s+/).filter(Boolean);
+    const state = animate && !calm ? Flip.getState(items) : null;
+    let shown = 0;
+    // Se muestran los proyectos que tienen al menos una de las categorías marcadas;
+    // primero los que tienen más coincidencias
+    const scored = items.map((el) => {
+      const cats = el.dataset.cats!.split(' ');
+      const hits = sel.size ? cats.filter((k) => sel.has(k)).length : 1;
+      const textOk = words.every((w) => el.dataset.text!.includes(w));
+      const ok = hits > 0 && textOk;
+      el.hidden = !ok;
+      if (ok) shown++;
+      return { el, hits };
+    });
+    scored.sort((a, b) => b.hits - a.hits).forEach(({ el }) => el.parentElement!.appendChild(el));
+    count.textContent = `${shown} ${shown === 1 ? 'proyecto' : 'proyectos'}`;
+    empty.hidden = shown > 0;
+    clear.hidden = !sel.size && !q.value;
+    if (state) Flip.from(state, { duration: 0.6, ease: 'expo.out', absolute: true, scale: true, onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.6)' }), onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.9, duration: 0.3 }) });
+    const url = new URL(location.href);
+    sel.size ? url.searchParams.set('c', [...sel].join(',')) : url.searchParams.delete('c');
+    q.value ? url.searchParams.set('q', q.value) : url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+  }
+
+  chips.forEach((c) => c.addEventListener('click', () => {
+    const k = c.dataset.key!;
+    sel.has(k) ? sel.delete(k) : sel.add(k);
+    if (!calm) gsap.fromTo(c, { scale: 0.92 }, { scale: 1, duration: 0.7, ease: 'elastic.out(1, 0.4)' });
+    apply();
+  }));
+  let t: number | undefined;
+  q.addEventListener('input', () => { clearTimeout(t); t = window.setTimeout(() => apply(), 160); });
+  clear.addEventListener('click', () => { sel.clear(); q.value = ''; apply(); });
+  apply(false);
+</script>

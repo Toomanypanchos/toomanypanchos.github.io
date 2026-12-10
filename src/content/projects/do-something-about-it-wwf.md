@@ -4,8 +4,8 @@ year: 2020
 role: Animación e ilustración
 summary: Animación 2D sobre la contaminación por plástico en el océano, desde el rough hasta la versión final con textura.
 categories:
-  - n
-  - ca
+  - src/content/categories/animacion-2d.md
+  - src/content/categories/ilustracion.md
 cover: /media/wwf-portada.jpg
 preview: /media/wwf-final.mp4
 process:

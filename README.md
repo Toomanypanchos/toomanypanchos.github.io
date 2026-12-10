@@ -3,9 +3,11 @@
 Sitio hecho con Astro y publicado gratis en GitHub Pages: https://toomanypanchos.github.io
 
 ## Cómo funciona
-- **Portada:** tu nombre en lettering. Cada grupo de letras es una categoría. Hay dos composiciones: horizontal (pantallas anchas) y vertical (celulares). En vertical, "Brer" se divide en "Bre" y "Ra".
-- **Categorías:** cada proyecto se etiqueta con una o más categorías y aparece en todas ellas. La foto que se ve dentro de las letras es la del primer proyecto de la categoría (según el campo Orden).
-- **Fondo:** crema en reposo; al interactuar, un oscuro teñido con el tono de la foto activa (se calcula solo al publicar).
+- **Portada:** tu nombre en lettering. PANCHO lleva a **Diseño gráfico** y CABRERA a **Diseño industrial**. El bloque "Muebles ↗" lleva al showroom (se edita en "Enlaces junto al nombre").
+- **Páginas de área** (`/diseno-grafico/`, `/diseno-industrial/`): muestran los proyectos marcados como **Destacado**. Si en un área no hay ninguno marcado, se muestran todos los de esa área.
+- **Explorar por categoría** (`/explorar/`): botón arriba en todas las páginas. Se marcan una o varias categorías y se ven los proyectos que tienen al menos una; también se puede buscar por texto. El filtro queda en la dirección, así que se puede compartir.
+- **Categorías:** cada una es un elemento en Pages CMS ("Categorías") con su nombre y su área. Las nuevas aparecen solas en el selector de los proyectos y en el explorador.
+- **Fondo:** crema en reposo; al interactuar, un oscuro teñido con el tono de la foto activa.
 
 ## Agregar o editar proyectos
 Entra a https://app.pagescms.org con tu cuenta de GitHub y abre este repositorio.
@@ -14,7 +16,8 @@ Entra a https://app.pagescms.org con tu cuenta de GitHub y abre este repositorio
 - **Loop de previsualización:** MP4 mudo que se reproduce al pasar el cursor por la tarjeta del proyecto.
 - **Animación Lottie:** JSON exportado de After Effects con Bodymovin; se reproduce en la ficha.
 - **Datos del sitio:** bajada bajo el nombre, sobre mí, retrato, formación, idiomas, correo, LinkedIn y reel.
-- **Categorías:** nombre y descripción de cada una. No cambies la clave ni las letras.
+- **Categorías:** crea las que necesites y asígnales un área.
+- **Áreas:** nombre y descripción de Diseño gráfico y Diseño industrial.
 
 Al guardar, GitHub vuelve a publicar el sitio solo (1 a 2 minutos). Si un cambio no aparece, revisa la pestaña Actions del repositorio: ahí se ve si la publicación falló.
 

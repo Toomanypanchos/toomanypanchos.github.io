@@ -8,9 +8,9 @@ summary: >-
   interno de cultura en Coca-Cola Andina, desarrollo completo del proyecto desde
   el bocetaje hasta la animación e implementación en plataformas.
 categories:
-  - n
-  - brer
-  - ca
+  - src/content/categories/animacion-2d.md
+  - src/content/categories/motion-graphics.md
+  - src/content/categories/ilustracion.md
 cover: /media/portada-ddhh.png
 preview: /media/ddhh-introduccion.mp4
 process:

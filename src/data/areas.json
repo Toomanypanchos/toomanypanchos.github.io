@@ -1,0 +1,48 @@
+{
+  "areas": [
+    {
+      "key": "grafico",
+      "name": "Diseño gráfico",
+      "blurb": "Ilustración, animación, identidad y piezas que se mueven.",
+      "letters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "lettersV": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "key": "industrial",
+      "name": "Diseño industrial",
+      "blurb": "Objetos, estructuras y piezas que se construyen.",
+      "letters": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "lettersV": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { projects, catName } from '../../lib/data';
+import { projects, catMap, AREA_PATH } from '../../lib/data';
 import { sized, sizedAll, type Img } from '../../lib/imgsize';
 import { render } from 'astro:content';
 import Media from '../../components/Media.astro';
@@ -12,6 +12,10 @@ export async function getStaticPaths() {
 const { p, next } = Astro.props;
 const d = p.data;
 const { Content } = await render(p);
+const cmap = await catMap();
+const catsOf = d.categories.map((k) => cmap.get(k)).filter((c): c is NonNullable<typeof c> => !!c);
+const area = catsOf[0]?.area ?? 'grafico';
+const areaName = area === 'industrial' ? 'Diseño industrial' : 'Diseño gráfico';
 
 // Convierte un link de YouTube o Vimeo en su versión para incrustar
 function embed(url?: string | null) {
@@ -49,14 +53,14 @@ const nextCover = await sized(next.data.cover);
 <Base title={d.title} description={d.summary} image={d.cover}>
   <article class="proj">
     <header class="wrap proj-head">
-      <a href={`/categoria/${d.categories[0]}/`} class="mono ul">← {catName(d.categories[0])}</a>
+      <a href={AREA_PATH[area]} class="mono ul">← {areaName}</a>
       <h1 class="disp proj-title" data-split>{d.title}</h1>
       <ul class="stickers" aria-label="Categorías">
         {
-          d.categories.map((k, i) => (
+          catsOf.map((c, i) => (
             <li>
-              <a href={`/categoria/${k}/`} class={`sticker spring s${i % 3}`} style={`--r:${[-2.5, 1.8, -1.2, 2.4][i % 4]}deg`}>
-                {catName(k)} <span aria-hidden="true">↗</span>
+              <a href={`/explorar/?c=${c.key}`} class={`sticker spring s${i % 3}`} style={`--r:${[-2.5, 1.8, -1.2, 2.4][i % 4]}deg`}>
+                {c.name} <span aria-hidden="true">↗</span>
               </a>
             </li>
           ))
