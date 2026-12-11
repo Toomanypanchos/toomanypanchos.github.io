@@ -134,6 +134,10 @@ content:
     type: file
     path: src/data/site.json
     fields:
+      - name: backLabel
+        label: Texto del enlace para volver a la portada
+        type: string
+        description: Aparece arriba en las páginas de Diseño gráfico, Diseño industrial y Explorar (por ejemplo "Volver al nombre" o "Inicio").
       - name: name
         label: Nombre
         type: string
@@ -197,7 +201,7 @@ content:
         description: Opcional. Los números más bajos aparecen primero en el explorador.
 
   - name: areas
-    label: Áreas (PANCHO y CABRERA)
+    label: Páginas Diseño gráfico e industrial
     type: file
     path: src/data/areas.json
     fields:
@@ -205,11 +209,11 @@ content:
         label: Áreas
         type: object
         list: true
-        description: Cambia nombre y descripción. No cambies la clave ni las letras.
+        description: El título y la descripción de cada página (la que abre PANCHO y la que abre CABRERA). Si dejas la descripción vacía, no se muestra. No cambies la clave ni las letras.
         fields:
           - { name: key, label: Clave, type: string }
           - { name: name, label: Nombre, type: string }
-          - { name: blurb, label: Descripción, type: text }
+          - { name: blurb, label: Descripción bajo el título, type: text }
           - { name: letters, label: Letras (horizontal), type: number, list: true }
           - { name: lettersV, label: Letras (vertical), type: number, list: true }
 

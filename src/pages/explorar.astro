@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projects, categories, areas } from '../lib/data';
+import site from '../data/site.json';
 import { SHAPES, TILT } from '../scripts/chips';
 
 const [all, cats, ars] = await Promise.all([projects(), categories(), areas()]);
@@ -13,7 +14,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
 
 <Base title="Explorar por categoría" description="Todos los proyectos, filtrados por categoría." darkBg="#1b1820">
   <section class="wrap">
-    <a href="/" class="mono ul">← Volver al nombre</a>
+    <a href="/" class="mono ul">← {site.backLabel || 'Inicio'}</a>
     <h1 class="disp h1 cat-title" data-split>Explorar por categoría</h1>
 
     <div class="xp-tools">

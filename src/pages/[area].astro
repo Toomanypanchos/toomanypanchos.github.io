@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { areas, AREA_PATH } from '../lib/data';
+import site from '../data/site.json';
 import { SHAPES, TILT } from '../scripts/chips';
 
 export async function getStaticPaths() {
@@ -14,12 +15,12 @@ const cur = all.find((a) => a.key === Astro.props.key)!;
 const other = all.find((a) => a.key !== cur.key)!;
 ---
 
-<Base title={cur.name} description={cur.blurb} image={cur.cover || undefined} darkBg={cur.tone.bg}>
+<Base title={cur.name} description={cur.blurb || undefined} image={cur.cover || undefined} darkBg={cur.tone.bg}>
   {cur.cover && <div slot="bg" class="cat-bg" style={`background-image:url("${cur.cover}")`} aria-hidden="true" />}
   <section class="wrap">
-    <a href="/" class="mono ul">← Volver al nombre</a>
+    <a href="/" class="mono ul">← {site.backLabel || 'Inicio'}</a>
     <h1 class="disp h1 cat-title" data-split style="view-transition-name:vt-title">{cur.name}</h1>
-    <p class="lede">{cur.blurb}</p>
+    {cur.blurb && <p class="lede">{cur.blurb}</p>}
 
     {
       cur.featured.length ? (

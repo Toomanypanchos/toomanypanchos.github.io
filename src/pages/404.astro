@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Glyphs from '../components/Glyphs.astro';
+import site from '../data/site.json';
 ---
 
 <Base title="Página no encontrada">
@@ -10,7 +11,7 @@ import Glyphs from '../components/Glyphs.astro';
       <p class="mono red" style="margin:0 0 14px">Error 404</p>
       <h1 class="disp h1" data-split>Esta letra se cayó.</h1>
       <p class="lede">La página que buscas no existe o cambió de lugar.</p>
-      <p style="margin-top:28px"><a href="/" class="pill dark big spring">Volver al nombre</a></p>
+      <p style="margin-top:28px"><a href="/" class="pill dark big spring">{site.backLabel || 'Inicio'}</a></p>
     </div>
   </section>
 </Base>
