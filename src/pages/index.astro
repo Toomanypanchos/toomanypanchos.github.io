@@ -315,7 +315,7 @@ const stages = [
         zoomImg.style.height = img.h + (end.h - img.h) * u + 'px';
       };
       draw();
-      try { const u = new URL(href, location.href); if (u.origin === location.origin && !u.pathname.startsWith('/muebles')) sessionStorage.setItem('zoomTo', u.pathname); } catch {}
+      try { const u = new URL(href, location.href); if (u.origin === location.origin && !u.pathname.startsWith('/Loica.Taller')) sessionStorage.setItem('zoomTo', u.pathname); } catch {}
       zoom.style.backgroundColor = G.bg;
       gsap.timeline({ onComplete: () => { location.href = href; } })
         .to(els.filter((_, j) => gOf[j] !== gi), { opacity: 0, duration: 0.45, ease: 'power2.out' }, 0)

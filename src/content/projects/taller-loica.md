@@ -7,7 +7,7 @@ summary: Muebles a medida que diseño, modelo y construyo. Cada mueble tiene su 
 categories:
   - src/content/categories/diseno-3d.md
 cover: /media/muebles-showroom.jpg
-link: https://toomanypanchos.github.io/muebles/
+link: https://toomanypanchos.github.io/Loica.Taller/
 featured: false
 order: 1
 ---
