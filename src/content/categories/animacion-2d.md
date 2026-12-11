@@ -1,4 +1,4 @@
 ---
-name: Animación 2D
+name: Animación
 area: grafico
 ---
