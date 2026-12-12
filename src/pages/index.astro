@@ -71,6 +71,8 @@ const stages = [
   <div class="zoom" id="zoom" aria-hidden="true"><div class="zoom-img" id="zoom-img"></div></div>
 
   <script type="application/json" id="home-data" set:html={JSON.stringify(data)} />
+  {/* Las páginas de Diseño gráfico e industrial se descargan apenas carga la portada (Chrome y Edge) */}
+  <script type="speculationrules" is:inline set:html={JSON.stringify({ prefetch: [{ source: 'list', urls: cats.map((c) => c.href), eagerness: 'immediate' }] })} />
 </Base>
 
 <script>
@@ -291,10 +293,16 @@ const stages = [
       return core.pick((cx - r.left) / k, (cy - r.top) / k, now());
     }
 
+    // Tras el zoom no hace falta la transición de página del navegador: capturar la pantalla ampliada
+    // demoraba la página siguiente cerca de un segundo
+    addEventListener('pageswap', (e: any) => { if (leaving) e.viewTransition?.skipTransition(); });
+
     // Salida: el grupo entero viaja al centro y crece hasta llenar la pantalla con su foto
     function leave(gi: number, href: string) {
       if (calm) { location.href = href; return; }
       leaving = true;
+      // La página de destino se pide mientras dura el zoom, así ya está en caché al navegar
+      try { fetch(href, { credentials: 'same-origin' }).catch(() => {}); } catch {}
       const G = GR[gi], T = now();
       const r = stage.getBoundingClientRect(), W = innerWidth, H = innerHeight;
       const start = core.maskPath(gi, T, k, r.left, r.top, 1);
