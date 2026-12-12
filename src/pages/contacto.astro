@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import Back from '../components/Back.astro';
 import site from '../data/site.json';
 ---
 
 <Base title="Contacto" description={`Escríbeme a ${site.email}`}>
   <section class="wrap" style="padding-top:clamp(12px,3vw,40px)">
-    <p class="mono red" style="margin:0 0 14px">Contacto</p>
+    <Back current="Contacto" />
     <h1 class="disp" data-split style="font-size:clamp(56px,10vw,160px);line-height:.86">Cuéntame qué hay que animar.</h1>
     <div class="two" style="margin-top:clamp(32px,5vw,64px)">
       <div>

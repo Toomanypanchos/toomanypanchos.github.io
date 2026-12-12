@@ -1,0 +1,22 @@
+---
+// Enlace para volver a la portada (y, en los proyectos, al área). Área de clic de 44 px sin mover el diseño.
+import site from '../data/site.json';
+interface Props { area?: { href: string; label: string }; current?: string }
+const { area, current } = Astro.props;
+---
+
+<nav class="crumbs mono" aria-label="Volver" style={current ? 'margin-bottom:0' : undefined}>
+  <a href="/" class="crumb"><span class="ul">← {site.backLabel || 'Inicio'}</span></a>
+  {area && (
+    <>
+      <span class="crumb-sep" aria-hidden="true">/</span>
+      <a href={area.href} class="crumb"><span class="ul">{area.label}</span></a>
+    </>
+  )}
+  {current && (
+    <>
+      <span class="crumb-sep" aria-hidden="true">/</span>
+      <span class="red" aria-current="page">{current}</span>
+    </>
+  )}
+</nav>

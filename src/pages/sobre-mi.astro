@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Back from '../components/Back.astro';
 import site from '../data/site.json';
 import { areas } from '../lib/data';
 const cats = await areas();
@@ -14,7 +15,7 @@ const tones = [
 <Base title="Sobre mí" description={site.about} image={site.portrait || undefined}>
   <section class="wrap two" style="align-items:center;padding-top:clamp(12px,3vw,40px)">
     <div style="flex:1 1 520px">
-      <p class="mono red" style="margin:0 0 14px">Sobre mí</p>
+      <Back current="Sobre mí" />
       <h1 class="disp h1" data-split>Dibujo, diseño y hago que se muevan.</h1>
       <p class="lede">{site.about}</p>
     </div>

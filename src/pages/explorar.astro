@@ -1,6 +1,7 @@
 ---
 // Explorar por categoría: se marcan una o varias categorías (y se puede escribir) para ver los proyectos que las tienen
 import Base from '../layouts/Base.astro';
+import Back from '../components/Back.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projects, categories, areas } from '../lib/data';
 import site from '../data/site.json';
@@ -14,7 +15,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
 
 <Base title="Explorar por categoría" description="Todos los proyectos, filtrados por categoría." darkBg="#1b1820">
   <section class="wrap">
-    <a href="/" class="mono ul">← {site.backLabel || 'Inicio'}</a>
+    <Back />
     <h1 class="disp h1 cat-title" data-split>Explorar por categoría</h1>
 
     <div class="xp-tools">

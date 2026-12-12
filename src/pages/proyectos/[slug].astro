@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Back from '../../components/Back.astro';
 import { projects, catMap, AREA_PATH } from '../../lib/data';
 import { sized, sizedAll, type Img } from '../../lib/imgsize';
 import { render } from 'astro:content';
@@ -69,7 +70,7 @@ const nextCover = await sized(next.data.cover);
 <Base title={d.title} description={d.summary} image={d.cover}>
   <article class="proj">
     <header class="wrap proj-head">
-      <a href={AREA_PATH[area]} class="mono ul">← {areaName}</a>
+      <Back area={{ href: AREA_PATH[area], label: areaName }} />
       <h1 class="disp proj-title" data-split>{d.title}</h1>
       <ul class="stickers" aria-label="Categorías">
         {

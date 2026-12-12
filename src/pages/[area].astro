@@ -1,6 +1,7 @@
 ---
 // Página de área: Diseño gráfico (PANCHO) o Diseño industrial (CABRERA), con sus proyectos destacados
 import Base from '../layouts/Base.astro';
+import Back from '../components/Back.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { areas, AREA_PATH } from '../lib/data';
 import site from '../data/site.json';
@@ -18,7 +19,7 @@ const other = all.find((a) => a.key !== cur.key)!;
 <Base title={cur.name} description={cur.blurb || undefined} image={cur.cover || undefined} darkBg={cur.tone.bg}>
   {cur.cover && <div slot="bg" class="cat-bg" style={`background-image:url("${cur.cover}")`} aria-hidden="true" />}
   <section class="wrap">
-    <a href="/" class="mono ul">← {site.backLabel || 'Inicio'}</a>
+    <Back />
     <h1 class="disp h1 cat-title" data-split style="view-transition-name:vt-title">{cur.name}</h1>
     {cur.blurb && <p class="lede">{cur.blurb}</p>}
 
