@@ -3,7 +3,7 @@
     {
       "key": "grafico",
       "name": "Diseño gráfico",
-      "hover": "/media/tablero-game-02.png",
+      "hover": "/media/interactivo-2.mp4",
       "letters": [
         0,
         1,
@@ -24,7 +24,7 @@
     {
       "key": "industrial",
       "name": "Diseño industrial",
-      "hover": "/media/inventario-piezas.mp4",
+      "hover": "/media/inventario-piezas-loop.mp4",
       "letters": [
         6,
         7,
