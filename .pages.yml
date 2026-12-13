@@ -209,11 +209,17 @@ content:
         label: Áreas
         type: object
         list: true
-        description: El título y la descripción de cada página (la que abre PANCHO y la que abre CABRERA). Si dejas la descripción vacía, no se muestra. No cambies la clave ni las letras.
+        description: El título, la descripción y la foto o video de cada área (la que abre PANCHO y la que abre CABRERA). La descripción aparece en la portada al pasar el cursor y en la página del área. No cambies la clave ni las letras.
         fields:
           - { name: key, label: Clave, type: string }
           - { name: name, label: Nombre, type: string }
           - { name: blurb, label: Descripción bajo el título, type: text }
+          - name: hover
+            label: Foto o video al pasar el cursor
+            type: file
+            options:
+              extensions: [jpg, jpeg, png, webp, gif, mp4, webm]
+            description: Se ve dentro de las letras en la portada y de fondo en la página del área. Video MP4 mudo, de menos de 6 MB. Si lo dejas vacío, se usa la portada del primer proyecto destacado.
           - { name: letters, label: Letras (horizontal), type: number, list: true }
           - { name: lettersV, label: Letras (vertical), type: number, list: true }
 

@@ -27,8 +27,8 @@ const data = {
     v: { cells: CELLS_V, ...STAGE_V, gOf: gOfV, groups: [...cats.map((c) => c.lettersV), ...extraGroupsV] },
   },
   groups: [
-    ...cats.map((c) => ({ key: c.key, name: c.name, count: c.items.length, cover: c.cover, bg: c.tone.bg, dark: c.tone.dark, href: c.href })),
-    ...links.map((e) => ({ key: e.key, name: e.name, count: 1, cover: e.cover, bg: e.tone.bg, dark: true, href: e.url })),
+    ...cats.map((c) => ({ key: c.key, name: c.name, blurb: (c.blurb || '').trim(), count: c.items.length, cover: c.cover, video: c.video, bg: c.tone.bg, dark: c.tone.dark, href: c.href })),
+    ...links.map((e) => ({ key: e.key, name: e.name, blurb: '', count: 1, cover: e.cover, video: '', bg: e.tone.bg, dark: true, href: e.url })),
   ],
 };
 // Dos composiciones del nombre: horizontal para pantallas anchas y vertical para pantallas en retrato
@@ -60,13 +60,17 @@ const stages = [
                 </a>
               );
             })}
+            <div class="lt-vid" aria-hidden="true" />
           </div>
         </div>
       </div>
     ))
   }
 
-  <p class="cap" id="cap" aria-live="polite">{site.role}</p>
+  <div class="cap" id="cap" aria-live="polite">
+    <p class="cap-t" id="cap-t">{site.role}</p>
+    <p class="cap-d" id="cap-d"></p>
+  </div>
 
   <div class="zoom" id="zoom" aria-hidden="true"><div class="zoom-img" id="zoom-img"></div></div>
 
@@ -85,8 +89,8 @@ const stages = [
   import gsap from 'gsap';
   import { makeLetterCore } from '../scripts/letters-core.js';
 
-  type Cell = { cx: number; cy: number; r: number; x: number; y: number; w: number; h: number; d: string; px: number; py: number; pr: number };
-  type GroupData = { key: string; name: string; count: number; cover: string; bg: string; dark: boolean; href: string };
+  type Cell = { cx: number; cy: number; r: number; x: number; y: number; w: number; h: number; d: string; px: number; py: number; pr: number; ox: number; oy: number };
+  type GroupData = { key: string; name: string; blurb: string; count: number; cover: string; video: string; bg: string; dark: boolean; href: string };
   type Group = GroupData & { letters: number[]; cx: number; cy: number };
   type Tf = { x: number; y: number; s: number };
   const D = JSON.parse(document.getElementById('home-data')!.textContent!) as {
@@ -99,18 +103,33 @@ const stages = [
     body.style.setProperty('--home-bg', G ? G.bg : '');
     body.classList.toggle('dark', !!G);
   };
-  const cap = document.getElementById('cap')!;
+  const cap = document.getElementById('cap')!, capT = document.getElementById('cap-t')!, capD = document.getElementById('cap-d')!;
   const zoom = document.getElementById('zoom')!, zoomImg = document.getElementById('zoom-img')!;
-  const idle = cap.textContent!;
+  const idle = capT.textContent!;
+  // Leyenda bajo el nombre: el área y su descripción entran con un desplazamiento corto
+  let capKey: string | null = null;
+  function setCap(G: GroupData | null) {
+    const key = G ? G.key : null;
+    if (key === capKey) return;
+    capKey = key;
+    cap.classList.toggle('on', !!G);
+    const swap = () => { capT.textContent = G ? G.name : idle; capD.textContent = G ? G.blurb : ''; };
+    if (calm) { swap(); return; }
+    gsap.killTweensOf([capT, capD]);
+    gsap.to([capT, capD], { y: -8, opacity: 0, duration: 0.14, ease: 'power2.in', onComplete: () => {
+      swap();
+      gsap.fromTo([capT, capD], { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'back.out(2)', stagger: 0.06 });
+    } });
+  }
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const touch = matchMedia('(hover: none)').matches;
   let leaving = false;
 
   // Parámetros del efecto líquido
   const FEEL = {
-    k: 90, d: 9, dRest: 13, // resorte de posición: d bajo = rebota más; al volver a reposo se amortigua más
-    ks: 80, ds: 11, // resorte de escala y de separación
-    stretch: 1 / 6000, stretchMax: 0.16, // estirar y aplastar según la velocidad
+    k: 130, d: 10.5, dRest: 15, // resorte de posición: d bajo = rebota más; al volver a reposo se amortigua más
+    ks: 120, ds: 13, // resorte de escala y de separación
+    stretch: 1 / 4500, stretchMax: 0.18, // estirar y aplastar según la velocidad
     tilt: 1 / 250, tiltMax: 2.5, // inclinación en grados según la velocidad horizontal
     // Gota: al activarse, el grupo da un rebote corto y desde él sale una onda hacia los demás grupos
     drop: 0.03, dropPeriod: 0.42, dropDecay: 0.28, // rebote de escala del grupo (amplitud, segundos por ciclo, amortiguación)
@@ -120,8 +139,9 @@ const stages = [
   const SPREAD = 0.12;
   // Reacción en vivo al cursor
   const LIVE = {
-    follow: 0.1, followMax: 30, // el grupo activo acompaña al cursor (fracción de la distancia, tope en px)
-    flee: 20, fleeReach: 260, // los demás grupos se apartan del cursor (px máximos, alcance)
+    follow: 0.15, followMax: 42, // el grupo activo acompaña al cursor (fracción de la distancia, tope en px)
+    flee: 26, fleeReach: 280,
+    tilt: 1.2, // grados que el grupo activo se inclina hacia el lado del cursor // los demás grupos se apartan del cursor (px máximos, alcance)
   };
 
   function mount(stage: HTMLElement) {
@@ -141,10 +161,64 @@ const stages = [
     const els = Array.from(inner.querySelectorAll<HTMLAnchorElement>('.lt'));
     const layers = [0, 1].map((k) => els.map((el) => el.querySelectorAll<HTMLElement>('.lt-f')[k]));
 
+    // Videos del hover: un solo video por área, recortado con el contorno de todas las letras (se recalcula al moverse)
+    const vLayer = inner.querySelector<HTMLElement>('.lt-vid')!;
+    const vids = GR.map((G) => {
+      if (!G.video) return null;
+      const v = document.createElement('video');
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.src = G.video;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      if (G.cover) v.poster = G.cover;
+      vLayer.append(v);
+      return v;
+    });
+    // Se descargan apenas la portada está quieta, para que el primer hover no espere
+    setTimeout(() => { if (stage.offsetParent !== null) vids.forEach((v) => { if (v) { v.preload = 'auto'; v.load(); } }); }, 1200);
+    let vidG = -1;
+    const shapes = C.map((c) => {
+      const out: [number, number][][] = [];
+      c.d.replace(/([MLZ])([^MLZ]*)/g, (_m, cmd, n) => {
+        if (cmd === 'M') out.push([]);
+        if (cmd !== 'Z') { const v = n.trim().split(/[\s,]+/).map(Number); for (let q = 0; q + 1 < v.length; q += 2) out[out.length - 1].push([v[q], v[q + 1]]); }
+        return '';
+      });
+      return out;
+    });
+    // Transformación actual de cada letra (traslación + matriz), la misma que se aplica en CSS
+    const mtx: number[][] = C.map(() => [0, 0, 1, 0, 0, 1]);
+    function clipVideo() {
+      let d = '';
+      C.forEach((c, i) => {
+        const [dx, dy, a, b, cc, dd] = mtx[i], Ox = c.x + c.ox, Oy = c.y + c.oy;
+        shapes[i].forEach((r) => {
+          r.forEach(([px, py], n) => {
+            const X = c.x + px - Ox, Y = c.y + py - Oy;
+            d += (n ? 'L' : 'M') + (Ox + dx + a * X + cc * Y).toFixed(1) + ' ' + (Oy + dy + b * X + dd * Y).toFixed(1);
+          });
+          d += 'Z';
+        });
+      });
+      vLayer.style.clipPath = `path(evenodd,'${d}')`;
+    }
+    function showVideo(gi: number) {
+      const v = gi >= 0 ? vids[gi] : null;
+      vids.forEach((w, j) => { if (!w) return; w.classList.toggle('on', j === gi); if (j !== gi) w.pause(); });
+      vidG = v ? gi : -1;
+      vLayer.classList.toggle('on', !!v);
+      if (v) {
+        clipVideo();
+        // La foto de respaldo se apaga apenas el video tiene imagen
+        const hide = () => { if (vidG === gi) layers.forEach((L) => L.forEach((s) => (s.style.opacity = '0'))); };
+        if (v.readyState >= 2) requestAnimationFrame(hide); else v.addEventListener('loadeddata', hide, { once: true });
+        if (!calm) v.play().catch(() => {});
+      }
+    }
+
     let k = 1;
     new ResizeObserver(() => { k = stage.clientWidth / SW; inner.style.setProperty('--k', k.toFixed(4)); }).observe(stage);
 
-    const sim = GR.map(() => ({ bx: 0, by: 0, x: 0, y: 0, s: 1, vx: 0, vy: 0, vs: 0, tx: 0, ty: 0, ts: 1, nx: 0, ny: 0, ns: 1, at: 0, sp: 0, vsp: 0, tsp: 0, nsp: 0, drop: -1e9, rip: -1e9, rx: 0, ry: 0, ra: 0 }));
+    const sim = GR.map(() => ({ bx: 0, by: 0, x: 0, y: 0, s: 1, vx: 0, vy: 0, vs: 0, tx: 0, ty: 0, ts: 1, nx: 0, ny: 0, ns: 1, at: 0, sp: 0, vsp: 0, tsp: 0, nsp: 0, drop: -1e9, rip: -1e9, rx: 0, ry: 0, ra: 0, pt: 0, ptT: 0 }));
+    const halfW = GR.map((H) => Math.max(...H.letters.map((i) => Math.abs(C[i].cx - H.cx) + C[i].r)));
     let g: number | null = null, pending: number | null | undefined = undefined, ptr: { x: number; y: number } | null = null;
     let running = false, last = 0, layer = 0, t: number | undefined;
     const solved: Tf[][] = [];
@@ -213,7 +287,10 @@ const stages = [
         // Deformación del grupo completo: escala, estiramiento en la dirección del movimiento e inclinación
         const sp = Math.hypot(m.vx, m.vy), e = Math.min(FEEL.stretchMax, sp * FEEL.stretch);
         const ph = Math.atan2(m.vy, m.vx), cph = Math.cos(ph), sph = Math.sin(ph);
-        const rot = (Math.max(-FEEL.tiltMax, Math.min(FEEL.tiltMax, m.vx * FEEL.tilt)) * Math.PI) / 180;
+        // Inclinación: por la velocidad y hacia el lado donde está el cursor
+        m.pt += (m.ptT - m.pt) * Math.min(1, dt * 9);
+        if (Math.abs(m.ptT - m.pt) > 0.01) moving = true;
+        const rot = ((Math.max(-FEEL.tiltMax, Math.min(FEEL.tiltMax, m.vx * FEEL.tilt)) + m.pt) * Math.PI) / 180;
         const a1 = 1 + e, a2 = 1 - e * 0.7;
         const e11 = a1 * cph * cph + a2 * sph * sph, e12 = (a1 - a2) * cph * sph, e22 = a1 * sph * sph + a2 * cph * cph;
         const cr = Math.cos(rot), sr = Math.sin(rot);
@@ -241,9 +318,11 @@ const stages = [
           const q = 1 + m.sp; // la separación aleja el centro de cada letra sin agrandarla más
           const dx = m.x + wx + q * (N11 * rx + N12 * ry) - rx, dy = m.y + wy + q * (M21 * rx + M22 * ry) - ry;
           els[i].style.transform = `translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px) matrix(${N11.toFixed(4)},${M21.toFixed(4)},${N12.toFixed(4)},${M22.toFixed(4)},0,0)`;
+          mtx[i] = [dx, dy, N11, M21, N12, M22];
           els[i].style.zIndex = hi === g ? '3' : '1';
         });
       });
+      if (vidG >= 0) clipVideo();
       if (moving) requestAnimationFrame(tick); else running = false;
     }
 
@@ -253,7 +332,8 @@ const stages = [
       retarget();
       if (g === null) {
         layers.forEach((L) => L.forEach((s) => (s.style.opacity = '0')));
-        cap.textContent = idle; cap.classList.remove('on');
+        showVideo(-1);
+        setCap(null);
         setTone(null);
         return;
       }
@@ -271,10 +351,12 @@ const stages = [
         });
       }
       layer = 1 - layer;
+      // Con video, la foto queda debajo como respaldo mientras el video carga
       if (G.cover) layers[layer].forEach((s) => (s.style.backgroundImage = `url("${G.cover}")`));
       layers[layer].forEach((s) => (s.style.opacity = G.cover ? '1' : '0'));
       layers[1 - layer].forEach((s) => (s.style.opacity = '0'));
-      cap.textContent = G.name; cap.classList.add('on');
+      showVideo(G.video ? g : -1);
+      setCap(G);
     }
     const later = (ng: number | null, ms: number) => {
       if (ng === pending) return;
@@ -311,6 +393,9 @@ const stages = [
       const img = { x: r.left, y: r.top, w: SW * k, h: SH * k };
       const end = { x: 0, y: 0, w: W, h: H };
       zoomImg.style.backgroundImage = zoom.style.backgroundImage = G.cover ? `url("${G.cover}")` : 'none';
+      // Con video, el mismo video (sin cortar la reproducción) pasa a la capa del zoom
+      const v = vids[gi];
+      if (v) { zoomImg.append(v); v.classList.add('on'); v.play().catch(() => {}); zoom.style.backgroundImage = 'none'; }
       zoom.classList.add('on');
       // Un solo progreso (u) mueve todo a la vez: viaje al centro, ampliación (logarítmica) y reencuadre de la foto
       const p = { u: 0 }, lz = Math.log(Z);
@@ -325,8 +410,10 @@ const stages = [
       draw();
       try { const u = new URL(href, location.href); if (u.origin === location.origin && !u.pathname.startsWith('/loica.taller')) sessionStorage.setItem('zoomTo', u.pathname); } catch {}
       zoom.style.backgroundColor = G.bg;
-      gsap.timeline({ onComplete: () => { location.href = href; } })
+      gsap.timeline({ onComplete: () => { try { if (v) sessionStorage.setItem('zoomVideoT', String(v.currentTime)); } catch {} location.href = href; } })
         .to(els.filter((_, j) => gOf[j] !== gi), { opacity: 0, duration: 0.45, ease: 'power2.out' }, 0)
+        // Con video, el video pasa al zoom (que parte con la misma forma): las letras del grupo se ocultan de inmediato
+        .set(v ? els.filter((_, j) => gOf[j] === gi) : [], { opacity: 0 }, 0)
         .to(cap, { opacity: 0, duration: 0.25 }, 0)
         .to(p, { u: 1, duration: 1.1, ease: 'power3.inOut', onUpdate: draw }, 0);
     }
@@ -337,7 +424,7 @@ const stages = [
       ptr = { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k };
       const gi = core.pick(ptr.x, ptr.y, now());
       stage.style.cursor = gi >= 0 ? 'pointer' : '';
-      if (gi >= 0 && gi !== g) later(gi, 110);
+      if (gi >= 0 && gi !== g) later(gi, g === null ? 40 : 70);
       else if (gi >= 0) cancel();
       if (!calm) live();
     });
@@ -360,11 +447,13 @@ const stages = [
             if (hi === g) {
               const f = Math.min(LIVE.followMax, d * LIVE.follow);
               ox = (vx / d) * f; oy = (vy / d) * f;
+              m.ptT = Math.max(-1, Math.min(1, vx / halfW[hi])) * LIVE.tilt;
             } else {
               const f = LIVE.flee * Math.exp(-d / LIVE.fleeReach);
               ox = (-vx / d) * f; oy = (-vy / d) * f;
             }
           }
+          if (!ptr || hi !== g) m.ptT = 0;
           off[hi] = [m.bx + ox, m.by + oy];
           const f = m.ns * (1 + m.nsp);
           H.letters.forEach((j) => { T[j] = { s: m.ns, x: off[hi][0] + (C[j].cx - H.cx) * (f - 1), y: off[hi][1] + (C[j].cy - H.cy) * (f - 1) }; });
@@ -378,7 +467,13 @@ const stages = [
         kick();
       });
     }
-    stage.addEventListener('mouseleave', () => { ptr = null; stage.style.cursor = ''; later(null, 180); if (!calm) live(); });
+    stage.addEventListener('mouseleave', () => { ptr = null; stage.style.cursor = ''; later(null, 140); if (!calm) live(); });
+    // Al presionar, el grupo se hunde y rebota (también en pantallas táctiles)
+    stage.addEventListener('pointerdown', (e) => {
+      if (calm || leaving) return;
+      const gi = groupAt(e.clientX, e.clientY);
+      if (gi >= 0) { sim[gi].vs -= 1.5; kick(); }
+    });
 
     // Un solo manejador de clics para todo el escenario: letra, agujero o hueco dentro del contorno del grupo
     let lastTap = 0;
@@ -403,6 +498,7 @@ const stages = [
     return {
       stage,
       activate,
+      restore: () => { vids.forEach((v) => { if (v && v.parentElement !== vLayer) vLayer.append(v); }); showVideo(-1); },
       next: () => { if (!leaving && Date.now() - lastTap > 6000) activate(((g ?? -1) + 1) % GR.length); },
     };
   }
@@ -418,7 +514,7 @@ const stages = [
     if (!e.persisted) return;
     leaving = false; setTone(null); zoom.classList.remove('on'); zoom.style.clipPath = ''; cap.style.opacity = '';
     document.querySelectorAll<HTMLElement>('.lt').forEach((el) => (el.style.opacity = ''));
-    ctls.forEach((c) => c.activate(null));
+    ctls.forEach((c) => { c.restore(); c.activate(null); });
   });
 
 </script>

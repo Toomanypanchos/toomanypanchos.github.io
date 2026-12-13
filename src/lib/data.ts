@@ -64,7 +64,11 @@ export async function areas() {
       const marked = items.filter((p) => p.data.featured);
       const featured = marked.length ? marked : items;
       const first = featured[0]?.data;
-      const cover = first?.homeCover || first?.cover || '';
+      const fallback = first?.homeCover || first?.cover || '';
+      // Foto o video elegido en el panel para el hover de la portada; si no hay, la portada del primer destacado
+      const hover = String((a as any).hover || '').trim();
+      const video = /\.(mp4|webm|mov)$/i.test(hover) ? hover : '';
+      const cover = (!video && hover) || fallback;
       return {
         ...a,
         href: AREA_PATH[a.key],
@@ -73,6 +77,7 @@ export async function areas() {
         featured,
         anyMarked: marked.length > 0,
         cover,
+        video,
         tone: await toneOf(cover),
       };
     }),

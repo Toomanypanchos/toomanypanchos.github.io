@@ -17,7 +17,22 @@ const other = all.find((a) => a.key !== cur.key)!;
 ---
 
 <Base title={cur.name} description={cur.blurb || undefined} image={cur.cover || undefined} darkBg={cur.tone.bg}>
-  {cur.cover && <div slot="bg" class="cat-bg" style={`background-image:url("${cur.cover}")`} aria-hidden="true" />}
+  {cur.video ? (
+    <div slot="bg" class="cat-bg" aria-hidden="true"><video class="cat-bg-v" src={cur.video} poster={cur.cover || undefined} autoplay muted loop playsinline preload="auto" /></div>
+  ) : cur.cover && <div slot="bg" class="cat-bg" style={`background-image:url("${cur.cover}")`} aria-hidden="true" />}
+  {cur.video && (
+    <script is:inline>
+      // Viniendo del zoom de la portada, el video sigue desde el mismo segundo
+      (function () {
+        try {
+          var t = parseFloat(sessionStorage.getItem('zoomVideoT') || '');
+          sessionStorage.removeItem('zoomVideoT');
+          var v = document.querySelector('.cat-bg-v');
+          if (v && t > 0) { var go = function () { v.currentTime = t; }; v.readyState >= 1 ? go() : v.addEventListener('loadedmetadata', go, { once: true }); }
+        } catch (e) {}
+      })();
+    </script>
+  )}
   <section class="wrap">
     <Back />
     <h1 class="disp h1 cat-title" data-split style="view-transition-name:vt-title">{cur.name}</h1>
