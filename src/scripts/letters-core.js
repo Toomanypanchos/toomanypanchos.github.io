@@ -118,12 +118,34 @@ function makeLetterCore(L, M, groups) {
     return best;
   }
 
-  // Contorno del grupo g en pantalla, ampliado Z veces alrededor del punto más grueso de su letra más gruesa.
+  // Contorno del grupo g en pantalla, ampliado Z veces alrededor del punto más grueso de su letra focal.
+  // El punto focal es el punto interior más cercano al centro del grupo donde la letra tiene al menos la mitad
+  // del grosor máximo: así el zoom avanza hacia el centro de la pantalla y no se desliza hacia un lado.
   // k: escala del dibujo; ox, oy: esquina del escenario en pantalla.
-  const focal = groups.map((G) => G.reduce((b, i) => (L[i].pr > L[b].pr ? i : b), G[0]));
+  const focal = groups.map((G) => {
+    const maxPr = Math.max(...G.map((i) => L[i].pr));
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    G.forEach((i) => { const [a0, b0, a1, b1] = box(base[i]); x0 = Math.min(x0, a0); y0 = Math.min(y0, b0); x1 = Math.max(x1, a1); y1 = Math.max(y1, b1); });
+    const gx = (x0 + x1) / 2, gy = (y0 + y1) / 2;
+    let best = null;
+    G.forEach((i) => {
+      const R = base[i], [a0, b0, a1, b1] = box(R), step = 5;
+      for (let x = a0; x <= a1; x += step) for (let y = b0; y <= b1; y += step) {
+        if (!inside([x, y], R)) continue;
+        let d = 1e9;
+        R.forEach((r) => { for (let n = 0; n < r.length; n++) d = Math.min(d, pd([x, y], r[n], r[(n + 1) % r.length])); });
+        if (d < maxPr * 0.35) continue;
+        const c = Math.hypot(x - gx, y - gy);
+        if (!best || c < best.c) best = { i, x, y, pr: d, c };
+      }
+    });
+    // Respaldo: el punto más grueso de la letra más gruesa
+    if (!best) { const i = G.reduce((b2, j) => (L[j].pr > L[b2].pr ? j : b2), G[0]); best = { i, x: L[i].x + L[i].px, y: L[i].y + L[i].py, pr: L[i].pr }; }
+    return best;
+  });
   // mx, my: hacia dónde se desplaza el punto focal (para llevar el grupo al centro de la pantalla).
   function maskPath(g, T, k, ox, oy, Z, mx, my) {
-    const fi = focal[g], l = L[fi], p0 = at(fi, T[fi], l.x + l.px, l.y + l.py);
+    const F = focal[g], fi = F.i, p0 = at(fi, T[fi], F.x, F.y);
     const f = [ox + k * p0[0], oy + k * p0[1]];
     const sx = (mx ?? f[0]) - f[0], sy = (my ?? f[1]) - f[1];
     let s = '';
@@ -137,9 +159,9 @@ function makeLetterCore(L, M, groups) {
     return { d: s, fx: f[0], fy: f[1] };
   }
   function zoomMax(g, T, k, fx, fy, w, h) {
-    const fi = focal[g];
+    const F = focal[g], fi = F.i;
     const far = Math.max(Math.hypot(fx, fy), Math.hypot(w - fx, fy), Math.hypot(fx, h - fy), Math.hypot(w - fx, h - fy));
-    return (far / (L[fi].pr * T[fi].s * k)) * 1.08;
+    return (far / (F.pr * T[fi].s * k)) * 1.08;
   }
   // Distancia mínima entre el grupo ag y los demás (para verificar holguras)
   function minGap(T, ag) {
