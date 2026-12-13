@@ -10,7 +10,8 @@ summary: >-
 categories:
   - src/content/categories/branding.md
   - src/content/categories/ux-ui.md
-cover: /media/a-muro-plegable-2-mesa-de-trabajo-1-copia.png
+featured: false
+cover: /media/tablero-game-02.png
 gallery:
   - /media/asset-14.png
   - /media/asset-17.png
