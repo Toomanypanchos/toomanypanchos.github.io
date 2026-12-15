@@ -3,7 +3,8 @@
 import Base from '../layouts/Base.astro';
 import Back from '../components/Back.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { areas, AREA_PATH } from '../lib/data';
+import Bubbles from '../components/Bubbles.astro';
+import { areas, projects, AREA_PATH } from '../lib/data';
 import site from '../data/site.json';
 import { SHAPES, TILT } from '../scripts/chips';
 
@@ -12,6 +13,7 @@ export async function getStaticPaths() {
   return all.map((a) => ({ params: { area: AREA_PATH[a.key].replaceAll('/', '') }, props: { key: a.key } }));
 }
 const all = await areas();
+const projs = (await projects()).map((p) => p.data.categories);
 const cur = all.find((a) => a.key === Astro.props.key)!;
 const other = all.find((a) => a.key !== cur.key)!;
 ---
@@ -37,6 +39,7 @@ const other = all.find((a) => a.key !== cur.key)!;
     <Back />
     <h1 class="disp h1 cat-title" data-split style="view-transition-name:vt-title">{cur.name}</h1>
     {cur.blurb && <p class="lede">{cur.blurb}</p>}
+    {cur.cats.length > 0 && <Bubbles cats={cur.cats} projs={projs} mode="link" size="sm" label={`Categorías de ${cur.name}`} />}
 
     {
       cur.featured.length ? (
@@ -51,28 +54,18 @@ const other = all.find((a) => a.key !== cur.key)!;
       )
     }
 
-    {
-      cur.cats.length > 0 && (
-        <section class="area-cats">
-          <p class="mono area-kicker">Explorar {cur.name.toLowerCase()} por categoría</p>
-          <nav class="chips" aria-label={`Categorías de ${cur.name}`} data-chips>
-            {cur.cats.map((c, i) => (
-              <a href={`/explorar/?c=${c.key}`} class="chip" style={`--cp:${SHAPES[i % SHAPES.length]};--r:${TILT[i % TILT.length]}deg`} data-r={TILT[i % TILT.length]}>
-                <span class="chip-t">{c.name}</span>
-              </a>
-            ))}
-            <a href={other.href} class="chip chip-other" style={`--cp:${SHAPES[2]};--r:1.2deg`} data-r="1.2">
-              <span class="chip-t">{other.name} →</span>
-            </a>
-          </nav>
-        </section>
-      )
-    }
+    <nav class="area-cats chips" aria-label="Otra área" data-chips>
+      <a href={other.href} class="chip chip-other" style={`--cp:${SHAPES[2]};--r:1.2deg`} data-r="1.2">
+        <span class="chip-t">{other.name} →</span>
+      </a>
+    </nav>
   </section>
 </Base>
 
 <script>
   import { jellyChips, cardPreviews } from '../scripts/chips';
+  import { bubbleField } from '../scripts/bubbles';
   document.querySelectorAll<HTMLElement>('[data-chips]').forEach(jellyChips);
+  document.querySelectorAll<HTMLElement>('[data-bubbles]').forEach((el) => bubbleField(el));
   cardPreviews();
 </script>

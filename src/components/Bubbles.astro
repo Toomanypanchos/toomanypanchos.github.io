@@ -1,0 +1,28 @@
+---
+// Campo de burbujas de categorías. Al marcar una, las burbujas se reordenan y unas líneas rojas
+// las conectan con las categorías que comparten proyectos (más gruesas cuantos más proyectos en común).
+// mode="filter": botones que filtran (Explorar). mode="link": enlaces a Explorar (páginas de área).
+interface Cat { key: string; name: string; area: string; count: number }
+interface Props { cats: Cat[]; projs: string[][]; mode?: 'filter' | 'link'; size?: 'lg' | 'sm'; label: string }
+const { cats, projs, mode = 'filter', size = 'lg', label } = Astro.props;
+const keys = new Set(cats.map((c) => c.key));
+const data = projs.map((p) => p.filter((k) => keys.has(k))).filter((p) => p.length);
+---
+
+<div class={`bub-field bub-${size}`} data-bubbles data-mode={mode} role="group" aria-label={label}>
+  <svg class="bub-lines" aria-hidden="true"></svg>
+  {
+    cats.map((c) =>
+      mode === 'filter' ? (
+        <button type="button" class="bub" data-key={c.key} data-count={c.count} data-area={c.area} aria-pressed="false">
+          <span class="bub-in"><span class="bub-t">{c.name}</span><span class="bub-n">{c.count}</span></span>
+        </button>
+      ) : (
+        <a href={`/explorar/?c=${c.key}`} class="bub" data-key={c.key} data-count={c.count} data-area={c.area}>
+          <span class="bub-in"><span class="bub-t">{c.name}</span><span class="bub-n">{c.count}</span></span>
+        </a>
+      )
+    )
+  }
+  <script type="application/json" class="bub-data" set:html={JSON.stringify(data)} />
+</div>

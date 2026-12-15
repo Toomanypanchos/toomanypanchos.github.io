@@ -1,15 +1,15 @@
 ---
-// Explorar por categoría: se marcan una o varias categorías (y se puede escribir) para ver los proyectos que las tienen
+// Explorar por categoría: se marcan una o varias burbujas para ver los proyectos que las tienen y cómo se conectan
 import Base from '../layouts/Base.astro';
 import Back from '../components/Back.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projects, categories, areas } from '../lib/data';
 import site from '../data/site.json';
-import { SHAPES, TILT } from '../scripts/chips';
+import Bubbles from '../components/Bubbles.astro';
 
 const [all, cats, ars] = await Promise.all([projects(), categories(), areas()]);
 const byKey = new Map(cats.map((c) => [c.key, c]));
-const groups = ars.map((a) => ({ ...a, list: cats.filter((c) => c.area === a.key) }));
+const projs = all.map((p) => p.data.categories);
 ---
 
 <Base title="Explorar por categoría" description="Todos los proyectos, filtrados por categoría." darkBg="#1b1820">
@@ -21,20 +21,8 @@ const groups = ars.map((a) => ({ ...a, list: cats.filter((c) => c.area === a.key
       <button class="pill spring" id="xp-clear" hidden>Limpiar filtros</button>
     </div>
 
-    {
-      groups.map((g) => (
-        <div class="xp-group">
-          <p class="mono area-kicker">{g.name}</p>
-          <div class="chips" data-chips role="group" aria-label={`Categorías de ${g.name}`}>
-            {g.list.map((c, i) => (
-              <button type="button" class="chip" data-key={c.key} aria-pressed="false" style={`--cp:${SHAPES[i % SHAPES.length]};--r:${TILT[i % TILT.length]}deg`} data-r={TILT[i % TILT.length]}>
-                <span class="chip-t">{c.name} <small>{c.count}</small></span>
-              </button>
-            ))}
-          </div>
-        </div>
-      ))
-    }
+    <p class="mono bub-legend">{ars.map((a) => <span><i style={`background:${a.key === 'industrial' ? '#f6c443' : 'var(--cream)'}`} />{a.name}</span>)}</p>
+    <Bubbles cats={cats} projs={projs} label="Categorías" />
 
     <p class="mono xp-count" id="xp-count" aria-live="polite">{all.length} proyectos</p>
     <div class="grid" id="xp-grid">
@@ -53,14 +41,13 @@ const groups = ars.map((a) => ({ ...a, list: cats.filter((c) => c.area === a.key
 <script>
   import gsap from 'gsap';
   import { Flip } from 'gsap/Flip';
-  import { jellyChips, cardPreviews } from '../scripts/chips';
+  import { cardPreviews } from '../scripts/chips';
+  import { bubbleField } from '../scripts/bubbles';
   gsap.registerPlugin(Flip);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  document.querySelectorAll<HTMLElement>('[data-chips]').forEach(jellyChips);
   cardPreviews();
 
-  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip[data-key]'));
   const items = Array.from(document.querySelectorAll<HTMLElement>('.xp-item'));
   const count = document.getElementById('xp-count')!;
   const empty = document.getElementById('xp-empty')!;
@@ -71,7 +58,7 @@ const groups = ars.map((a) => ({ ...a, list: cats.filter((c) => c.area === a.key
   const sel = new Set((params.get('c') || '').split(',').filter(Boolean));
 
   function apply(animate = true) {
-    chips.forEach((c) => c.setAttribute('aria-pressed', String(sel.has(c.dataset.key!))));
+    field.set(sel);
     const state = animate && !calm ? Flip.getState(items) : null;
     let shown = 0;
     // Se muestran los proyectos que tienen al menos una de las categorías marcadas;
@@ -95,12 +82,9 @@ const groups = ars.map((a) => ({ ...a, list: cats.filter((c) => c.area === a.key
     history.replaceState(null, '', url);
   }
 
-  chips.forEach((c) => c.addEventListener('click', () => {
-    const k = c.dataset.key!;
-    sel.has(k) ? sel.delete(k) : sel.add(k);
-    if (!calm) gsap.fromTo(c, { scale: 0.92 }, { scale: 1, duration: 0.7, ease: 'elastic.out(1, 0.4)' });
-    apply();
-  }));
+  const field = bubbleField(document.querySelector<HTMLElement>('[data-bubbles]')!, {
+    onToggle: (k) => { sel.has(k) ? sel.delete(k) : sel.add(k); apply(); },
+  });
   clear.addEventListener('click', () => { sel.clear(); apply(); });
   apply(false);
 </script>
