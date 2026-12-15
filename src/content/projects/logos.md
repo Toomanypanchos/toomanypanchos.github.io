@@ -1,6 +1,6 @@
 ---
 title: Logos
-year: 1978
+year: 2018
 role: Diseñador
 summary: Diseño de diversos logotipos e identidad
 categories:
