@@ -185,7 +185,7 @@ export function bubbleField(root: HTMLElement, opts: { onToggle?: (key: string) 
       n.x += n.vx * dt; n.y += n.vy * dt;
     });
     // Choques: ninguna burbuja se monta sobre otra
-    for (let it = 0; it < 3; it++) {
+    for (let it = 0; it < 4; it++) {
       for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
         const a = nodes[i], b = nodes[j];
         const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01;
@@ -197,6 +197,26 @@ export function bubbleField(root: HTMLElement, opts: { onToggle?: (key: string) 
         const wa = fa ? 0 : fb ? 2 : 1, wb = fb ? 0 : fa ? 2 : 1;
         a.x -= ux * o * wa; a.y -= uy * o * wa; b.x += ux * o * wb; b.y += uy * o * wb;
       }
+      // Las líneas también ocupan espacio: una figura que queda en el camino de una línea se corre hacia el lado
+      edges.forEach((e) => {
+        if (e.pT === 0 || e.p < 0.15) return;
+        const { a, b } = e, ex = b.x - a.x, ey = b.y - a.y, L2 = ex * ex + ey * ey || 1;
+        nodes.forEach((n) => {
+          if (n === a || n === b || n.drag || n.pin) return;
+          const t = Math.max(0, Math.min(1, ((n.x - a.x) * ex + (n.y - a.y) * ey) / L2));
+          const qx = a.x + ex * t, qy = a.y + ey * t, dx = n.x - qx, dy = n.y - qy, d = Math.hypot(dx, dy);
+          const min = n.r * n.s * 0.92 + 10;
+          if (d >= min) return;
+          // Si cae justo sobre la línea, se va hacia el lado de la normal
+          const ux = d > 0.01 ? dx / d : -ey / Math.sqrt(L2), uy = d > 0.01 ? dy / d : ex / Math.sqrt(L2);
+          const o = (min - d) * 0.9;
+          // El destino también se corre, para que la gravedad no la devuelva a la línea
+          n.x += ux * o; n.y += uy * o; n.tx += ux * o * 0.5; n.ty += uy * o * 0.5;
+          // Y la línea cede hacia el otro lado: se mueve la figura de la punta (la marcada queda fija)
+          const tip = sel.has(a.key) ? b : a;
+          if (!tip.drag && !tip.pin && !sel.has(tip.key)) { const k2 = o * 0.5 * t; tip.x -= ux * k2; tip.y -= uy * k2; tip.tx -= ux * k2 * 0.5; tip.ty -= uy * k2 * 0.5; }
+        });
+      });
       nodes.forEach((n) => {
         const r = n.r * n.s + 4;
         if (n.x < r) { n.x = r; n.vx = Math.abs(n.vx) * 0.3; }
