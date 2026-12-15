@@ -1,17 +1,23 @@
 ---
-title: "\"Do something about it\" WWF"
+title: Animacion 2d
 year: 2020
 role: Animación e ilustración
-summary: Animación 2D sobre la contaminación por plástico en el océano, desde el rough hasta la versión final con textura.
+summary: Diversos proyectos de animación.
 categories:
   - src/content/categories/animacion-2d.md
   - src/content/categories/ilustracion.md
+featured: false
 cover: /media/wwf-portada.jpg
 preview: /media/wwf-final.mp4
 process:
-  - label: First Rough
+  - label: Do something about it
     images:
       - /media/wwf-rough.mp4
+      - /media/wwf-color-timing.mp4
+      - /media/wwf-final.mp4
+    note: >-
+      Animación 2D para concientizar sobre la contaminación por plástico en el
+      océano.
   - label: Color & Timing
     images:
       - /media/wwf-color-timing.mp4
