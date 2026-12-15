@@ -15,9 +15,9 @@ cover: /media/tablero-game-02.png
 preview: /media/personitas-loop.mp4
 gallery:
   - /media/asset-14.png
-  - /media/asset-17.png
   - /media/soportes-impresos.webp
   - /media/whatsapp-image-2026-07-15-at-15-26-35.jpeg
+  - /media/asset-17.png
   - /media/valores-extracto.webm
 order: 100
 draft: false
