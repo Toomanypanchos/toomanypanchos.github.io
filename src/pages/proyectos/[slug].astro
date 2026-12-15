@@ -114,14 +114,13 @@ const nextCover = await sized(next.data.cover);
     {
       steps.length > 0 && (
         <section class="sec proc" aria-label="Proceso">
-          <p class="wrap mono proc-kicker">Proceso</p>
+          <p class="mono proc-kicker">Proceso</p>
           {steps.map((s) => (
             <div class={`stage stage-${s.kind}`}>
               <div class="stage-label">
-                <div class="stage-head">
-                  <span class="mono red">{s.n}</span>
-                  {s.label && <h2 class="stage-t">{s.label}</h2>}
-                </div>
+                {/* El nombre de la etapa solo se usa en el panel (y para lectores de pantalla); en la página va el número */}
+                <span class="mono red stage-n">{s.n}</span>
+                {s.label && <h2 class="sr-only">{s.label}</h2>}
                 {s.note && <p>{s.note}</p>}
                 {s.kind === 'strip' && (
                   <div class="strip-ui">

@@ -163,6 +163,9 @@ const stages = [
 
     // Videos del hover: un solo video por área, recortado con el contorno de todas las letras (se recalcula al moverse)
     const vLayer = inner.querySelector<HTMLElement>('.lt-vid')!;
+    // La capa del video es más grande que el nombre: las letras crecen y se desplazan fuera del recuadro con el hover
+    const VM = { x: Math.round(SW * 0.3), y: Math.round(SH * 0.3) };
+    Object.assign(vLayer.style, { left: -VM.x + 'px', top: -VM.y + 'px', width: SW + 2 * VM.x + 'px', height: SH + 2 * VM.y + 'px' });
     const vids = GR.map((G) => {
       if (!G.video) return null;
       const v = document.createElement('video');
@@ -189,10 +192,10 @@ const stages = [
     function clipVideo() {
       let d = '';
       C.forEach((c, i) => {
-        const [dx, dy, a, b, cc, dd] = mtx[i], Ox = c.x + c.ox, Oy = c.y + c.oy;
+        const [dx, dy, a, b, cc, dd] = mtx[i], Ox = c.x + c.ox + VM.x, Oy = c.y + c.oy + VM.y;
         shapes[i].forEach((r) => {
           r.forEach(([px, py], n) => {
-            const X = c.x + px - Ox, Y = c.y + py - Oy;
+            const X = c.x + VM.x + px - Ox, Y = c.y + VM.y + py - Oy;
             d += (n ? 'L' : 'M') + (Ox + dx + a * X + cc * Y).toFixed(1) + ' ' + (Oy + dy + b * X + dd * Y).toFixed(1);
           });
           d += 'Z';
@@ -204,11 +207,12 @@ const stages = [
       const v = gi >= 0 ? vids[gi] : null;
       vids.forEach((w, j) => { if (!w) return; w.classList.toggle('on', j === gi); if (j !== gi) w.pause(); });
       vidG = v ? gi : -1;
+      if (!v) inner.classList.remove('vid-on');
       vLayer.classList.toggle('on', !!v);
       if (v) {
         clipVideo();
         // La foto de respaldo se apaga apenas el video tiene imagen
-        const hide = () => { if (vidG === gi) layers.forEach((L) => L.forEach((s) => (s.style.opacity = '0'))); };
+        const hide = () => { if (vidG === gi) { layers.forEach((L) => L.forEach((s) => (s.style.opacity = '0'))); inner.classList.add('vid-on'); } };
         if (v.readyState >= 2) requestAnimationFrame(hide); else v.addEventListener('loadeddata', hide, { once: true });
         if (!calm) v.play().catch(() => {});
       }
@@ -391,6 +395,8 @@ const stages = [
       const Z = core.zoomMax(gi, T, k, W / 2, H / 2, W, H);
       // La foto pasa de su caja dentro del nombre a cubrir la pantalla: el mismo encuadre que el fondo de la categoría
       const img = { x: r.left, y: r.top, w: SW * k, h: SH * k };
+      // El video parte desde su capa ampliada, para que no cambie el encuadre al hacer clic
+      if (vids[gi]) Object.assign(img, { x: r.left - VM.x * k, y: r.top - VM.y * k, w: (SW + 2 * VM.x) * k, h: (SH + 2 * VM.y) * k });
       const end = { x: 0, y: 0, w: W, h: H };
       zoomImg.style.backgroundImage = zoom.style.backgroundImage = G.cover ? `url("${G.cover}")` : 'none';
       // Con video, el mismo video (sin cortar la reproducción) pasa a la capa del zoom
