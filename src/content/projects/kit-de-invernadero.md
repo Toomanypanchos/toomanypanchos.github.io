@@ -12,7 +12,8 @@ summary: >-
 categories:
   - src/content/categories/diseno-3d.md
   - src/content/categories/ux-ui.md
-cover: /media/presentation-manual-invernaderos.png
+featured: false
+cover: /media/chatgpt-image-15-jul-2026-14-33-10.png
 process:
   - label: Interpretacion y modelado de piezas
     images:
@@ -37,6 +38,7 @@ process:
       - /media/asset-11.png
       - /media/presentation-manual-invernaderos-1.png
       - /media/whatsapp-image-2026-06-01-at-18-26-05.jpeg
+      - /media/taller-de-ensamblaje-con-manual-abierto.png
     note: >-
       Sinterización de modelos en trazos, identificación de procesos y
       metodología clara de comunicación de armado y conformación de estructura.
