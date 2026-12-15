@@ -42,7 +42,16 @@ const list = [...cur.featured, ...cur.items.filter((p) => !featIds.has(p.id))];
     <Back />
     <h1 class="disp h1 cat-title" data-split style="view-transition-name:vt-title">{cur.name}</h1>
     {cur.blurb && <p class="lede">{cur.blurb}</p>}
-    {cur.cats.length > 0 && <Bubbles cats={cur.cats} projs={projs} size="sm" label={`Categorías de ${cur.name}`} />}
+    {cur.cats.length > 0 && (
+      <>
+        <button type="button" class="pill spring cat-toggle" id="cat-toggle" aria-expanded="false" aria-controls="cat-drawer">
+          <span id="cat-toggle-t">Buscar por categoría</span><span class="cat-toggle-i" aria-hidden="true">↓</span>
+        </button>
+        <div class="cat-drawer" id="cat-drawer" hidden>
+          <Bubbles cats={cur.cats} projs={projs} size="sm" label={`Categorías de ${cur.name}`} />
+        </div>
+      </>
+    )}
 
     {
       cur.featured.length ? (
@@ -87,6 +96,7 @@ const list = [...cur.featured, ...cur.items.filter((p) => !featIds.has(p.id))];
   const idle = kicker?.textContent || '';
   const names = new Map(Array.from(document.querySelectorAll<HTMLElement>('.bub')).map((b) => [b.dataset.key!, b.querySelector('.bub-t')!.textContent!]));
   let cur: string | null = null;
+  let field: ReturnType<typeof bubbleField> | null = null;
   function apply(animate = true) {
     field?.set(cur ? [cur] : []);
     const state = animate && !calm && items.length ? Flip.getState(items) : null;
@@ -102,7 +112,27 @@ const list = [...cur.featured, ...cur.items.filter((p) => !featIds.has(p.id))];
     cur ? url.searchParams.set('c', cur) : url.searchParams.delete('c');
     history.replaceState(null, '', url);
   }
-  const field = root ? bubbleField(root, { onToggle: (k) => { cur = cur === k ? null : k; apply(); } }) : null;
+  // El campo de burbujas está plegado: se abre con "Buscar por categoría" y se arma la primera vez que se abre
+  const toggle = document.getElementById('cat-toggle'), drawer = document.getElementById('cat-drawer');
+  let open = false;
+  function setOpen(v: boolean, animate = true) {
+    if (!toggle || !drawer || v === open) return;
+    open = v;
+    toggle.setAttribute('aria-expanded', String(v));
+    document.getElementById('cat-toggle-t')!.textContent = v ? 'Ocultar categorías' : 'Buscar por categoría';
+    toggle.classList.toggle('on', v);
+    if (v) {
+      drawer.hidden = false;
+      if (!field && root) field = bubbleField(root, { onToggle: (k) => { cur = cur === k ? null : k; apply(); } });
+      if (animate && !calm) gsap.fromTo(drawer, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: 0.7, ease: 'expo.out', clearProps: 'height' });
+    } else {
+      // Al plegar se quita el filtro: sin burbujas a la vista, vuelven los destacados
+      if (cur) { cur = null; apply(); }
+      const done = () => { drawer.hidden = true; gsap.set(drawer, { clearProps: 'height,opacity' }); };
+      if (animate && !calm) gsap.to(drawer, { height: 0, opacity: 0, duration: 0.45, ease: 'power3.inOut', onComplete: done }); else done();
+    }
+  }
+  toggle?.addEventListener('click', () => setOpen(!open));
   const start = new URLSearchParams(location.search).get('c');
-  if (start && names.has(start)) { cur = start; apply(false); }
+  if (start && names.has(start)) { setOpen(true, false); cur = start; apply(false); }
 </script>

@@ -7,24 +7,34 @@ type State = 'idle' | 'sel' | 'rel' | 'off';
 type Node = {
   el: HTMLElement; inner: HTMLElement; key: string; count: number; i: number;
   r: number; x: number; y: number; vx: number; vy: number; tx: number; ty: number;
-  s: number; sT: number; goal: number; born: boolean; hov: number; state: State; drag: boolean; pin: boolean; shape: string[];
+  s: number; sT: number; goal: number; born: boolean; hov: number; state: State; drag: boolean; pin: boolean; shape: string[]; poly: SVGPolygonElement[];
 };
 type Edge = { a: Node; b: Node; w: number; p: number; pT: number; g: SVGGElement; under: SVGLineElement; line: SVGLineElement; badge: SVGGElement; num: SVGTextElement };
 
 const NS = 'http://www.w3.org/2000/svg';
-const G = { idleX: 9, idleY: 26, sel: 70, rel: 12, off: 34, link: 46, damp: 6.5 };
+const G = { idleX: 9, idleY: 26, sel: 70, ring: 30, damp: 6.5 };
 
-// Formas de burbuja imperfectas y distintas para cada categoría (siempre las mismas para la misma categoría):
-// [reposo, al pasar el cursor, marcada]
-function blobs(key: string) {
+// Figura geométrica de cada categoría (siempre la misma): un polígono de 4 a 8 lados, de bordes rectos,
+// con los vértices levemente desplazados para que no sea perfecto. Devuelve [reposo, cursor, marcada].
+function polys(key: string) {
   let h = 2166136261;
   for (const ch of key) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
   const rnd = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296;
-  const one = (amp: number) => {
-    const v = Array.from({ length: 8 }, () => Math.round(50 + (rnd() - 0.5) * 2 * amp));
-    return `${v[0]}% ${100 - v[0]}% ${v[1]}% ${100 - v[1]}% / ${v[2]}% ${v[3]}% ${100 - v[3]}% ${100 - v[2]}%`;
+  const sides = 4 + Math.floor(rnd() * 5);
+  // Los cuadriláteros quedan casi derechos (en rombo el nombre no cabe)
+  const rot = sides === 4 ? Math.PI / 4 + (rnd() - 0.5) * 0.35 : rnd() * Math.PI * 2;
+  const jit = Array.from({ length: sides }, () => [rnd(), rnd()]);
+  const make = (turn: number, amp: number) => {
+    const pts: string[] = [];
+    for (let i = 0; i < sides; i++) {
+      const a = rot + turn + (i / sides) * Math.PI * 2 + (jit[i][0] - 0.5) * (Math.PI / sides) * 0.5;
+      const r = 48 * (1 - jit[i][1] * amp);
+      pts.push((50 + Math.cos(a) * r).toFixed(1) + ',' + (50 + Math.sin(a) * r).toFixed(1));
+    }
+    return pts.join(' ');
   };
-  return [one(16), one(21), one(13)];
+  const k = sides === 4 ? 0.4 : 1; // en los cuadriláteros los vértices se mueven menos, para no achicar el espacio del nombre
+  return { sides, shapes: [make(0, 0.1 * k), make(0.12, 0.16 * k), make(-0.18 * k, 0.06 * k)] };
 }
 
 export function bubbleField(root: HTMLElement, opts: { onToggle?: (key: string) => void } = {}) {
@@ -35,9 +45,25 @@ export function bubbleField(root: HTMLElement, opts: { onToggle?: (key: string) 
   const svg = root.querySelector<SVGSVGElement>('.bub-lines')!;
   const nodes: Node[] = Array.from(root.querySelectorAll<HTMLElement>('.bub')).map((el, i) => ({
     el, inner: el.querySelector<HTMLElement>('.bub-in')!, key: el.dataset.key!, count: Number(el.dataset.count || 0), i,
-    r: 40, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, s: 0, sT: 1, goal: 1, born: calm, hov: 1, state: 'idle', drag: false, pin: false, shape: blobs(el.dataset.key!),
+    r: 40, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, s: 0, sT: 1, goal: 1, born: calm, hov: 1, state: 'idle', drag: false, pin: false, shape: [], poly: [],
   }));
+  nodes.forEach((n) => { const p = polys(n.key); n.shape = p.shapes; n.el.dataset.sides = String(p.sides); });
   const byKey = new Map(nodes.map((n) => [n.key, n]));
+  // Dibujo de cada figura: sombra dura desplazada + relleno con borde
+  nodes.forEach((n) => {
+    const svgS = document.createElementNS(NS, 'svg');
+    svgS.setAttribute('class', 'bub-shape'); svgS.setAttribute('viewBox', '0 0 100 100'); svgS.setAttribute('preserveAspectRatio', 'none'); svgS.setAttribute('aria-hidden', 'true');
+    const sh = document.createElementNS(NS, 'polygon'), fi = document.createElementNS(NS, 'polygon');
+    sh.setAttribute('class', 'bs-shadow'); fi.setAttribute('class', 'bs-fill');
+    sh.setAttribute('transform', 'translate(3.5 4.5)');
+    sh.setAttribute('points', n.shape[0]); fi.setAttribute('points', n.shape[0]);
+    svgS.append(sh, fi); n.inner.prepend(svgS);
+    n.poly = [sh, fi];
+  });
+  const morph = (n: Node, k: number, dur = 0.8) => {
+    if (calm) { n.poly.forEach((p) => p.setAttribute('points', n.shape[k])); return; }
+    gsap.to(n.poly, { attr: { points: n.shape[k] }, duration: dur, ease: 'elastic.out(1, 0.5)', overwrite: 'auto' });
+  };
   const edges = new Map<string, Edge>();
   // En las páginas de área no se reordenan: se deja aire entre burbujas para que las líneas se vean
   const pad = mode === 'link' ? 58 : 12;
@@ -55,8 +81,8 @@ export function bubbleField(root: HTMLElement, opts: { onToggle?: (key: string) 
       n.el.style.setProperty('--d', String(d));
       for (let k = 0; k < 40; k++) {
         n.el.style.width = n.el.style.height = d + 'px';
-        // El nombre cabe si no se desborda a lo ancho y el bloque de texto no pasa del 62 % del diámetro
-        if (t.scrollWidth <= t.clientWidth + 1 && t.offsetHeight + (c ? c.offsetHeight + 3 : 0) <= d * 0.62) break;
+        // El nombre cabe si no se desborda a lo ancho y el bloque de texto no pasa del 56 % del diámetro (la figura va inscrita en el círculo)
+        if (t.scrollWidth <= t.clientWidth + 1 && t.offsetHeight + (c ? c.offsetHeight + 3 : 0) <= d * 0.56) break;
         d += 6;
       }
       n.r = d / 2;
@@ -90,38 +116,26 @@ export function bubbleField(root: HTMLElement, opts: { onToggle?: (key: string) 
     P.forEach((_, id) => id.split('|').forEach((k) => rel.add(k)));
     const cx = W / 2, cy = H / 2;
     const S = nodes.filter((n) => sel.has(n.key));
-    const ang = (n: Node) => (S[0] ? Math.atan2(n.y - S[0].y, n.x - S[0].x) : 0);
-    const relOrder = S.length ? nodes.filter((n) => !sel.has(n.key) && rel.has(n.key)).sort((a, b) => ang(a) - ang(b)) : [];
-    const relBase = relOrder.length ? ang(relOrder[0]) : 0;
+    // Con una marcada: va al centro y todas las demás (conectadas o no) se reparten en un anillo amplio,
+    // en el mismo orden en que estaban. Así siguen a mano y las líneas recorren más espacio.
+    const ang = (n: Node) => Math.atan2(n.y - cy, n.x - cx);
+    const ring = S.length ? nodes.filter((n) => !sel.has(n.key)).sort((a, b) => ang(a) - ang(b)) : [];
+    const maxR = Math.max(...nodes.map((n) => n.r));
+    const rx = Math.max(maxR * 1.6, W / 2 - maxR - 10), ry = Math.max(maxR * 1.4, H / 2 - maxR * 0.85 - 10);
+    const base = ring.length ? ang(ring[0]) : 0;
     nodes.forEach((n) => {
       n.state = !active.size ? 'idle' : active.has(n.key) ? 'sel' : rel.has(n.key) ? 'rel' : 'off';
       if (n.el.dataset.state !== n.state) {
         n.el.dataset.state = n.state;
-        const r = n.state === 'sel' ? n.shape[2] : n.shape[0];
-        calm ? (n.inner.style.borderRadius = r) : gsap.to(n.inner, { borderRadius: r, duration: 0.9, ease: 'elastic.out(1, 0.5)' });
+        morph(n, n.state === 'sel' ? 2 : 0, 0.9);
       }
       if (n.el.tagName === 'BUTTON') n.el.setAttribute('aria-pressed', String(sel.has(n.key)));
-      n.goal = n.state === 'off' ? 0.74 : n.state === 'sel' && sel.size ? 1.1 : 1;
+      n.goal = n.state === 'off' ? 0.9 : n.state === 'sel' ? 1.12 : 1;
       n.sT = n.born ? n.goal : 0;
       if (!sel.size) { n.tx = cx; n.ty = cy; return; }
-      if (n.state === 'sel') {
-        const j = S.indexOf(n), gap = Math.min(W / (S.length + 0.6), 360);
-        n.tx = cx + (j - (S.length - 1) / 2) * gap; n.ty = cy;
-      } else if (n.state === 'off') {
-        let a = Math.atan2(n.y - cy, n.x - cx);
-        if (!isFinite(a) || (Math.abs(n.x - cx) < 1 && Math.abs(n.y - cy) < 1)) a = n.i * 2.4;
-        n.tx = cx + Math.cos(a) * (W / 2 - n.r * 0.74 - 6);
-        n.ty = cy + Math.sin(a) * (H / 2 - n.r * 0.74 - 6);
-      } else {
-        // Relacionadas: en anillo alrededor de la marcada, cada una en la dirección en que ya estaba
-        const m = S[0]!, sx = cx, sy = cy;
-        // Repartidas a la misma distancia angular, sin cambiar el orden en que ya estaban
-        const R = relOrder.length, k = relOrder.indexOf(n);
-        const a = relBase + (k * Math.PI * 2) / Math.max(1, R);
-        const w = P.get(m.key + '|' + n.key) || 1;
-        const D = m.r * 1.1 + n.r + Math.min(W, H) * 0.1 + 40 / w;
-        n.tx = sx + Math.cos(a) * D * (W >= H ? 1.25 : 0.9); n.ty = sy + Math.sin(a) * D * (W >= H ? 0.8 : 1.1);
-      }
+      if (n.state === 'sel') { n.tx = cx; n.ty = cy; return; }
+      const a = base + (ring.indexOf(n) * Math.PI * 2) / Math.max(1, ring.length);
+      n.tx = cx + Math.cos(a) * rx; n.ty = cy + Math.sin(a) * ry;
     });
     // Líneas: nuevas aparecen dibujándose, las que sobran se recogen
     edges.forEach((e, id) => { if (!P.has(id)) e.pT = 0; });
@@ -158,22 +172,10 @@ export function bubbleField(root: HTMLElement, opts: { onToggle?: (key: string) 
       if (n.drag || n.pin) return;
       // En reposo el racimo se estira hacia el lado largo del recuadro
       const wide = W >= H, gx = wide ? G.idleX : G.idleY, gy = wide ? G.idleY : G.idleX;
-      const kx = n.state === 'idle' ? gx : n.state === 'sel' ? G.sel : n.state === 'off' ? G.off : G.rel;
+      const kx = n.state === 'idle' ? gx : n.state === 'sel' ? G.sel : G.ring;
       const ky = n.state === 'idle' ? gy : kx;
       n.vx += (n.tx - n.x) * kx * dt; n.vy += (n.ty - n.y) * ky * dt;
       if (!sel.size && n.state !== 'idle') { n.vx += (cx - n.x) * gx * dt; n.vy += (cy - n.y) * gy * dt; }
-    });
-    // Resortes entre categorías conectadas (solo cuando hay selección: reordenan el racimo)
-    if (sel.size) edges.forEach((e) => {
-      if (e.pT === 0) return;
-      const { a, b } = e, dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
-      const rest = a.r * a.s + b.r * b.s + Math.min(W, H) * 0.08 + 40 + 64 / e.w;
-      const f = (d - rest) * G.link * dt * Math.min(2, 0.6 + e.w * 0.4);
-      const ux = dx / d, uy = dy / d;
-      // La marcada queda anclada al centro: el resorte solo mueve a la otra
-      const fa = a.drag || a.pin || sel.has(a.key), fb = b.drag || b.pin || sel.has(b.key);
-      if (!fa) { a.vx += ux * f * (fb ? 1 : 0.5); a.vy += uy * f * (fb ? 1 : 0.5); }
-      if (!fb) { b.vx -= ux * f * (fa ? 1 : 0.5); b.vy -= uy * f * (fa ? 1 : 0.5); }
     });
     const damp = Math.exp(-G.damp * dt);
     nodes.forEach((n) => {
@@ -187,7 +189,7 @@ export function bubbleField(root: HTMLElement, opts: { onToggle?: (key: string) 
       for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
         const a = nodes[i], b = nodes[j];
         const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01;
-        const min = a.r * a.s + b.r * b.s + (mode !== 'link' && (a.state === 'off' || b.state === 'off') ? 6 : pad);
+        const min = a.r * a.s + b.r * b.s + pad;
         if (d >= min) continue;
         const o = (min - d) / 2, ux = dx / d, uy = dy / d;
         // La burbuja arrastrada o bajo el cursor no se mueve: empuja a las demás
@@ -214,8 +216,8 @@ export function bubbleField(root: HTMLElement, opts: { onToggle?: (key: string) 
       // Sale del borde de la burbuja marcada y crece hacia la otra
       const { a, b } = e, dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
       const from = sel.has(a.key) ? a : b, to = from === a ? b : a, sgn = from === a ? 1 : -1;
-      const x1 = from.x + ux * sgn * from.r * from.s, y1 = from.y + uy * sgn * from.r * from.s;
-      const x2e = to.x - ux * sgn * to.r * to.s, y2e = to.y - uy * sgn * to.r * to.s;
+      const x1 = from.x + ux * sgn * from.r * from.s * 0.8, y1 = from.y + uy * sgn * from.r * from.s * 0.8;
+      const x2e = to.x - ux * sgn * to.r * to.s * 0.8, y2e = to.y - uy * sgn * to.r * to.s * 0.8;
       const x2 = x1 + (x2e - x1) * e.p, y2 = y1 + (y2e - y1) * e.p;
       [e.under, e.line].forEach((l) => { l.setAttribute('x1', x1.toFixed(1)); l.setAttribute('y1', y1.toFixed(1)); l.setAttribute('x2', x2.toFixed(1)); l.setAttribute('y2', y2.toFixed(1)); });
       const show = e.p > 0.55 && Math.hypot(x2e - x1, y2e - y1) > 30;
@@ -262,17 +264,16 @@ export function bubbleField(root: HTMLElement, opts: { onToggle?: (key: string) 
     if (hover && !calm) {
       n.el.addEventListener('mouseenter', () => {
         n.hov = 1.07; n.pin = true; kick();
-        gsap.to(n.inner, { borderRadius: n.state === 'sel' ? n.shape[2] : n.shape[1], duration: 0.8, ease: 'elastic.out(1, 0.45)', overwrite: 'auto' });
+        morph(n, n.state === 'sel' ? 2 : 1);
       });
       n.el.addEventListener('mouseleave', () => {
         n.hov = 1; n.pin = false; kick();
-        gsap.to(n.inner, { borderRadius: n.state === 'sel' ? n.shape[2] : n.shape[0], duration: 0.9, ease: 'elastic.out(1, 0.5)', overwrite: 'auto' });
+        morph(n, n.state === 'sel' ? 2 : 0, 0.9);
       });
     }
   });
 
   // ---------- arranque
-  nodes.forEach((n) => (n.inner.style.borderRadius = n.shape[0]));
   measure();
   plan();
   if (calm) { nodes.forEach((n) => (n.s = n.sT)); for (let i = 0; i < 400; i++) step(1 / 60); draw(); }
