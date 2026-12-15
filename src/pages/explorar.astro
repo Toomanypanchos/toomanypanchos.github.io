@@ -55,7 +55,8 @@ const projs = all.map((p) => p.data.categories);
 
   // Estado inicial desde la dirección (?c=ilustracion,branding): se puede compartir un filtro
   const params = new URLSearchParams(location.search);
-  const sel = new Set((params.get('c') || '').split(',').filter(Boolean));
+  // Una sola categoría a la vez
+  const sel = new Set((params.get('c') || '').split(',').filter(Boolean).slice(0, 1));
 
   function apply(animate = true) {
     field.set(sel);
@@ -83,7 +84,7 @@ const projs = all.map((p) => p.data.categories);
   }
 
   const field = bubbleField(document.querySelector<HTMLElement>('[data-bubbles]')!, {
-    onToggle: (k) => { sel.has(k) ? sel.delete(k) : sel.add(k); apply(); },
+    onToggle: (k) => { const was = sel.has(k); sel.clear(); if (!was) sel.add(k); apply(); },
   });
   clear.addEventListener('click', () => { sel.clear(); apply(); });
   apply(false);

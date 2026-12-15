@@ -7,12 +7,25 @@ type State = 'idle' | 'sel' | 'rel' | 'off';
 type Node = {
   el: HTMLElement; inner: HTMLElement; key: string; count: number; i: number;
   r: number; x: number; y: number; vx: number; vy: number; tx: number; ty: number;
-  s: number; sT: number; goal: number; born: boolean; hov: number; state: State; drag: boolean;
+  s: number; sT: number; goal: number; born: boolean; hov: number; state: State; drag: boolean; pin: boolean; shape: string[];
 };
 type Edge = { a: Node; b: Node; w: number; p: number; pT: number; g: SVGGElement; under: SVGLineElement; line: SVGLineElement; badge: SVGGElement; num: SVGTextElement };
 
 const NS = 'http://www.w3.org/2000/svg';
-const G = { idleX: 9, idleY: 26, sel: 70, rel: 3, off: 34, link: 46, damp: 6.5 };
+const G = { idleX: 9, idleY: 26, sel: 70, rel: 12, off: 34, link: 46, damp: 6.5 };
+
+// Formas de burbuja imperfectas y distintas para cada categoría (siempre las mismas para la misma categoría):
+// [reposo, al pasar el cursor, marcada]
+function blobs(key: string) {
+  let h = 2166136261;
+  for (const ch of key) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  const rnd = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296;
+  const one = (amp: number) => {
+    const v = Array.from({ length: 8 }, () => Math.round(50 + (rnd() - 0.5) * 2 * amp));
+    return `${v[0]}% ${100 - v[0]}% ${v[1]}% ${100 - v[1]}% / ${v[2]}% ${v[3]}% ${100 - v[3]}% ${100 - v[2]}%`;
+  };
+  return [one(16), one(21), one(13)];
+}
 
 export function bubbleField(root: HTMLElement, opts: { onToggle?: (key: string) => void } = {}) {
   const mode = root.dataset.mode || 'filter';
@@ -22,13 +35,13 @@ export function bubbleField(root: HTMLElement, opts: { onToggle?: (key: string) 
   const svg = root.querySelector<SVGSVGElement>('.bub-lines')!;
   const nodes: Node[] = Array.from(root.querySelectorAll<HTMLElement>('.bub')).map((el, i) => ({
     el, inner: el.querySelector<HTMLElement>('.bub-in')!, key: el.dataset.key!, count: Number(el.dataset.count || 0), i,
-    r: 40, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, s: 0, sT: 1, goal: 1, born: calm, hov: 1, state: 'idle', drag: false,
+    r: 40, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, s: 0, sT: 1, goal: 1, born: calm, hov: 1, state: 'idle', drag: false, pin: false, shape: blobs(el.dataset.key!),
   }));
   const byKey = new Map(nodes.map((n) => [n.key, n]));
   const edges = new Map<string, Edge>();
   // En las páginas de área no se reordenan: se deja aire entre burbujas para que las líneas se vean
   const pad = mode === 'link' ? 58 : 12;
-  let W = 0, H = 0, sel = new Set<string>(), focus: string | null = null, placed = false;
+  let W = 0, H = 0, sel = new Set<string>(), placed = false;
 
   // ---------- tamaño: según la cantidad de proyectos, y siempre con espacio para el nombre
   function measure() {
@@ -71,19 +84,26 @@ export function bubbleField(root: HTMLElement, opts: { onToggle?: (key: string) 
   }
 
   function plan() {
-    const active = sel.size ? sel : focus ? new Set([focus]) : new Set<string>();
+    const active = sel;
     const P = pairs(active);
     const rel = new Set<string>();
     P.forEach((_, id) => id.split('|').forEach((k) => rel.add(k)));
     const cx = W / 2, cy = H / 2;
     const S = nodes.filter((n) => sel.has(n.key));
+    const ang = (n: Node) => (S[0] ? Math.atan2(n.y - S[0].y, n.x - S[0].x) : 0);
+    const relOrder = S.length ? nodes.filter((n) => !sel.has(n.key) && rel.has(n.key)).sort((a, b) => ang(a) - ang(b)) : [];
+    const relBase = relOrder.length ? ang(relOrder[0]) : 0;
     nodes.forEach((n) => {
       n.state = !active.size ? 'idle' : active.has(n.key) ? 'sel' : rel.has(n.key) ? 'rel' : 'off';
-      n.el.dataset.state = n.state;
+      if (n.el.dataset.state !== n.state) {
+        n.el.dataset.state = n.state;
+        const r = n.state === 'sel' ? n.shape[2] : n.shape[0];
+        calm ? (n.inner.style.borderRadius = r) : gsap.to(n.inner, { borderRadius: r, duration: 0.9, ease: 'elastic.out(1, 0.5)' });
+      }
       if (n.el.tagName === 'BUTTON') n.el.setAttribute('aria-pressed', String(sel.has(n.key)));
       n.goal = n.state === 'off' ? 0.74 : n.state === 'sel' && sel.size ? 1.1 : 1;
       n.sT = n.born ? n.goal : 0;
-      if (!sel.size) { n.tx = cx; n.ty = cy; return; } // solo vista previa (hover): no se reordena
+      if (!sel.size) { n.tx = cx; n.ty = cy; return; }
       if (n.state === 'sel') {
         const j = S.indexOf(n), gap = Math.min(W / (S.length + 0.6), 360);
         n.tx = cx + (j - (S.length - 1) / 2) * gap; n.ty = cy;
@@ -92,7 +112,16 @@ export function bubbleField(root: HTMLElement, opts: { onToggle?: (key: string) 
         if (!isFinite(a) || (Math.abs(n.x - cx) < 1 && Math.abs(n.y - cy) < 1)) a = n.i * 2.4;
         n.tx = cx + Math.cos(a) * (W / 2 - n.r * 0.74 - 6);
         n.ty = cy + Math.sin(a) * (H / 2 - n.r * 0.74 - 6);
-      } else { n.tx = cx; n.ty = cy; }
+      } else {
+        // Relacionadas: en anillo alrededor de la marcada, cada una en la dirección en que ya estaba
+        const m = S[0]!, sx = cx, sy = cy;
+        // Repartidas a la misma distancia angular, sin cambiar el orden en que ya estaban
+        const R = relOrder.length, k = relOrder.indexOf(n);
+        const a = relBase + (k * Math.PI * 2) / Math.max(1, R);
+        const w = P.get(m.key + '|' + n.key) || 1;
+        const D = m.r * 1.1 + n.r + Math.min(W, H) * 0.1 + 40 / w;
+        n.tx = sx + Math.cos(a) * D * (W >= H ? 1.25 : 0.9); n.ty = sy + Math.sin(a) * D * (W >= H ? 0.8 : 1.1);
+      }
     });
     // Líneas: nuevas aparecen dibujándose, las que sobran se recogen
     edges.forEach((e, id) => { if (!P.has(id)) e.pT = 0; });
@@ -126,11 +155,11 @@ export function bubbleField(root: HTMLElement, opts: { onToggle?: (key: string) 
   function step(dt: number) {
     const cx = W / 2, cy = H / 2;
     nodes.forEach((n) => {
-      if (n.drag) return;
+      if (n.drag || n.pin) return;
       // En reposo el racimo se estira hacia el lado largo del recuadro
       const wide = W >= H, gx = wide ? G.idleX : G.idleY, gy = wide ? G.idleY : G.idleX;
       const kx = n.state === 'idle' ? gx : n.state === 'sel' ? G.sel : n.state === 'off' ? G.off : G.rel;
-      const ky = n.state === 'idle' ? gy : n.state === 'rel' ? G.rel * 2.4 : kx;
+      const ky = n.state === 'idle' ? gy : kx;
       n.vx += (n.tx - n.x) * kx * dt; n.vy += (n.ty - n.y) * ky * dt;
       if (!sel.size && n.state !== 'idle') { n.vx += (cx - n.x) * gx * dt; n.vy += (cy - n.y) * gy * dt; }
     });
@@ -141,13 +170,15 @@ export function bubbleField(root: HTMLElement, opts: { onToggle?: (key: string) 
       const rest = a.r * a.s + b.r * b.s + Math.min(W, H) * 0.08 + 40 + 64 / e.w;
       const f = (d - rest) * G.link * dt * Math.min(2, 0.6 + e.w * 0.4);
       const ux = dx / d, uy = dy / d;
-      if (!a.drag) { a.vx += ux * f * 0.5; a.vy += uy * f * 0.5; }
-      if (!b.drag) { b.vx -= ux * f * 0.5; b.vy -= uy * f * 0.5; }
+      // La marcada queda anclada al centro: el resorte solo mueve a la otra
+      const fa = a.drag || a.pin || sel.has(a.key), fb = b.drag || b.pin || sel.has(b.key);
+      if (!fa) { a.vx += ux * f * (fb ? 1 : 0.5); a.vy += uy * f * (fb ? 1 : 0.5); }
+      if (!fb) { b.vx -= ux * f * (fa ? 1 : 0.5); b.vy -= uy * f * (fa ? 1 : 0.5); }
     });
     const damp = Math.exp(-G.damp * dt);
     nodes.forEach((n) => {
       n.s += (n.sT * n.hov - n.s) * Math.min(1, dt * 11);
-      if (n.drag) { n.vx = n.vy = 0; return; }
+      if (n.drag || n.pin) { n.vx = n.vy = 0; return; }
       n.vx *= damp; n.vy *= damp;
       n.x += n.vx * dt; n.y += n.vy * dt;
     });
@@ -159,7 +190,9 @@ export function bubbleField(root: HTMLElement, opts: { onToggle?: (key: string) 
         const min = a.r * a.s + b.r * b.s + (mode !== 'link' && (a.state === 'off' || b.state === 'off') ? 6 : pad);
         if (d >= min) continue;
         const o = (min - d) / 2, ux = dx / d, uy = dy / d;
-        const wa = a.drag ? 0 : b.drag ? 2 : 1, wb = b.drag ? 0 : a.drag ? 2 : 1;
+        // La burbuja arrastrada o bajo el cursor no se mueve: empuja a las demás
+        const fa = a.drag || a.pin || (sel.has(a.key) && !b.drag), fb = b.drag || b.pin || (sel.has(b.key) && !a.drag);
+        const wa = fa ? 0 : fb ? 2 : 1, wb = fb ? 0 : fa ? 2 : 1;
         a.x -= ux * o * wa; a.y -= uy * o * wa; b.x += ux * o * wb; b.y += uy * o * wb;
       }
       nodes.forEach((n) => {
@@ -180,7 +213,7 @@ export function bubbleField(root: HTMLElement, opts: { onToggle?: (key: string) 
     edges.forEach((e) => {
       // Sale del borde de la burbuja marcada y crece hacia la otra
       const { a, b } = e, dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
-      const from = sel.has(a.key) || focus === a.key ? a : b, to = from === a ? b : a, sgn = from === a ? 1 : -1;
+      const from = sel.has(a.key) ? a : b, to = from === a ? b : a, sgn = from === a ? 1 : -1;
       const x1 = from.x + ux * sgn * from.r * from.s, y1 = from.y + uy * sgn * from.r * from.s;
       const x2e = to.x - ux * sgn * to.r * to.s, y2e = to.y - uy * sgn * to.r * to.s;
       const x2 = x1 + (x2e - x1) * e.p, y2 = y1 + (y2e - y1) * e.p;
@@ -224,26 +257,22 @@ export function bubbleField(root: HTMLElement, opts: { onToggle?: (key: string) 
     n.el.addEventListener('pointercancel', up);
     n.el.addEventListener('click', (e) => {
       if (suppress) { e.preventDefault(); suppress = false; return; }
-      if (mode === 'filter') opts.onToggle?.(n.key);
+      if (mode === 'filter') { n.pin = false; opts.onToggle?.(n.key); }
     });
     if (hover && !calm) {
       n.el.addEventListener('mouseenter', () => {
-        n.hov = 1.07; kick();
-        gsap.fromTo(n.inner, { rotation: 0 }, { rotation: n.i % 2 ? 5 : -5, duration: 0.25, ease: 'power2.out', yoyo: true, repeat: 1, overwrite: 'auto' });
-        if (mode === 'link') { focus = n.key; plan(); }
+        n.hov = 1.07; n.pin = true; kick();
+        gsap.to(n.inner, { borderRadius: n.state === 'sel' ? n.shape[2] : n.shape[1], duration: 0.8, ease: 'elastic.out(1, 0.45)', overwrite: 'auto' });
       });
       n.el.addEventListener('mouseleave', () => {
-        n.hov = 1; kick();
-        if (mode === 'link' && focus === n.key) { focus = null; plan(); }
+        n.hov = 1; n.pin = false; kick();
+        gsap.to(n.inner, { borderRadius: n.state === 'sel' ? n.shape[2] : n.shape[0], duration: 0.9, ease: 'elastic.out(1, 0.5)', overwrite: 'auto' });
       });
-    }
-    if (mode === 'link') {
-      n.el.addEventListener('focus', () => { focus = n.key; plan(); });
-      n.el.addEventListener('blur', () => { if (focus === n.key) { focus = null; plan(); } });
     }
   });
 
   // ---------- arranque
+  nodes.forEach((n) => (n.inner.style.borderRadius = n.shape[0]));
   measure();
   plan();
   if (calm) { nodes.forEach((n) => (n.s = n.sT)); for (let i = 0; i < 400; i++) step(1 / 60); draw(); }

@@ -16,6 +16,9 @@ const all = await areas();
 const projs = (await projects()).map((p) => p.data.categories);
 const cur = all.find((a) => a.key === Astro.props.key)!;
 const other = all.find((a) => a.key !== cur.key)!;
+// Todos los proyectos del área (destacados primero): al marcar una burbuja se filtran aquí mismo
+const featIds = new Set(cur.featured.map((p) => p.id));
+const list = [...cur.featured, ...cur.items.filter((p) => !featIds.has(p.id))];
 ---
 
 <Base title={cur.name} description={cur.blurb || undefined} image={cur.cover || undefined} darkBg={cur.tone.bg}>
@@ -39,14 +42,18 @@ const other = all.find((a) => a.key !== cur.key)!;
     <Back />
     <h1 class="disp h1 cat-title" data-split style="view-transition-name:vt-title">{cur.name}</h1>
     {cur.blurb && <p class="lede">{cur.blurb}</p>}
-    {cur.cats.length > 0 && <Bubbles cats={cur.cats} projs={projs} mode="link" size="sm" label={`Categorías de ${cur.name}`} />}
+    {cur.cats.length > 0 && <Bubbles cats={cur.cats} projs={projs} size="sm" label={`Categorías de ${cur.name}`} />}
 
     {
       cur.featured.length ? (
         <>
-          <p class="mono area-kicker">{cur.anyMarked ? 'Destacados' : 'Proyectos'}</p>
-          <div class="grid grid-area">
-            {cur.featured.map((p) => <ProjectCard p={p} />)}
+          <p class="mono area-kicker" id="area-kicker" aria-live="polite">{cur.anyMarked ? 'Destacados' : 'Proyectos'}</p>
+          <div class="grid grid-area" id="area-grid">
+            {list.map((p) => (
+              <div class="xp-item" data-cats={p.data.categories.join(' ')} data-feat={featIds.has(p.id) ? '1' : undefined} hidden={!featIds.has(p.id)}>
+                <ProjectCard p={p} reveal={featIds.has(p.id)} />
+              </div>
+            ))}
           </div>
         </>
       ) : (
@@ -63,9 +70,39 @@ const other = all.find((a) => a.key !== cur.key)!;
 </Base>
 
 <script>
+  import gsap from 'gsap';
+  import { Flip } from 'gsap/Flip';
   import { jellyChips, cardPreviews } from '../scripts/chips';
   import { bubbleField } from '../scripts/bubbles';
+  gsap.registerPlugin(Flip);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll<HTMLElement>('[data-chips]').forEach(jellyChips);
-  document.querySelectorAll<HTMLElement>('[data-bubbles]').forEach((el) => bubbleField(el));
   cardPreviews();
+
+  // Al marcar una burbuja, la grilla muestra todos los proyectos del área con esa categoría;
+  // sin marcar, vuelven los destacados
+  const root = document.querySelector<HTMLElement>('[data-bubbles]');
+  const items = Array.from(document.querySelectorAll<HTMLElement>('#area-grid .xp-item'));
+  const kicker = document.getElementById('area-kicker');
+  const idle = kicker?.textContent || '';
+  const names = new Map(Array.from(document.querySelectorAll<HTMLElement>('.bub')).map((b) => [b.dataset.key!, b.querySelector('.bub-t')!.textContent!]));
+  let cur: string | null = null;
+  function apply(animate = true) {
+    field?.set(cur ? [cur] : []);
+    const state = animate && !calm && items.length ? Flip.getState(items) : null;
+    let shown = 0;
+    items.forEach((el) => {
+      const ok = cur ? el.dataset.cats!.split(' ').includes(cur) : !!el.dataset.feat;
+      el.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (kicker) kicker.textContent = cur ? `${names.get(cur)} · ${shown} ${shown === 1 ? 'proyecto' : 'proyectos'}` : idle;
+    if (state) Flip.from(state, { duration: 0.6, ease: 'expo.out', absolute: true, scale: true, onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.6)' }), onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.9, duration: 0.3 }) });
+    const url = new URL(location.href);
+    cur ? url.searchParams.set('c', cur) : url.searchParams.delete('c');
+    history.replaceState(null, '', url);
+  }
+  const field = root ? bubbleField(root, { onToggle: (k) => { cur = cur === k ? null : k; apply(); } }) : null;
+  const start = new URLSearchParams(location.search).get('c');
+  if (start && names.has(start)) { cur = start; apply(false); }
 </script>
