@@ -14,6 +14,7 @@ categories:
   - src/content/categories/ux-ui.md
 featured: false
 cover: /media/chatgpt-image-15-jul-2026-14-33-10.png
+preview: /media/inventario-piezas-loop.mp4
 process:
   - label: Interpretacion y modelado de piezas
     images:
