@@ -11,7 +11,8 @@ categories:
   - src/content/categories/branding.md
   - src/content/categories/ux-ui.md
 featured: false
-cover: /media/personitas-loop.mp4
+cover: /media/tablero-game-02.png
+preview: /media/personitas-loop.mp4
 gallery:
   - /media/asset-14.png
   - /media/asset-17.png
