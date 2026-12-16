@@ -25,11 +25,6 @@ process:
     images:
       - /media/ddhh-introduccion.mp4
       - /media/ddhh-breve-historia.mp4
-credits:
-  - role: Dirección
-    name: Nombre de ejemplo
-  - role: Animación
-    name: Pancho Cabrera
 order: 1
 draft: false
 ---
