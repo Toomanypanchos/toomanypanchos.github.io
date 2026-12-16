@@ -6,7 +6,7 @@ client: >-
   Agricultura)
 role: Diseño de experiencia y modelado 3d
 summary: >-
-  desarrollo de un kit a miniatura de invernaderos complejos para capacitar en
+  Desarrollo de un kit a miniatura de invernaderos complejos para capacitar en
   el armado y reconocimiento de piezas complejas a equipos de montaje en
   Centroamérica.
 categories:
