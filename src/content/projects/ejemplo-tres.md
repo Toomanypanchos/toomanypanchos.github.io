@@ -12,6 +12,8 @@ summary: >-
 categories:
   - src/content/categories/ilustracion.md
   - src/content/categories/visualizacion-de-datos.md
+  - src/content/categories/e-learning.md
+featured: false
 cover: /media/ilustracion-risas.webp
 homeCover: /media/01.png
 preview: /media/interactivo.mp4
