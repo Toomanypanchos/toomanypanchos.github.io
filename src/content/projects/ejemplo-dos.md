@@ -12,7 +12,7 @@ summary: >-
   Expuesto en Museo Gabriela Mistral en 2024
 categories:
   - src/content/categories/diseno-3d.md
-  - src/content/categories/visualizacion-de-datos.md
+featured: false
 cover: /media/muro-de-luz.webp
 video: https://www.youtube.com/watch?v=vjuM1falAYE
 process:
