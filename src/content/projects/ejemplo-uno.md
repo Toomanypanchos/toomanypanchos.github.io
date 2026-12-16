@@ -11,6 +11,7 @@ categories:
   - src/content/categories/animacion-2d.md
   - src/content/categories/motion-graphics.md
   - src/content/categories/ilustracion.md
+  - src/content/categories/e-learning.md
 featured: false
 cover: /media/portada-ddhh.png
 preview: /media/ddhh-introduccion.mp4
