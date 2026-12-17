@@ -6,16 +6,17 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { projects, categories, areas } from '../lib/data';
 import site from '../data/site.json';
 import Bubbles from '../components/Bubbles.astro';
+import page from '../data/pagina-explorar.json';
 
 const [all, cats, ars] = await Promise.all([projects(), categories(), areas()]);
 const byKey = new Map(cats.map((c) => [c.key, c]));
 const projs = all.map((p) => p.data.categories);
 ---
 
-<Base title="Explorar por categoría" description="Todos los proyectos, filtrados por categoría." darkBg="#1b1820">
+<Base title={page.titulo || "Explorar por categoría"} description="Todos los proyectos, filtrados por categoría." darkBg="#1b1820">
   <section class="wrap">
     <Back />
-    <h1 class="disp h1 cat-title" data-split>Explorar por categoría</h1>
+    <h1 class="disp h1 cat-title" data-split>{page.titulo || 'Explorar por categoría'}</h1>
 
     <div class="xp-tools">
       <button class="pill spring" id="xp-clear" hidden>Limpiar filtros</button>

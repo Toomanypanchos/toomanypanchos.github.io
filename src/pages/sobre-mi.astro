@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Back from '../components/Back.astro';
 import site from '../data/site.json';
-import { areas } from '../lib/data';
-const cats = await areas();
+import page from '../data/pagina-sobre-mi.json';
+// Todo el texto de esta página se edita en Pages CMS, en "Página Sobre mí"
+const servicios = (page.servicios || []).filter((s: any) => s && (s.titulo || s.texto));
 const tones = [
   ['#e53333', '#f4ece0'],
   ['#1b1820', '#f4ece0'],
@@ -12,37 +13,40 @@ const tones = [
 ];
 ---
 
-<Base title="Sobre mí" description={site.about} image={site.portrait || undefined}>
+<Base title="Sobre mí" description={page.texto || site.intro} image={page.retrato || undefined}>
   <section class="wrap two" style="align-items:center;padding-top:clamp(12px,3vw,40px)">
     <div style="flex:1 1 520px">
       <Back current="Sobre mí" />
-      <h1 class="disp h1" data-split>Dibujo, diseño y hago que se muevan.</h1>
-      <p class="lede">{site.about}</p>
+      {page.titulo && <h1 class="disp h1" data-split>{page.titulo}</h1>}
+      {page.texto && page.texto.split(/\n\s*\n/).map((t: string) => <p class="lede">{t}</p>)}
     </div>
     <div class="portrait lift">
-      {site.portrait ? <img src={site.portrait} alt={`Retrato de ${site.name}`} /> : <span class="mono">Retrato</span>}
+      {page.retrato ? <img src={page.retrato} alt={`Retrato de ${site.name}`} /> : <span class="mono">Retrato</span>}
     </div>
   </section>
 
-  <section class="wrap sec">
-    <p class="mono" style="margin:0 0 22px">Lo que hago</p>
-    <div class="cards4">
-      {
-        cats.map((c, i) => (
-          <a href={c.href} class="svc lift" data-reveal style={`background:${tones[i % 4][0]};color:${tones[i % 4][1]}`}>
-            <h3>{c.name}</h3>
-            <p>{c.blurb}</p>
-          </a>
-        ))
-      }
-    </div>
-  </section>
+  {servicios.length > 0 && (
+    <section class="wrap sec">
+      {page.tituloServicios && <p class="mono" style="margin:0 0 22px">{page.tituloServicios}</p>}
+      <div class="cards4">
+        {servicios.map((c: any, i: number) => {
+          const Tag = c.enlace ? 'a' : 'div';
+          return (
+            <Tag href={c.enlace || undefined} class="svc lift" data-reveal style={`background:${tones[i % 4][0]};color:${tones[i % 4][1]}`}>
+              <h3>{c.titulo}</h3>
+              {c.texto && <p>{c.texto}</p>}
+            </Tag>
+          );
+        })}
+      </div>
+    </section>
+  )}
 
   <section class="wrap sec" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
-    <p class="disp" style="font-size:clamp(40px,6vw,84px)">¿Tienes algo que necesita moverse?</p>
+    {page.cierre && <p class="disp" style="font-size:clamp(40px,6vw,84px)">{page.cierre}</p>}
     <span style="display:flex;gap:10px;flex-wrap:wrap">
-      <a href="/contacto/" class="pill red big spring">Escríbeme →</a>
-      {site.cv && <a href={site.cv} class="pill big spring" target="_blank" rel="noopener">Ver CV ↗</a>}
+      <a href="/contacto/" class="pill red big spring">{page.botonContacto || 'Contacto'}</a>
+      {page.cv && <a href={page.cv} class="pill big spring" target="_blank" rel="noopener">Ver CV ↗</a>}
     </span>
   </section>
 </Base>

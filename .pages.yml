@@ -129,8 +129,76 @@ content:
         label: Texto del proyecto
         type: rich-text
 
+  - name: sobre-mi
+    label: Página Sobre mí
+    type: file
+    path: src/data/pagina-sobre-mi.json
+    fields:
+      - { name: titulo, label: Título, type: string }
+      - name: texto
+        label: Texto
+        type: text
+        description: Deja una línea en blanco para separar párrafos.
+      - name: retrato
+        label: Retrato
+        type: image
+        description: Vertical 4:5, JPG o WebP de menos de 400 KB.
+      - name: cv
+        label: CV (PDF)
+        type: file
+        options:
+          extensions: [pdf]
+        description: Opcional. Si lo subes, aparece un botón "Ver CV".
+      - name: tituloServicios
+        label: Título de los recuadros
+        type: string
+      - name: servicios
+        label: Recuadros
+        type: object
+        list: true
+        description: Los recuadros de colores. Si no dejas ninguno, la sección no aparece.
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+          - name: enlace
+            label: Enlace
+            type: string
+            description: 'Opcional. Por ejemplo /diseno-grafico/ o un link externo.'
+      - { name: cierre, label: Frase final, type: string }
+      - { name: botonContacto, label: Texto del botón de contacto, type: string }
+
+  - name: contacto
+    label: Página Contacto
+    type: file
+    path: src/data/pagina-contacto.json
+    fields:
+      - { name: titulo, label: Título, type: string }
+      - { name: texto, label: Texto, type: text }
+      - name: tambien
+        label: Título sobre LinkedIn y el reel
+        type: string
+        description: El correo, LinkedIn y el reel se cambian en "Datos generales".
+
+  - name: explorar
+    label: Página Explorar por categoría
+    type: file
+    path: src/data/pagina-explorar.json
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        description: Las categorías se editan en "Categorías".
+
+  - name: error404
+    label: Página no encontrada (error 404)
+    type: file
+    path: src/data/pagina-404.json
+    fields:
+      - { name: titulo, label: Título, type: string }
+      - { name: texto, label: Texto, type: text }
+
   - name: sitio
-    label: Datos del sitio
+    label: Datos generales (nombre, correo, redes)
     type: file
     path: src/data/site.json
     fields:
@@ -148,19 +216,6 @@ content:
         label: Descripción para buscadores y redes
         type: text
         description: Una o dos frases. Aparece en Google y al compartir el link.
-      - name: about
-        label: Sobre mí
-        type: text
-      - name: portrait
-        label: Retrato
-        type: image
-        description: Vertical 4:5, JPG o WebP de menos de 400 KB.
-      - name: cv
-        label: CV (PDF)
-        type: file
-        options:
-          extensions: [pdf]
-        description: Opcional. Si lo subes, aparece un botón "Ver CV" en Sobre mí.
       - name: email
         label: Correo
         type: string
