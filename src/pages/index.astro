@@ -171,7 +171,6 @@ const stages = [
       const v = document.createElement('video');
       v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.src = G.video;
       v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-      if (G.cover) v.poster = G.cover;
       vLayer.append(v);
       return v;
     });
@@ -355,9 +354,10 @@ const stages = [
         });
       }
       layer = 1 - layer;
-      // Con video, la foto queda debajo como respaldo mientras el video carga
-      if (G.cover) layers[layer].forEach((s) => (s.style.backgroundImage = `url("${G.cover}")`));
-      layers[layer].forEach((s) => (s.style.opacity = G.cover ? '1' : '0'));
+      // Con video no se muestra ninguna foto: la de respaldo (portada de un proyecto) aparecía antes que el video
+      const pic = G.video ? '' : G.cover;
+      if (pic) layers[layer].forEach((s) => (s.style.backgroundImage = `url("${pic}")`));
+      layers[layer].forEach((s) => (s.style.opacity = pic ? '1' : '0'));
       layers[1 - layer].forEach((s) => (s.style.opacity = '0'));
       showVideo(G.video ? g : -1);
       setCap(G);
@@ -398,7 +398,7 @@ const stages = [
       // El video parte desde su capa ampliada, para que no cambie el encuadre al hacer clic
       if (vids[gi]) Object.assign(img, { x: r.left - VM.x * k, y: r.top - VM.y * k, w: (SW + 2 * VM.x) * k, h: (SH + 2 * VM.y) * k });
       const end = { x: 0, y: 0, w: W, h: H };
-      zoomImg.style.backgroundImage = zoom.style.backgroundImage = G.cover ? `url("${G.cover}")` : 'none';
+      zoomImg.style.backgroundImage = zoom.style.backgroundImage = G.cover && !vids[gi] ? `url("${G.cover}")` : 'none';
       // Con video, el mismo video (sin cortar la reproducción) pasa a la capa del zoom
       const v = vids[gi];
       if (v) { zoomImg.append(v); v.classList.add('on'); v.play().catch(() => {}); zoom.style.backgroundImage = 'none'; }

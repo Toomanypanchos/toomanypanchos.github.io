@@ -23,7 +23,7 @@ const list = [...cur.featured, ...cur.items.filter((p) => !featIds.has(p.id))];
 
 <Base title={cur.name} description={cur.blurb || undefined} image={cur.cover || undefined} darkBg={cur.tone.bg}>
   {cur.video ? (
-    <div slot="bg" class="cat-bg" aria-hidden="true"><video class="cat-bg-v" src={cur.video} poster={cur.cover || undefined} autoplay muted loop playsinline preload="auto" /></div>
+    <div slot="bg" class="cat-bg" aria-hidden="true"><video class="cat-bg-v" src={cur.video} autoplay muted loop playsinline preload="auto" /></div>
   ) : cur.cover && <div slot="bg" class="cat-bg" style={`background-image:url("${cur.cover}")`} aria-hidden="true" />}
   {cur.video && (
     <script is:inline>
