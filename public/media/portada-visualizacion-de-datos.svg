@@ -1,0 +1,1918 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:c2pa="http://c2pa.org/manifest" viewBox="0 0 1920 1080"><metadata><?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="XMP Core 6.0.0"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmpMM:DocumentID="xmp.did:cb9f5498-bb58-4572-8043-8c369e6bfb9b" xmpMM:InstanceID="xmp.iid:cb9f5498-bb58-4572-8043-8c369e6bfb9b" dcterms:provenance="https://cai-manifests.adobe.com/manifests/urn-c2pa-06e03a6c-642a-48e1-a11e-99d9d4c46a6c-adobe"> </rdf:Description></rdf:RDF></x:xmpmeta>
+<?xpacket end="w"?></metadata>
+  <!-- Generator: Adobe Illustrator 30.8.3, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
+  <defs>
+    <style>
+      .st0 {
+        stroke: #2d5ba8;
+      }
+
+      .st0, .st1, .st2, .st3, .st4, .st5, .st6, .st7, .st8, .st9, .st10, .st11, .st12 {
+        fill: none;
+      }
+
+      .st0, .st1, .st4, .st5, .st12 {
+        stroke-width: .9px;
+      }
+
+      .st1 {
+        stroke: #d4951c;
+      }
+
+      .st13, .st14 {
+        fill: #7bc13e;
+      }
+
+      .st2, .st3, .st6, .st7, .st8, .st9, .st11 {
+        stroke-width: .6px;
+      }
+
+      .st2, .st15, .st10 {
+        stroke: #1d1b19;
+      }
+
+      .st3 {
+        stroke: #7bc13e;
+      }
+
+      .st16, .st17, .st15, .st14, .st18 {
+        stroke-width: 1.2px;
+      }
+
+      .st16, .st17, .st14, .st18 {
+        stroke: #5c574f;
+        stroke-dasharray: 3 2;
+      }
+
+      .st16, .st19 {
+        fill: #d14747;
+      }
+
+      .st17, .st15, .st20 {
+        fill: #f3efe7;
+      }
+
+      .st4 {
+        stroke: #3f6caf;
+      }
+
+      .st21 {
+        fill: #2d5ba8;
+      }
+
+      .st5 {
+        stroke: #12505f;
+      }
+
+      .st6 {
+        stroke: #38c69e;
+      }
+
+      .st7 {
+        stroke: #b662d1;
+      }
+
+      .st22 {
+        fill: #d4951c;
+      }
+
+      .st23, .st24 {
+        isolation: isolate;
+      }
+
+      .st25 {
+        fill: #d0432b;
+      }
+
+      .st8 {
+        stroke: #d14747;
+      }
+
+      .st9 {
+        stroke: #a39a8c;
+      }
+
+      .st26 {
+        fill: #38c69e;
+      }
+
+      .st24 {
+        font-family: Salvatore-Bold, Salvatore;
+        font-size: 112px;
+        font-weight: 700;
+      }
+
+      .st24, .st27 {
+        fill: #1d1b19;
+      }
+
+      .st28 {
+        fill: #12505f;
+      }
+
+      .st18, .st29 {
+        fill: #3f6caf;
+      }
+
+      .st11 {
+        stroke: #7c756c;
+      }
+
+      .st30 {
+        fill: #a39a8c;
+      }
+
+      .st31 {
+        fill: #b662d1;
+      }
+
+      .st12 {
+        stroke: #d0432b;
+      }
+    </style>
+  </defs>
+  <g id="Fondo">
+    <rect class="st20" width="1920" height="1080"/>
+  </g>
+  <g id="Motivo">
+    <path class="st10" d="M113.1,662.2h1680"/>
+    <path class="st3" d="M291.4,662.2c0-63-64.1-91.2-192.2-84.6"/>
+    <circle class="st13" cx="99.2" cy="577.6" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-63.1-93.4-189.2-91.2"/>
+    <circle class="st13" cx="102.2" cy="571" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-62-95.5-185.9-97.6"/>
+    <circle class="st13" cx="105.5" cy="564.6" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-60.8-97.7-182.5-104"/>
+    <circle class="st13" cx="108.9" cy="558.2" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-59.6-99.7-178.8-110.2"/>
+    <circle class="st13" cx="112.6" cy="552" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-58.3-101.8-174.8-116.3"/>
+    <circle class="st13" cx="116.6" cy="545.9" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-56.9-103.8-170.7-122.3"/>
+    <circle class="st13" cx="120.7" cy="539.9" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-55.5-105.7-166.4-128.1"/>
+    <circle class="st13" cx="125" cy="534.1" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-54-107.6-161.9-133.8"/>
+    <circle class="st13" cx="129.5" cy="528.4" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-52.4-109.4-157.2-139.3"/>
+    <circle class="st13" cx="134.2" cy="522.9" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-50.8-111.2-152.3-144.6"/>
+    <circle class="st13" cx="139.1" cy="517.6" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-49.1-112.9-147.2-149.8"/>
+    <circle class="st13" cx="144.2" cy="512.4" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-47.3-114.6-141.9-154.8"/>
+    <circle class="st13" cx="149.5" cy="507.4" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-45.5-116.2-136.5-159.6"/>
+    <circle class="st13" cx="154.9" cy="502.6" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-43.6-117.7-130.9-164.2"/>
+    <circle class="st13" cx="160.5" cy="498" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-41.7-119.2-125.2-168.6"/>
+    <circle class="st13" cx="166.2" cy="493.6" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-39.8-120.6-119.3-172.8"/>
+    <circle class="st13" cx="172.1" cy="489.4" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-37.7-122-113.2-176.9"/>
+    <circle class="st13" cx="178.2" cy="485.3" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-35.7-123.2-107.1-180.7"/>
+    <circle class="st13" cx="184.3" cy="481.5" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-33.6-124.4-100.8-184.2"/>
+    <circle class="st13" cx="190.6" cy="478" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-31.5-125.5-94.4-187.6"/>
+    <circle class="st13" cx="197" cy="474.6" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-29.3-126.6-87.8-190.8"/>
+    <circle class="st13" cx="203.6" cy="471.4" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-27.1-127.6-81.2-193.7"/>
+    <circle class="st13" cx="210.2" cy="468.5" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-24.8-128.5-74.5-196.4"/>
+    <circle class="st13" cx="216.9" cy="465.8" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-22.5-129.3-67.6-198.8"/>
+    <circle class="st13" cx="223.8" cy="463.4" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-20.2-130-60.7-201"/>
+    <circle class="st13" cx="230.7" cy="461.2" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-17.9-130.7-53.8-203"/>
+    <circle class="st13" cx="237.6" cy="459.2" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-15.6-131.2-46.7-204.7"/>
+    <circle class="st13" cx="244.7" cy="457.5" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-13.2-131.7-39.6-206.2"/>
+    <circle class="st13" cx="251.8" cy="456" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-10.8-132.2-32.5-207.5"/>
+    <circle class="st13" cx="258.9" cy="454.7" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-8.4-132.5-25.3-208.5"/>
+    <circle class="st13" cx="266.1" cy="453.7" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-6-132.7-18.1-209.2"/>
+    <circle class="st13" cx="273.3" cy="453" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-3.6-132.9-10.9-209.7"/>
+    <circle class="st13" cx="280.5" cy="452.5" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63-1.2-133-3.6-210"/>
+    <circle class="st13" cx="287.8" cy="452.2" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,1.2-133,3.6-210"/>
+    <circle class="st13" cx="295" cy="452.2" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,3.6-132.9,10.9-209.7"/>
+    <circle class="st13" cx="302.3" cy="452.5" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,6-132.7,18.1-209.2"/>
+    <circle class="st13" cx="309.5" cy="453" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,8.4-132.5,25.3-208.5"/>
+    <circle class="st13" cx="316.7" cy="453.7" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,10.8-132.2,32.5-207.5"/>
+    <circle class="st13" cx="323.9" cy="454.7" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,13.2-131.7,39.6-206.2"/>
+    <circle class="st13" cx="331" cy="456" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,15.6-131.2,46.7-204.7"/>
+    <circle class="st13" cx="338.1" cy="457.5" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,17.9-130.7,53.7-203"/>
+    <circle class="st13" cx="345.1" cy="459.2" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,20.2-130,60.7-201"/>
+    <circle class="st13" cx="352.1" cy="461.2" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,22.5-129.3,67.6-198.8"/>
+    <circle class="st13" cx="359" cy="463.4" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,24.8-128.5,74.4-196.4"/>
+    <circle class="st13" cx="365.8" cy="465.8" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,27.1-127.6,81.2-193.7"/>
+    <circle class="st13" cx="372.6" cy="468.5" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,29.3-126.6,87.8-190.8"/>
+    <circle class="st13" cx="379.2" cy="471.4" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,31.4-125.5,94.3-187.6"/>
+    <circle class="st13" cx="385.7" cy="474.6" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,33.6-124.4,100.8-184.2"/>
+    <circle class="st13" cx="392.2" cy="478" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,35.7-123.2,107-180.7"/>
+    <circle class="st13" cx="398.4" cy="481.5" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,37.7-122,113.2-176.9"/>
+    <circle class="st13" cx="404.6" cy="485.3" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,39.8-120.6,119.3-172.8"/>
+    <circle class="st13" cx="410.7" cy="489.4" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,41.7-119.2,125.1-168.6"/>
+    <circle class="st13" cx="416.5" cy="493.6" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,43.6-117.7,130.9-164.2"/>
+    <circle class="st13" cx="422.3" cy="498" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,45.5-116.2,136.5-159.6"/>
+    <circle class="st13" cx="427.9" cy="502.6" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,47.3-114.6,141.9-154.8"/>
+    <circle class="st13" cx="433.3" cy="507.4" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,49.1-112.9,147.2-149.8"/>
+    <circle class="st13" cx="438.6" cy="512.4" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,50.7-111.2,152.2-144.6"/>
+    <circle class="st13" cx="443.6" cy="517.6" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,52.4-109.4,157.1-139.3"/>
+    <circle class="st13" cx="448.5" cy="522.9" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,54-107.6,161.9-133.8"/>
+    <circle class="st13" cx="453.3" cy="528.4" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,55.5-105.7,166.4-128.1"/>
+    <circle class="st13" cx="457.8" cy="534.1" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,56.9-103.8,170.7-122.3"/>
+    <circle class="st13" cx="462.1" cy="539.9" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,58.3-101.8,174.8-116.3"/>
+    <circle class="st13" cx="466.2" cy="545.9" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,59.6-99.7,178.7-110.2"/>
+    <circle class="st13" cx="470.1" cy="552" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,60.8-97.7,182.4-104"/>
+    <circle class="st13" cx="473.8" cy="558.2" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,62-95.5,185.9-97.6"/>
+    <circle class="st13" cx="477.3" cy="564.6" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,63.1-93.4,189.2-91.2"/>
+    <circle class="st13" cx="480.6" cy="571" r=".9"/>
+    <path class="st3" d="M291.4,662.2c0-63,64.1-91.2,192.2-84.6"/>
+    <circle class="st13" cx="483.6" cy="577.6" r=".9"/>
+    <circle class="st14" cx="291.4" cy="662.2" r="6"/>
+    <path class="st6" d="M401.9,662.2c0,27,24.7,44,74.1,51"/>
+    <circle class="st26" cx="476" cy="713.2" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27,23.7,45.4,71.1,55.1"/>
+    <circle class="st26" cx="473" cy="717.3" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27,22.6,46.7,67.9,59.1"/>
+    <circle class="st26" cx="469.8" cy="721.3" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27,21.5,48,64.4,62.9"/>
+    <circle class="st26" cx="466.3" cy="725.1" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27,20.2,49.1,60.7,66.4"/>
+    <circle class="st26" cx="462.6" cy="728.6" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27,18.9,50.3,56.8,69.8"/>
+    <circle class="st26" cx="458.7" cy="732" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27,17.6,51.3,52.8,72.9"/>
+    <circle class="st26" cx="454.7" cy="735.1" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27,16.2,52.3,48.5,75.8"/>
+    <circle class="st26" cx="450.4" cy="738" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27,14.7,53.1,44.1,78.4"/>
+    <circle class="st26" cx="446" cy="740.6" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27,13.2,53.9,39.6,80.8"/>
+    <circle class="st26" cx="441.5" cy="743" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27,11.6,54.6,34.9,82.9"/>
+    <circle class="st26" cx="436.8" cy="745.1" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27,10,55.3,30.1,84.8"/>
+    <circle class="st26" cx="432" cy="747" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27,8.4,55.8,25.3,86.4"/>
+    <circle class="st26" cx="427.2" cy="748.6" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27,6.8,56.2,20.3,87.7"/>
+    <circle class="st26" cx="422.2" cy="749.9" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27,5.1,56.6,15.3,88.7"/>
+    <circle class="st26" cx="417.2" cy="750.9" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27,3.4,56.8,10.2,89.4"/>
+    <circle class="st26" cx="412.1" cy="751.6" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27,1.7,57,5.1,89.9"/>
+    <circle class="st26" cx="407" cy="752.1" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27,0,57,0,90"/>
+    <circle class="st26" cx="401.9" cy="752.2" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27-1.7,57-5.1,89.9"/>
+    <circle class="st26" cx="396.8" cy="752.1" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27-3.4,56.8-10.2,89.4"/>
+    <circle class="st26" cx="391.7" cy="751.6" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27-5.1,56.6-15.3,88.7"/>
+    <circle class="st26" cx="386.6" cy="750.9" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27-6.8,56.2-20.3,87.7"/>
+    <circle class="st26" cx="381.6" cy="749.9" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27-8.4,55.8-25.3,86.4"/>
+    <circle class="st26" cx="376.6" cy="748.6" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27-10.1,55.3-30.2,84.8"/>
+    <circle class="st26" cx="371.7" cy="747" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27-11.7,54.6-35,82.9"/>
+    <circle class="st26" cx="366.9" cy="745.1" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27-13.2,53.9-39.6,80.8"/>
+    <circle class="st26" cx="362.3" cy="743" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27-14.7,53.1-44.2,78.4"/>
+    <circle class="st26" cx="357.7" cy="740.6" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27-16.2,52.3-48.6,75.8"/>
+    <circle class="st26" cx="353.3" cy="738" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27-17.6,51.3-52.8,72.9"/>
+    <circle class="st26" cx="349.1" cy="735.1" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27-19,50.3-56.9,69.8"/>
+    <circle class="st26" cx="345" cy="732" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27-20.2,49.1-60.7,66.4"/>
+    <circle class="st26" cx="341.2" cy="728.6" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27-21.5,48-64.4,62.9"/>
+    <circle class="st26" cx="337.5" cy="725.1" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27-22.6,46.7-67.9,59.1"/>
+    <circle class="st26" cx="334" cy="721.3" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27-23.7,45.4-71.1,55.1"/>
+    <circle class="st26" cx="330.8" cy="717.3" r=".9"/>
+    <path class="st6" d="M401.9,662.2c0,27-24.7,44-74.2,51"/>
+    <circle class="st26" cx="327.7" cy="713.2" r=".9"/>
+    <circle class="st26" cx="401.9" cy="662.2" r="2.5"/>
+    <path class="st4" d="M495.6,662.2c0-18-13-33.2-39.1-45.5"/>
+    <circle class="st29" cx="456.5" cy="616.7" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18-12.1-33.9-36.4-47.7"/>
+    <circle class="st29" cx="459.2" cy="614.5" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18-11.2-34.5-33.6-49.6"/>
+    <circle class="st29" cx="462" cy="612.6" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18-10.3-35.2-30.8-51.5"/>
+    <circle class="st29" cx="464.8" cy="610.7" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18-9.3-35.7-27.8-53.1"/>
+    <circle class="st29" cx="467.8" cy="609.1" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18-8.2-36.2-24.7-54.6"/>
+    <circle class="st29" cx="470.9" cy="607.6" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18-7.2-36.7-21.6-56"/>
+    <circle class="st29" cx="474" cy="606.2" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18-6.1-37-18.4-57.1"/>
+    <circle class="st29" cx="477.2" cy="605.1" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18-5-37.4-15.1-58.1"/>
+    <circle class="st29" cx="480.5" cy="604.1" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18-3.9-37.6-11.8-58.8"/>
+    <circle class="st29" cx="483.8" cy="603.4" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18-2.8-37.8-8.4-59.4"/>
+    <circle class="st29" cx="487.2" cy="602.8" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18-1.7-37.9-5.1-59.8"/>
+    <circle class="st29" cx="490.5" cy="602.4" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18-.6-38-1.7-60"/>
+    <circle class="st29" cx="493.9" cy="602.2" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18,.6-38,1.8-60"/>
+    <circle class="st29" cx="497.4" cy="602.2" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18,1.7-37.9,5.2-59.8"/>
+    <circle class="st29" cx="500.8" cy="602.4" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18,2.8-37.8,8.5-59.4"/>
+    <circle class="st29" cx="504.1" cy="602.8" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18,4-37.6,11.9-58.8"/>
+    <circle class="st29" cx="507.5" cy="603.4" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18,5.1-37.4,15.2-58.1"/>
+    <circle class="st29" cx="510.8" cy="604.1" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18,6.2-37,18.5-57.1"/>
+    <circle class="st29" cx="514.1" cy="605.1" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18,7.2-36.7,21.7-56"/>
+    <circle class="st29" cx="517.3" cy="606.2" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18,8.3-36.2,24.8-54.6"/>
+    <circle class="st29" cx="520.4" cy="607.6" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18,9.3-35.7,27.9-53.1"/>
+    <circle class="st29" cx="523.5" cy="609.1" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18,10.3-35.2,30.9-51.5"/>
+    <circle class="st29" cx="526.5" cy="610.7" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18,11.2-34.5,33.7-49.6"/>
+    <circle class="st29" cx="529.3" cy="612.6" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18,12.2-33.9,36.5-47.7"/>
+    <circle class="st29" cx="532.1" cy="614.5" r=".9"/>
+    <path class="st4" d="M495.6,662.2c0-18,13.1-33.2,39.2-45.5"/>
+    <circle class="st29" cx="534.8" cy="616.7" r=".9"/>
+    <circle class="st18" cx="495.6" cy="662.2" r="6"/>
+    <path class="st12" d="M595.2,662.2c0,90,96.2,117.1,288.7,81.2"/>
+    <circle class="st25" cx="883.9" cy="743.4" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,95.5,119.8,286.4,89.3"/>
+    <circle class="st25" cx="881.6" cy="751.5" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,94.6,122.4,283.8,97.2"/>
+    <circle class="st25" cx="879" cy="759.4" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,93.6,125,280.9,105.1"/>
+    <circle class="st25" cx="876.1" cy="767.3" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,92.6,127.6,277.9,112.9"/>
+    <circle class="st25" cx="873.1" cy="775.1" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,91.6,130.2,274.7,120.6"/>
+    <circle class="st25" cx="869.9" cy="782.8" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,90.4,132.7,271.2,128.2"/>
+    <circle class="st25" cx="866.4" cy="790.4" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,89.2,135.2,267.5,135.7"/>
+    <circle class="st25" cx="862.7" cy="797.9" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,87.9,137.7,263.6,143.1"/>
+    <circle class="st25" cx="858.8" cy="805.3" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,86.5,140.1,259.5,150.4"/>
+    <circle class="st25" cx="854.7" cy="812.6" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,85.1,142.5,255.2,157.6"/>
+    <circle class="st25" cx="850.4" cy="819.8" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,83.6,144.9,250.7,164.6"/>
+    <circle class="st25" cx="845.9" cy="826.8" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,82,147.2,246,171.6"/>
+    <circle class="st25" cx="841.2" cy="833.8" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,80.4,149.5,241.2,178.4"/>
+    <circle class="st25" cx="836.4" cy="840.6" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,78.7,151.7,236.1,185"/>
+    <circle class="st25" cx="831.3" cy="847.2" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,77,153.8,230.9,191.5"/>
+    <circle class="st25" cx="826.1" cy="853.7" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,75.1,156,225.4,197.9"/>
+    <circle class="st25" cx="820.6" cy="860.1" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,73.3,158,219.8,204.1"/>
+    <circle class="st25" cx="815" cy="866.3" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,71.3,160.1,214,210.2"/>
+    <circle class="st25" cx="809.2" cy="872.4" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,69.4,162,208.1,216"/>
+    <circle class="st25" cx="803.3" cy="878.2" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,67.3,163.9,202,221.8"/>
+    <circle class="st25" cx="797.2" cy="884" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,65.2,165.8,195.7,227.3"/>
+    <circle class="st25" cx="790.9" cy="889.5" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,63.1,167.6,189.3,232.7"/>
+    <circle class="st25" cx="784.5" cy="894.9" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,60.9,169.3,182.8,237.9"/>
+    <circle class="st25" cx="778" cy="900.1" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,58.7,171,176.1,242.9"/>
+    <circle class="st25" cx="771.3" cy="905.1" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,56.4,172.6,169.2,247.7"/>
+    <circle class="st25" cx="764.4" cy="909.9" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,54.1,174.1,162.2,252.3"/>
+    <circle class="st25" cx="757.4" cy="914.5" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,51.7,175.6,155.2,256.7"/>
+    <circle class="st25" cx="750.4" cy="918.9" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,49.3,177,147.9,261"/>
+    <circle class="st25" cx="743.1" cy="923.2" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,46.9,178.3,140.6,265"/>
+    <circle class="st25" cx="735.8" cy="927.2" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,44.4,179.6,133.2,268.8"/>
+    <circle class="st25" cx="728.4" cy="931" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,41.9,180.8,125.6,272.4"/>
+    <circle class="st25" cx="720.8" cy="934.6" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,39.3,181.9,118,275.8"/>
+    <circle class="st25" cx="713.2" cy="938" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,36.7,183,110.2,279"/>
+    <circle class="st25" cx="705.4" cy="941.2" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,34.1,184,102.4,282"/>
+    <circle class="st25" cx="697.6" cy="944.2" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,31.5,184.9,94.5,284.7"/>
+    <circle class="st25" cx="689.7" cy="946.9" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,28.8,185.7,86.5,287.2"/>
+    <circle class="st25" cx="681.7" cy="949.4" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,26.2,186.5,78.5,289.5"/>
+    <circle class="st25" cx="673.7" cy="951.7" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,23.5,187.2,70.4,291.6"/>
+    <circle class="st25" cx="665.6" cy="953.8" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,20.7,187.8,62.2,293.5"/>
+    <circle class="st25" cx="657.4" cy="955.7" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,18,188.4,54,295.1"/>
+    <circle class="st25" cx="649.2" cy="957.3" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,15.3,188.8,45.8,296.5"/>
+    <circle class="st25" cx="641" cy="958.7" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,12.5,189.2,37.5,297.6"/>
+    <circle class="st25" cx="632.7" cy="959.8" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,9.7,189.5,29.2,298.6"/>
+    <circle class="st25" cx="624.4" cy="960.8" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,6.9,189.8,20.8,299.3"/>
+    <circle class="st25" cx="616" cy="961.5" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,4.2,189.9,12.5,299.7"/>
+    <circle class="st25" cx="607.7" cy="961.9" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90,1.4,190,4.1,300"/>
+    <circle class="st25" cx="599.3" cy="962.2" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-1.4,190-4.2,300"/>
+    <circle class="st25" cx="591" cy="962.2" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-4.2,189.9-12.6,299.7"/>
+    <circle class="st25" cx="582.6" cy="961.9" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-7,189.8-20.9,299.3"/>
+    <circle class="st25" cx="574.3" cy="961.5" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-9.8,189.5-29.3,298.6"/>
+    <circle class="st25" cx="565.9" cy="960.8" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-12.5,189.2-37.6,297.6"/>
+    <circle class="st25" cx="557.6" cy="959.8" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-15.3,188.8-45.9,296.5"/>
+    <circle class="st25" cx="549.3" cy="958.7" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-18,188.4-54.1,295.1"/>
+    <circle class="st25" cx="541.1" cy="957.3" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-20.8,187.8-62.3,293.5"/>
+    <circle class="st25" cx="532.9" cy="955.7" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-23.5,187.2-70.5,291.6"/>
+    <circle class="st25" cx="524.7" cy="953.8" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-26.2,186.5-78.6,289.5"/>
+    <circle class="st25" cx="516.6" cy="951.7" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-28.9,185.7-86.6,287.2"/>
+    <circle class="st25" cx="508.6" cy="949.4" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-31.5,184.9-94.6,284.7"/>
+    <circle class="st25" cx="500.6" cy="946.9" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-34.2,184-102.5,282"/>
+    <circle class="st25" cx="492.7" cy="944.2" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-36.8,183-110.3,279"/>
+    <circle class="st25" cx="484.9" cy="941.2" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-39.4,181.9-118.1,275.8"/>
+    <circle class="st25" cx="477.1" cy="938" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-41.9,180.8-125.7,272.4"/>
+    <circle class="st25" cx="469.5" cy="934.6" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-44.4,179.6-133.2,268.8"/>
+    <circle class="st25" cx="462" cy="931" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-46.9,178.3-140.7,265"/>
+    <circle class="st25" cx="454.5" cy="927.2" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-49.3,177-148,261"/>
+    <circle class="st25" cx="447.2" cy="923.2" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-51.7,175.6-155.2,256.7"/>
+    <circle class="st25" cx="440" cy="918.9" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-54.1,174.1-162.3,252.3"/>
+    <circle class="st25" cx="432.9" cy="914.5" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-56.4,172.6-169.3,247.7"/>
+    <circle class="st25" cx="425.9" cy="909.9" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-58.7,171-176.2,242.9"/>
+    <circle class="st25" cx="419" cy="905.1" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-61,169.3-182.9,237.9"/>
+    <circle class="st25" cx="412.3" cy="900.1" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-63.1,167.6-189.4,232.7"/>
+    <circle class="st25" cx="405.8" cy="894.9" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-65.3,165.8-195.8,227.3"/>
+    <circle class="st25" cx="399.4" cy="889.5" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-67.4,163.9-202.1,221.8"/>
+    <circle class="st25" cx="393.1" cy="884" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-69.4,162-208.2,216"/>
+    <circle class="st25" cx="387" cy="878.2" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-71.4,160.1-214.1,210.2"/>
+    <circle class="st25" cx="381.1" cy="872.4" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-73.3,158-219.9,204.1"/>
+    <circle class="st25" cx="375.3" cy="866.3" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-75.2,156-225.5,197.9"/>
+    <circle class="st25" cx="369.7" cy="860.1" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-77,153.8-230.9,191.5"/>
+    <circle class="st25" cx="364.3" cy="853.7" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-78.7,151.7-236.2,185"/>
+    <circle class="st25" cx="359" cy="847.2" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-80.4,149.5-241.3,178.4"/>
+    <circle class="st25" cx="353.9" cy="840.6" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-82,147.2-246.1,171.6"/>
+    <circle class="st25" cx="349.1" cy="833.8" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-83.6,144.9-250.8,164.6"/>
+    <circle class="st25" cx="344.4" cy="826.8" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-85.1,142.5-255.3,157.6"/>
+    <circle class="st25" cx="339.9" cy="819.8" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-86.5,140.1-259.6,150.4"/>
+    <circle class="st25" cx="335.6" cy="812.6" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-87.9,137.7-263.7,143.1"/>
+    <circle class="st25" cx="331.5" cy="805.3" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-89.2,135.2-267.6,135.7"/>
+    <circle class="st25" cx="327.6" cy="797.9" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-90.4,132.7-271.3,128.2"/>
+    <circle class="st25" cx="323.9" cy="790.4" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-91.6,130.2-274.7,120.6"/>
+    <circle class="st25" cx="320.5" cy="782.8" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-92.7,127.6-278,112.9"/>
+    <circle class="st25" cx="317.2" cy="775.1" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-93.7,125-281,105.1"/>
+    <circle class="st25" cx="314.2" cy="767.3" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-94.6,122.4-283.9,97.2"/>
+    <circle class="st25" cx="311.3" cy="759.4" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-95.5,119.8-286.5,89.3"/>
+    <circle class="st25" cx="308.7" cy="751.5" r="1.4"/>
+    <path class="st12" d="M595.2,662.2c0,90-96.3,117.1-288.8,81.2"/>
+    <circle class="st25" cx="306.4" cy="743.4" r="1.4"/>
+    <circle class="st25" cx="595.2" cy="662.2" r="16"/>
+    <path class="st9" d="M682.6,662.2c0-63-60.6-98.1-181.7-105.2"/>
+    <circle class="st30" cx="500.9" cy="557" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-59.4-100-178.3-110.9"/>
+    <path class="st30" d="M504.3,550.4c.5,0,.9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9Z"/>
+    <path class="st9" d="M682.6,662.2c0-63-58.3-101.8-174.8-116.4"/>
+    <circle class="st30" cx="507.8" cy="545.8" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-57-103.6-171-121.8"/>
+    <circle class="st30" cx="511.6" cy="540.4" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-55.7-105.4-167.2-127.1"/>
+    <circle class="st30" cx="515.4" cy="535.1" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-54.4-107.1-163.1-132.2"/>
+    <circle class="st30" cx="519.5" cy="530" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-53-108.7-158.9-137.2"/>
+    <circle class="st30" cx="523.7" cy="525" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-51.5-110.4-154.5-142.1"/>
+    <circle class="st30" cx="528.1" cy="520.1" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-50-112-150-146.9"/>
+    <circle class="st30" cx="532.6" cy="515.3" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-48.5-113.5-145.4-151.5"/>
+    <circle class="st30" cx="537.2" cy="510.7" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-46.9-115-140.6-156"/>
+    <circle class="st30" cx="542" cy="506.2" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-45.2-116.4-135.6-160.3"/>
+    <circle class="st30" cx="547" cy="501.9" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-43.5-117.8-130.6-164.4"/>
+    <circle class="st30" cx="552" cy="497.8" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-41.8-119.1-125.4-168.4"/>
+    <circle class="st30" cx="557.2" cy="493.8" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-40-120.4-120.1-172.3"/>
+    <circle class="st30" cx="562.5" cy="489.9" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-38.2-121.6-114.6-175.9"/>
+    <circle class="st30" cx="568" cy="486.3" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-36.4-122.8-109.1-179.4"/>
+    <circle class="st30" cx="573.5" cy="482.8" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-34.5-123.9-103.4-182.7"/>
+    <circle class="st30" cx="579.2" cy="479.5" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-32.6-125-97.7-185.9"/>
+    <circle class="st30" cx="584.9" cy="476.3" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-30.6-125.9-91.8-188.8"/>
+    <circle class="st30" cx="590.8" cy="473.4" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-28.6-126.9-85.9-191.6"/>
+    <circle class="st30" cx="596.7" cy="470.6" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-26.6-127.7-79.8-194.2"/>
+    <circle class="st30" cx="602.8" cy="468" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-24.6-128.5-73.7-196.6"/>
+    <circle class="st30" cx="608.9" cy="465.6" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-22.5-129.3-67.6-198.8"/>
+    <circle class="st30" cx="615" cy="463.4" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-20.4-129.9-61.3-200.8"/>
+    <circle class="st30" cx="621.3" cy="461.4" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-18.3-130.5-55-202.6"/>
+    <circle class="st30" cx="627.6" cy="459.6" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-16.2-131.1-48.7-204.3"/>
+    <circle class="st30" cx="633.9" cy="457.9" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-14.1-131.6-42.3-205.7"/>
+    <circle class="st30" cx="640.3" cy="456.5" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-11.9-132-35.8-206.9"/>
+    <circle class="st30" cx="646.8" cy="455.3" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-9.8-132.3-29.4-207.9"/>
+    <circle class="st30" cx="653.2" cy="454.3" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-7.6-132.6-22.9-208.7"/>
+    <circle class="st30" cx="659.7" cy="453.5" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-5.4-132.8-16.3-209.4"/>
+    <circle class="st30" cx="666.3" cy="452.8" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-3.3-132.9-9.8-209.8"/>
+    <circle class="st30" cx="672.8" cy="452.4" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63-1.1-133-3.2-210"/>
+    <circle class="st30" cx="679.4" cy="452.2" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,1.1-133,3.3-210"/>
+    <circle class="st30" cx="685.9" cy="452.2" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,3.3-132.9,9.9-209.8"/>
+    <circle class="st30" cx="692.5" cy="452.4" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,5.5-132.8,16.4-209.4"/>
+    <circle class="st30" cx="699" cy="452.8" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,7.6-132.6,22.9-208.7"/>
+    <circle class="st30" cx="705.5" cy="453.5" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,9.8-132.3,29.4-207.9"/>
+    <circle class="st30" cx="712" cy="454.3" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,12-132,35.9-206.9"/>
+    <circle class="st30" cx="718.5" cy="455.3" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,14.1-131.6,42.4-205.7"/>
+    <circle class="st30" cx="725" cy="456.5" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,16.3-131.1,48.8-204.3"/>
+    <circle class="st30" cx="731.4" cy="457.9" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,18.4-130.5,55.1-202.6"/>
+    <circle class="st30" cx="737.7" cy="459.6" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,20.5-129.9,61.4-200.8"/>
+    <circle class="st30" cx="744" cy="461.4" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,22.6-129.3,67.7-198.8"/>
+    <circle class="st30" cx="750.3" cy="463.4" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,24.6-128.5,73.8-196.6"/>
+    <circle class="st30" cx="756.4" cy="465.6" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,26.6-127.7,79.9-194.2"/>
+    <circle class="st30" cx="762.5" cy="468" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,28.7-126.9,86-191.6"/>
+    <circle class="st30" cx="768.6" cy="470.6" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,30.6-125.9,91.9-188.8"/>
+    <circle class="st30" cx="774.5" cy="473.4" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,32.6-125,97.7-185.9"/>
+    <circle class="st30" cx="780.3" cy="476.3" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,34.5-123.9,103.5-182.7"/>
+    <circle class="st30" cx="786.1" cy="479.5" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,36.4-122.8,109.2-179.4"/>
+    <circle class="st30" cx="791.8" cy="482.8" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,38.2-121.6,114.7-175.9"/>
+    <circle class="st30" cx="797.3" cy="486.3" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,40-120.4,120.1-172.3"/>
+    <circle class="st30" cx="802.7" cy="489.9" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,41.8-119.1,125.5-168.4"/>
+    <circle class="st30" cx="808.1" cy="493.8" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,43.6-117.8,130.7-164.4"/>
+    <circle class="st30" cx="813.3" cy="497.8" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,45.2-116.4,135.7-160.3"/>
+    <circle class="st30" cx="818.3" cy="501.9" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,46.9-115,140.7-156"/>
+    <circle class="st30" cx="823.3" cy="506.2" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,48.5-113.5,145.5-151.5"/>
+    <circle class="st30" cx="828.1" cy="510.7" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,50-112,150.1-146.9"/>
+    <circle class="st30" cx="832.7" cy="515.3" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,51.5-110.4,154.6-142.1"/>
+    <circle class="st30" cx="837.2" cy="520.1" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,53-108.7,159-137.2"/>
+    <circle class="st30" cx="841.6" cy="525" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,54.4-107.1,163.2-132.2"/>
+    <circle class="st30" cx="845.8" cy="530" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,55.7-105.4,167.2-127.1"/>
+    <circle class="st30" cx="849.8" cy="535.1" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,57-103.6,171.1-121.8"/>
+    <circle class="st30" cx="853.7" cy="540.4" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,58.3-101.8,174.8-116.4"/>
+    <circle class="st30" cx="857.4" cy="545.8" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,59.5-100,178.4-110.9"/>
+    <circle class="st30" cx="861" cy="551.3" r=".9"/>
+    <path class="st9" d="M682.6,662.2c0-63,60.6-98.1,181.8-105.2"/>
+    <circle class="st30" cx="864.4" cy="557" r=".9"/>
+    <circle class="st27" cx="682.6" cy="662.2" r="2.5"/>
+    <path class="st7" d="M757.4,662.2c0,18,14.1,32.2,42.2,42.7"/>
+    <path class="st31" d="M799.6,704c.5,0,.9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9Z"/>
+    <path class="st7" d="M757.4,662.2c0,18,13.1,33.1,39.4,45.2"/>
+    <circle class="st31" cx="796.8" cy="707.4" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18,12.2,33.9,36.5,47.6"/>
+    <circle class="st31" cx="793.9" cy="709.8" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18,11.2,34.6,33.5,49.8"/>
+    <circle class="st31" cx="790.9" cy="712" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18,10.1,35.3,30.3,51.8"/>
+    <circle class="st31" cx="787.7" cy="714" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18,9,35.9,27,53.6"/>
+    <circle class="st31" cx="784.4" cy="715.8" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18,7.9,36.4,23.6,55.1"/>
+    <circle class="st31" cx="781" cy="717.3" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18,6.7,36.8,20.2,56.5"/>
+    <circle class="st31" cx="777.6" cy="718.7" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18,5.5,37.2,16.6,57.7"/>
+    <circle class="st31" cx="774" cy="719.9" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18,4.3,37.5,13,58.6"/>
+    <circle class="st31" cx="770.4" cy="720.8" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18,3.1,37.8,9.3,59.3"/>
+    <circle class="st31" cx="766.7" cy="721.5" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18,1.9,37.9,5.6,59.7"/>
+    <circle class="st31" cx="763" cy="721.9" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18,.6,38,1.8,60"/>
+    <circle class="st31" cx="759.2" cy="722.2" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18-.6,38-1.9,60"/>
+    <circle class="st31" cx="755.5" cy="722.2" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18-1.9,37.9-5.6,59.7"/>
+    <circle class="st31" cx="751.8" cy="721.9" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18-3.1,37.8-9.3,59.3"/>
+    <circle class="st31" cx="748.1" cy="721.5" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18-4.3,37.5-13,58.6"/>
+    <circle class="st31" cx="744.4" cy="720.8" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18-5.5,37.2-16.6,57.7"/>
+    <circle class="st31" cx="740.8" cy="719.9" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18-6.7,36.8-20.2,56.5"/>
+    <circle class="st31" cx="737.2" cy="718.7" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18-7.9,36.4-23.7,55.1"/>
+    <circle class="st31" cx="733.7" cy="717.3" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18-9,35.9-27.1,53.6"/>
+    <circle class="st31" cx="730.3" cy="715.8" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18-10.1,35.3-30.4,51.8"/>
+    <circle class="st31" cx="727" cy="714" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18-11.2,34.6-33.5,49.8"/>
+    <circle class="st31" cx="723.9" cy="712" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18-12.2,33.9-36.6,47.6"/>
+    <circle class="st31" cx="720.8" cy="709.8" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18-13.2,33.1-39.5,45.2"/>
+    <circle class="st31" cx="717.9" cy="707.4" r=".9"/>
+    <path class="st7" d="M757.4,662.2c0,18-14.1,32.2-42.2,42.7"/>
+    <path class="st31" d="M715.2,704c.5,0,.9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9Z"/>
+    <circle class="st31" cx="757.4" cy="662.2" r="6"/>
+    <path class="st11" d="M867.8,662.2c0-48-36.2-87.1-108.7-117.4"/>
+    <circle class="st30" cx="759.1" cy="544.8" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-35.1-88.1-105.4-120.4"/>
+    <circle class="st30" cx="762.4" cy="541.8" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-34-89.1-101.9-123.3"/>
+    <circle class="st30" cx="765.9" cy="538.9" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-32.8-90-98.4-126.1"/>
+    <circle class="st30" cx="769.4" cy="536.1" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-31.6-91-94.8-128.9"/>
+    <circle class="st30" cx="773" cy="533.3" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-30.4-91.8-91.2-131.5"/>
+    <circle class="st30" cx="776.6" cy="530.7" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-29.1-92.7-87.4-134"/>
+    <circle class="st30" cx="780.4" cy="528.2" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-27.9-93.5-83.6-136.4"/>
+    <circle class="st30" cx="784.2" cy="525.8" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-26.6-94.2-79.7-138.7"/>
+    <circle class="st30" cx="788.1" cy="523.5" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-25.3-95-75.8-140.9"/>
+    <circle class="st30" cx="792" cy="521.3" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-23.9-95.7-71.8-143"/>
+    <circle class="st30" cx="796" cy="519.2" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-22.6-96.3-67.7-145"/>
+    <circle class="st30" cx="800.1" cy="517.2" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-21.2-96.9-63.6-146.8"/>
+    <circle class="st30" cx="804.2" cy="515.4" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-19.8-97.5-59.4-148.5"/>
+    <circle class="st30" cx="808.4" cy="513.7" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-18.4-98.1-55.2-150.2"/>
+    <circle class="st30" cx="812.6" cy="512" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-17-98.6-51-151.7"/>
+    <circle class="st30" cx="816.8" cy="510.5" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-15.6-99-46.7-153"/>
+    <circle class="st30" cx="821.1" cy="509.2" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-14.1-99.4-42.3-154.3"/>
+    <circle class="st30" cx="825.5" cy="507.9" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-12.7-99.8-38-155.4"/>
+    <circle class="st30" cx="829.8" cy="506.8" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-11.2-100.1-33.6-156.4"/>
+    <circle class="st30" cx="834.2" cy="505.8" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-9.7-100.4-29.2-157.3"/>
+    <circle class="st30" cx="838.6" cy="504.9" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-8.2-100.7-24.7-158.1"/>
+    <circle class="st30" cx="843.1" cy="504.1" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-6.7-100.9-20.2-158.7"/>
+    <circle class="st30" cx="847.6" cy="503.5" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-5.3-101.1-15.8-159.2"/>
+    <circle class="st30" cx="852" cy="503" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-3.8-101.2-11.3-159.6"/>
+    <circle class="st30" cx="856.5" cy="502.6" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-2.3-101.3-6.8-159.9"/>
+    <circle class="st30" cx="861" cy="502.3" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48-.8-101.3-2.3-160"/>
+    <circle class="st30" cx="865.5" cy="502.2" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,.8-101.3,2.3-160"/>
+    <circle class="st30" cx="870.1" cy="502.2" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,2.3-101.3,6.8-159.9"/>
+    <circle class="st30" cx="874.6" cy="502.3" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,3.8-101.2,11.3-159.6"/>
+    <circle class="st30" cx="879.1" cy="502.6" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,5.3-101.1,15.8-159.2"/>
+    <circle class="st30" cx="883.6" cy="503" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,6.7-100.9,20.2-158.7"/>
+    <circle class="st30" cx="888" cy="503.5" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,8.2-100.7,24.7-158.1"/>
+    <circle class="st30" cx="892.5" cy="504.1" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,9.7-100.4,29.2-157.3"/>
+    <circle class="st30" cx="897" cy="504.9" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,11.2-100.1,33.6-156.4"/>
+    <circle class="st30" cx="901.4" cy="505.8" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,12.7-99.8,38-155.4"/>
+    <circle class="st30" cx="905.8" cy="506.8" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,14.1-99.4,42.4-154.3"/>
+    <circle class="st30" cx="910.2" cy="507.9" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,15.6-99,46.7-153"/>
+    <circle class="st30" cx="914.5" cy="509.2" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,17-98.6,51-151.7"/>
+    <circle class="st30" cx="918.8" cy="510.5" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,18.4-98.1,55.2-150.2"/>
+    <circle class="st30" cx="923" cy="512" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,19.8-97.5,59.4-148.5"/>
+    <circle class="st30" cx="927.2" cy="513.7" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,21.2-96.9,63.6-146.8"/>
+    <circle class="st30" cx="931.4" cy="515.4" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,22.6-96.3,67.7-145"/>
+    <circle class="st30" cx="935.5" cy="517.2" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,23.9-95.7,71.8-143"/>
+    <circle class="st30" cx="939.6" cy="519.2" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,25.3-95,75.8-140.9"/>
+    <circle class="st30" cx="943.6" cy="521.3" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,26.6-94.2,79.7-138.7"/>
+    <circle class="st30" cx="947.5" cy="523.5" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,27.9-93.5,83.6-136.4"/>
+    <circle class="st30" cx="951.4" cy="525.8" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,29.1-92.7,87.4-134"/>
+    <circle class="st30" cx="955.2" cy="528.2" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,30.4-91.8,91.2-131.5"/>
+    <circle class="st30" cx="959" cy="530.7" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,31.6-91,94.8-128.9"/>
+    <circle class="st30" cx="962.6" cy="533.3" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,32.8-90,98.4-126.1"/>
+    <circle class="st30" cx="966.2" cy="536.1" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,34-89.1,102-123.3"/>
+    <circle class="st30" cx="969.8" cy="538.9" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,35.1-88.1,105.4-120.4"/>
+    <circle class="st30" cx="973.2" cy="541.8" r=".9"/>
+    <path class="st11" d="M867.8,662.2c0-48,36.2-87.1,108.7-117.4"/>
+    <circle class="st30" cx="976.5" cy="544.8" r=".9"/>
+    <circle class="st15" cx="867.8" cy="662.2" r="6"/>
+    <path class="st5" d="M957.7,662.2c0,63,56.1,104.8,168.3,125.5"/>
+    <circle class="st28" cx="1126" cy="787.7" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,54.9,106.4,164.8,130.1"/>
+    <circle class="st28" cx="1122.5" cy="792.3" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,53.7,107.9,161.1,134.7"/>
+    <circle class="st28" cx="1118.8" cy="796.9" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,52.4,109.4,157.3,139.1"/>
+    <circle class="st28" cx="1115" cy="801.3" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,51.1,110.8,153.4,143.4"/>
+    <circle class="st28" cx="1111.1" cy="805.6" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,49.8,112.2,149.4,147.6"/>
+    <circle class="st28" cx="1107.1" cy="809.8" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,48.4,113.6,145.2,151.7"/>
+    <circle class="st28" cx="1102.9" cy="813.9" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,47,114.9,140.9,155.7"/>
+    <circle class="st28" cx="1098.6" cy="817.9" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,45.5,116.2,136.6,159.5"/>
+    <circle class="st28" cx="1094.3" cy="821.7" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,44,117.4,132.1,163.3"/>
+    <circle class="st28" cx="1089.8" cy="825.5" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,42.5,118.6,127.5,166.9"/>
+    <circle class="st28" cx="1085.2" cy="829.1" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,40.9,119.8,122.8,170.3"/>
+    <circle class="st28" cx="1080.5" cy="832.5" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,39.3,120.9,118,173.7"/>
+    <circle class="st28" cx="1075.7" cy="835.9" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,37.7,122,113.2,176.9"/>
+    <circle class="st28" cx="1070.9" cy="839.1" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,36.1,123,108.2,180"/>
+    <circle class="st28" cx="1065.9" cy="842.2" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,34.4,124,103.2,182.9"/>
+    <circle class="st28" cx="1060.9" cy="845.1" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,32.7,124.9,98.1,185.7"/>
+    <circle class="st28" cx="1055.8" cy="847.9" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,31,125.8,92.9,188.3"/>
+    <circle class="st28" cx="1050.6" cy="850.5" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,29.2,126.6,87.6,190.9"/>
+    <circle class="st28" cx="1045.3" cy="853.1" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,27.4,127.4,82.3,193.2"/>
+    <circle class="st28" cx="1040" cy="855.4" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,25.6,128.1,76.9,195.4"/>
+    <circle class="st28" cx="1034.6" cy="857.6" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,23.8,128.8,71.4,197.5"/>
+    <circle class="st28" cx="1029.1" cy="859.7" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,22,129.5,65.9,199.4"/>
+    <circle class="st28" cx="1023.6" cy="861.6" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,20.1,130,60.3,201.1"/>
+    <circle class="st28" cx="1018" cy="863.3" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,18.2,130.6,54.7,202.7"/>
+    <circle class="st28" cx="1012.4" cy="864.9" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,16.4,131.1,49.1,204.2"/>
+    <circle class="st28" cx="1006.8" cy="866.4" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,14.5,131.5,43.4,205.5"/>
+    <circle class="st28" cx="1001.1" cy="867.7" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,12.6,131.9,37.7,206.6"/>
+    <circle class="st28" cx="995.4" cy="868.8" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,10.6,132.2,31.9,207.6"/>
+    <circle class="st28" cx="989.6" cy="869.8" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,8.7,132.5,26.2,208.4"/>
+    <circle class="st28" cx="983.9" cy="870.6" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,6.8,132.7,20.4,209"/>
+    <circle class="st28" cx="978.1" cy="871.2" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,4.9,132.8,14.6,209.5"/>
+    <circle class="st28" cx="972.3" cy="871.7" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,2.9,132.9,8.7,209.8"/>
+    <circle class="st28" cx="966.4" cy="872" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63,1,133,2.9,210"/>
+    <circle class="st28" cx="960.6" cy="872.2" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-1,133-2.9,210"/>
+    <circle class="st28" cx="954.8" cy="872.2" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-2.9,132.9-8.8,209.8"/>
+    <circle class="st28" cx="948.9" cy="872" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-4.9,132.8-14.6,209.5"/>
+    <circle class="st28" cx="943.1" cy="871.7" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-6.8,132.7-20.4,209"/>
+    <circle class="st28" cx="937.3" cy="871.2" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-8.7,132.5-26.2,208.4"/>
+    <circle class="st28" cx="931.5" cy="870.6" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-10.7,132.2-32,207.6"/>
+    <circle class="st28" cx="925.7" cy="869.8" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-12.6,131.9-37.7,206.6"/>
+    <circle class="st28" cx="920" cy="868.8" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-14.5,131.5-43.4,205.5"/>
+    <circle class="st28" cx="914.3" cy="867.7" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-16.4,131.1-49.1,204.2"/>
+    <circle class="st28" cx="908.6" cy="866.4" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-18.3,130.6-54.8,202.7"/>
+    <circle class="st28" cx="902.9" cy="864.9" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-20.1,130-60.4,201.1"/>
+    <circle class="st28" cx="897.3" cy="863.3" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-22,129.5-65.9,199.4"/>
+    <circle class="st28" cx="891.8" cy="861.6" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-23.8,128.8-71.4,197.5"/>
+    <circle class="st28" cx="886.3" cy="859.7" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-25.6,128.1-76.9,195.4"/>
+    <circle class="st28" cx="880.8" cy="857.6" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-27.4,127.4-82.3,193.2"/>
+    <circle class="st28" cx="875.4" cy="855.4" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-29.2,126.6-87.6,190.9"/>
+    <circle class="st28" cx="870.1" cy="853.1" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-31,125.8-92.9,188.3"/>
+    <circle class="st28" cx="864.8" cy="850.5" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-32.7,124.9-98.1,185.7"/>
+    <circle class="st28" cx="859.6" cy="847.9" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-34.4,124-103.2,182.9"/>
+    <circle class="st28" cx="854.5" cy="845.1" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-36.1,123-108.2,180"/>
+    <circle class="st28" cx="849.5" cy="842.2" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-37.7,122-113.2,176.9"/>
+    <circle class="st28" cx="844.5" cy="839.1" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-39.4,120.9-118.1,173.7"/>
+    <circle class="st28" cx="839.6" cy="835.9" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-40.9,119.8-122.8,170.3"/>
+    <circle class="st28" cx="834.9" cy="832.5" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-42.5,118.6-127.5,166.9"/>
+    <circle class="st28" cx="830.2" cy="829.1" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-44,117.4-132.1,163.3"/>
+    <circle class="st28" cx="825.6" cy="825.5" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-45.5,116.2-136.6,159.5"/>
+    <circle class="st28" cx="821.1" cy="821.7" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-47,114.9-141,155.7"/>
+    <circle class="st28" cx="816.7" cy="817.9" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-48.4,113.6-145.2,151.7"/>
+    <circle class="st28" cx="812.5" cy="813.9" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-49.8,112.2-149.4,147.6"/>
+    <circle class="st28" cx="808.3" cy="809.8" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-51.1,110.8-153.4,143.4"/>
+    <circle class="st28" cx="804.3" cy="805.6" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-52.4,109.4-157.3,139.1"/>
+    <circle class="st28" cx="800.4" cy="801.3" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-53.7,107.9-161.1,134.7"/>
+    <circle class="st28" cx="796.6" cy="796.9" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-54.9,106.4-164.8,130.1"/>
+    <circle class="st28" cx="792.9" cy="792.3" r="1.4"/>
+    <path class="st5" d="M957.7,662.2c0,63-56.1,104.8-168.4,125.5"/>
+    <circle class="st28" cx="789.3" cy="787.7" r="1.4"/>
+    <circle class="st28" cx="957.7" cy="662.2" r="13"/>
+    <path class="st6" d="M1079,662.2c0-90-70.9-160.5-212.7-211.5"/>
+    <circle class="st26" cx="866.3" cy="450.7" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-69.7-161.7-209.1-215.1"/>
+    <circle class="st26" cx="869.9" cy="447.1" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-68.5-162.9-205.4-218.6"/>
+    <circle class="st26" cx="873.6" cy="443.6" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-67.2-164-201.7-222.1"/>
+    <circle class="st26" cx="877.3" cy="440.1" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-66-165.2-197.9-225.5"/>
+    <circle class="st26" cx="881.1" cy="436.7" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-64.7-166.3-194-228.8"/>
+    <circle class="st26" cx="885" cy="433.4" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-63.4-167.3-190.1-232"/>
+    <circle class="st26" cx="888.9" cy="430.2" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-62.1-168.4-186.2-235.2"/>
+    <circle class="st26" cx="892.8" cy="427" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-60.7-169.5-182.2-238.4"/>
+    <circle class="st26" cx="896.8" cy="423.8" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-59.4-170.5-178.1-241.4"/>
+    <circle class="st26" cx="900.9" cy="420.8" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-58-171.5-174-244.4"/>
+    <circle class="st26" cx="905" cy="417.8" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-56.6-172.4-169.8-247.3"/>
+    <circle class="st26" cx="909.2" cy="414.9" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-55.2-173.4-165.6-250.1"/>
+    <circle class="st26" cx="913.4" cy="412.1" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-53.8-174.3-161.3-252.9"/>
+    <circle class="st26" cx="917.7" cy="409.3" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-52.3-175.2-157-255.6"/>
+    <circle class="st26" cx="922" cy="406.6" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-50.9-176.1-152.7-258.2"/>
+    <circle class="st26" cx="926.3" cy="404" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-49.4-176.9-148.3-260.8"/>
+    <circle class="st26" cx="930.7" cy="401.4" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-47.9-177.8-143.8-263.3"/>
+    <circle class="st26" cx="935.2" cy="398.9" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-46.4-178.6-139.3-265.7"/>
+    <circle class="st26" cx="939.7" cy="396.5" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-44.9-179.3-134.8-268"/>
+    <circle class="st26" cx="944.2" cy="394.2" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-43.4-180.1-130.3-270.2"/>
+    <circle class="st26" cx="948.7" cy="392" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-41.9-180.8-125.7-272.4"/>
+    <circle class="st26" cx="953.3" cy="389.8" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-40.3-181.5-121-274.5"/>
+    <circle class="st26" cx="958" cy="387.7" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-38.8-182.2-116.3-276.5"/>
+    <circle class="st26" cx="962.7" cy="385.7" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-37.2-182.8-111.6-278.4"/>
+    <circle class="st26" cx="967.4" cy="383.8" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-35.6-183.4-106.9-280.3"/>
+    <circle class="st26" cx="972.1" cy="381.9" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-34-184-102.1-282.1"/>
+    <circle class="st26" cx="976.9" cy="380.1" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-32.4-184.6-97.3-283.8"/>
+    <circle class="st26" cx="981.7" cy="378.4" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-30.8-185.1-92.5-285.4"/>
+    <circle class="st26" cx="986.5" cy="376.8" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-29.2-185.6-87.7-286.9"/>
+    <circle class="st26" cx="991.3" cy="375.3" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-27.6-186.1-82.8-288.3"/>
+    <circle class="st26" cx="996.2" cy="373.9" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-26-186.6-77.9-289.7"/>
+    <circle class="st26" cx="1001.1" cy="372.5" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-24.3-187-73-291"/>
+    <circle class="st26" cx="1006" cy="371.2" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-22.7-187.4-68-292.2"/>
+    <circle class="st26" cx="1011" cy="370" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-21-187.8-63.1-293.3"/>
+    <circle class="st26" cx="1015.9" cy="368.9" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-19.4-188.1-58.1-294.3"/>
+    <circle class="st26" cx="1020.9" cy="367.9" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-17.7-188.4-53.1-295.3"/>
+    <circle class="st26" cx="1025.9" cy="366.9" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-16-188.7-48.1-296.1"/>
+    <circle class="st26" cx="1030.9" cy="366.1" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-14.4-189-43.1-296.9"/>
+    <circle class="st26" cx="1035.9" cy="365.3" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-12.7-189.2-38-297.6"/>
+    <circle class="st26" cx="1041" cy="364.6" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-11-189.4-33-298.2"/>
+    <circle class="st26" cx="1046" cy="364" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-9.3-189.6-27.9-298.7"/>
+    <circle class="st26" cx="1051.1" cy="363.5" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-7.6-189.7-22.8-299.1"/>
+    <circle class="st26" cx="1056.2" cy="363.1" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-5.9-189.8-17.8-299.5"/>
+    <circle class="st26" cx="1061.2" cy="362.7" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-4.2-189.9-12.7-299.7"/>
+    <circle class="st26" cx="1066.3" cy="362.5" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-2.5-190-7.6-299.9"/>
+    <circle class="st26" cx="1071.4" cy="362.3" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90-.8-190-2.5-300"/>
+    <circle class="st26" cx="1076.5" cy="362.2" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,.9-190,2.6-300"/>
+    <circle class="st26" cx="1081.6" cy="362.2" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,2.5-190,7.6-299.9"/>
+    <circle class="st26" cx="1086.6" cy="362.3" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,4.2-189.9,12.7-299.7"/>
+    <circle class="st26" cx="1091.7" cy="362.5" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,5.9-189.8,17.8-299.5"/>
+    <circle class="st26" cx="1096.8" cy="362.7" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,7.6-189.7,22.9-299.1"/>
+    <circle class="st26" cx="1101.9" cy="363.1" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,9.3-189.6,27.9-298.7"/>
+    <circle class="st26" cx="1106.9" cy="363.5" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,11-189.4,33-298.2"/>
+    <circle class="st26" cx="1112" cy="364" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,12.7-189.2,38.1-297.6"/>
+    <circle class="st26" cx="1117.1" cy="364.6" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,14.4-189,43.1-296.9"/>
+    <circle class="st26" cx="1122.1" cy="365.3" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,16-188.7,48.1-296.1"/>
+    <circle class="st26" cx="1127.1" cy="366.1" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,17.7-188.4,53.1-295.3"/>
+    <circle class="st26" cx="1132.1" cy="366.9" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,19.4-188.1,58.1-294.3"/>
+    <circle class="st26" cx="1137.1" cy="367.9" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,21-187.8,63.1-293.3"/>
+    <circle class="st26" cx="1142.1" cy="368.9" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,22.7-187.4,68.1-292.2"/>
+    <circle class="st26" cx="1147.1" cy="370" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,24.3-187,73-291"/>
+    <circle class="st26" cx="1152" cy="371.2" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,26-186.6,77.9-289.7"/>
+    <circle class="st26" cx="1156.9" cy="372.5" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,27.6-186.1,82.8-288.3"/>
+    <circle class="st26" cx="1161.8" cy="373.9" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,29.2-185.6,87.7-286.9"/>
+    <circle class="st26" cx="1166.7" cy="375.3" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,30.9-185.1,92.6-285.4"/>
+    <circle class="st26" cx="1171.6" cy="376.8" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,32.5-184.6,97.4-283.8"/>
+    <circle class="st26" cx="1176.4" cy="378.4" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,34.1-184,102.2-282.1"/>
+    <circle class="st26" cx="1181.2" cy="380.1" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,35.6-183.4,106.9-280.3"/>
+    <circle class="st26" cx="1185.9" cy="381.9" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,37.2-182.8,111.7-278.4"/>
+    <circle class="st26" cx="1190.7" cy="383.8" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,38.8-182.2,116.4-276.5"/>
+    <circle class="st26" cx="1195.4" cy="385.7" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,40.3-181.5,121-274.5"/>
+    <circle class="st26" cx="1200" cy="387.7" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,41.9-180.8,125.7-272.4"/>
+    <circle class="st26" cx="1204.7" cy="389.8" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,43.4-180.1,130.3-270.2"/>
+    <circle class="st26" cx="1209.3" cy="392" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,44.9-179.3,134.8-268"/>
+    <circle class="st26" cx="1213.8" cy="394.2" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,46.5-178.6,139.4-265.7"/>
+    <circle class="st26" cx="1218.4" cy="396.5" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,48-177.8,143.9-263.3"/>
+    <circle class="st26" cx="1222.9" cy="398.9" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,49.4-176.9,148.3-260.8"/>
+    <circle class="st26" cx="1227.3" cy="401.4" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,50.9-176.1,152.7-258.2"/>
+    <circle class="st26" cx="1231.7" cy="404" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,52.3-175.2,157-255.6"/>
+    <circle class="st26" cx="1236" cy="406.6" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,53.8-174.3,161.4-252.9"/>
+    <circle class="st26" cx="1240.4" cy="409.3" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,55.2-173.4,165.6-250.1"/>
+    <circle class="st26" cx="1244.6" cy="412.1" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,56.6-172.4,169.8-247.3"/>
+    <circle class="st26" cx="1248.8" cy="414.9" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,58-171.5,174-244.4"/>
+    <circle class="st26" cx="1253" cy="417.8" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,59.4-170.5,178.1-241.4"/>
+    <circle class="st26" cx="1257.1" cy="420.8" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,60.7-169.5,182.2-238.4"/>
+    <circle class="st26" cx="1261.2" cy="423.8" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,62.1-168.4,186.2-235.2"/>
+    <circle class="st26" cx="1265.2" cy="427" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,63.4-167.3,190.2-232"/>
+    <circle class="st26" cx="1269.2" cy="430.2" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,64.7-166.3,194.1-228.8"/>
+    <circle class="st26" cx="1273.1" cy="433.4" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,66-165.2,197.9-225.5"/>
+    <circle class="st26" cx="1276.9" cy="436.7" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,67.2-164,201.7-222.1"/>
+    <circle class="st26" cx="1280.7" cy="440.1" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,68.5-162.9,205.4-218.6"/>
+    <circle class="st26" cx="1284.4" cy="443.6" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,69.7-161.7,209.1-215.1"/>
+    <circle class="st26" cx="1288.1" cy="447.1" r=".9"/>
+    <path class="st6" d="M1079,662.2c0-90,70.9-160.5,212.7-211.5"/>
+    <circle class="st26" cx="1291.7" cy="450.7" r=".9"/>
+    <circle class="st27" cx="1079" cy="662.2" r="2.5"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9,29.2,42.2,87.7,39.7"/>
+    <circle class="st27" cx="1245.4" cy="701.9" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9,27.9,44.8,83.7,47.6"/>
+    <circle class="st27" cx="1241.4" cy="709.8" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9,26.4,47.3,79.1,55.1"/>
+    <circle class="st27" cx="1236.7" cy="717.4" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9,24.6,49.7,73.8,62.2"/>
+    <circle class="st27" cx="1231.4" cy="724.4" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9,22.6,51.8,67.7,68.6"/>
+    <path class="st27" d="M1225.3,729.4c.8,0,1.4.6,1.4,1.4s-.6,1.4-1.4,1.4-1.4-.6-1.4-1.4.6-1.4,1.4-1.4Z"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9,20.4,53.8,61.1,74.6"/>
+    <circle class="st27" cx="1218.7" cy="736.8" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9,18,55.5,54,79.9"/>
+    <circle class="st27" cx="1211.7" cy="742.1" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9,15.5,57,46.4,84.4"/>
+    <circle class="st27" cx="1204.1" cy="746.6" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9,12.9,58.4,38.6,88.4"/>
+    <circle class="st27" cx="1196.2" cy="750.6" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9,10.1,59.4,30.4,91.4"/>
+    <circle class="st27" cx="1188" cy="753.7" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9,7.3,60.2,21.9,93.8"/>
+    <circle class="st27" cx="1179.5" cy="756.1" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9,4.4,60.7,13.2,95.5"/>
+    <circle class="st27" cx="1170.9" cy="757.7" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9,1.4,61,4.3,96.3"/>
+    <circle class="st27" cx="1162" cy="758.5" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9-1.5,61-4.5,96.3"/>
+    <circle class="st27" cx="1153.2" cy="758.5" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9-4.4,60.7-13.3,95.5"/>
+    <circle class="st27" cx="1144.3" cy="757.7" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9-7.3,60.2-22,93.8"/>
+    <circle class="st27" cx="1135.7" cy="756.1" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9-10.2,59.4-30.5,91.4"/>
+    <circle class="st27" cx="1127.1" cy="753.7" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9-12.9,58.4-38.7,88.4"/>
+    <circle class="st27" cx="1118.9" cy="750.6" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9-15.5,57-46.6,84.4"/>
+    <circle class="st27" cx="1111.1" cy="746.6" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9-18.1,55.5-54.2,79.9"/>
+    <circle class="st27" cx="1103.5" cy="742.1" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9-20.4,53.8-61.2,74.6"/>
+    <circle class="st27" cx="1096.5" cy="736.8" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9-22.6,51.8-67.8,68.6"/>
+    <path class="st27" d="M1089.9,729.4c.8,0,1.4.6,1.4,1.4s-.6,1.4-1.4,1.4-1.4-.6-1.4-1.4.6-1.4,1.4-1.4Z"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9-24.6,49.7-73.8,62.2"/>
+    <circle class="st27" cx="1083.9" cy="724.4" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9-26.4,47.3-79.2,55.1"/>
+    <circle class="st27" cx="1078.5" cy="717.4" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9-28,44.8-83.9,47.6"/>
+    <circle class="st27" cx="1073.8" cy="709.8" r="1.4"/>
+    <path class="st2" d="M1157.7,662.2c0,28.9-29.3,42.2-87.9,39.7"/>
+    <circle class="st27" cx="1069.8" cy="701.9" r="1.4"/>
+    <circle class="st17" cx="1157.6" cy="662.2" r="6"/>
+    <path class="st1" d="M1265.6,662.2c0-78-50.6-148.4-151.7-211.2"/>
+    <circle class="st22" cx="1113.9" cy="451" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-49.5-149.2-148.4-213.5"/>
+    <circle class="st22" cx="1117.2" cy="448.7" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-48.4-149.9-145.1-215.8"/>
+    <circle class="st22" cx="1120.5" cy="446.4" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-47.3-150.7-141.8-218"/>
+    <circle class="st22" cx="1123.8" cy="444.2" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-46.1-151.4-138.4-220.1"/>
+    <circle class="st22" cx="1127.2" cy="442.1" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-45-152.1-135-222.2"/>
+    <circle class="st22" cx="1130.6" cy="440" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-43.9-152.8-131.6-224.3"/>
+    <circle class="st22" cx="1134" cy="437.9" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-42.7-153.4-128.1-226.3"/>
+    <circle class="st22" cx="1137.5" cy="435.9" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-41.5-154.1-124.6-228.2"/>
+    <circle class="st22" cx="1141" cy="434" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-40.4-154.7-121.1-230.1"/>
+    <circle class="st22" cx="1144.5" cy="432.1" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-39.2-155.3-117.5-231.9"/>
+    <circle class="st22" cx="1148.1" cy="430.3" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-38-155.9-113.9-233.7"/>
+    <circle class="st22" cx="1151.7" cy="428.5" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-36.8-156.5-110.3-235.4"/>
+    <circle class="st22" cx="1155.3" cy="426.8" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-35.6-157-106.7-237.1"/>
+    <circle class="st22" cx="1158.9" cy="425.1" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-34.3-157.6-103-238.7"/>
+    <circle class="st22" cx="1162.6" cy="423.5" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-33.1-158.1-99.4-240.3"/>
+    <circle class="st22" cx="1166.2" cy="421.9" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-31.9-158.6-95.7-241.8"/>
+    <circle class="st22" cx="1169.9" cy="420.4" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-30.6-159.1-91.9-243.2"/>
+    <circle class="st22" cx="1173.7" cy="419" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-29.4-159.5-88.2-244.6"/>
+    <circle class="st22" cx="1177.4" cy="417.6" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-28.1-160-84.4-245.9"/>
+    <circle class="st22" cx="1181.2" cy="416.3" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-26.9-160.4-80.6-247.2"/>
+    <circle class="st22" cx="1185" cy="415" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-25.6-160.8-76.8-248.4"/>
+    <circle class="st22" cx="1188.8" cy="413.8" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-24.3-161.2-73-249.6"/>
+    <circle class="st22" cx="1192.6" cy="412.6" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-23-161.5-69.1-250.6"/>
+    <circle class="st22" cx="1196.5" cy="411.6" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-21.8-161.9-65.3-251.7"/>
+    <circle class="st22" cx="1200.3" cy="410.5" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-20.5-162.2-61.4-252.7"/>
+    <circle class="st22" cx="1204.2" cy="409.5" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-19.2-162.5-57.5-253.6"/>
+    <circle class="st22" cx="1208.1" cy="408.6" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-17.9-162.8-53.6-254.4"/>
+    <circle class="st22" cx="1212" cy="407.8" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-16.6-163.1-49.7-255.2"/>
+    <circle class="st22" cx="1215.9" cy="407" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-15.3-163.3-45.8-255.9"/>
+    <circle class="st22" cx="1219.8" cy="406.3" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-13.9-163.5-41.8-256.6"/>
+    <circle class="st22" cx="1223.8" cy="405.6" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-12.6-163.7-37.9-257.2"/>
+    <circle class="st22" cx="1227.7" cy="405" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-11.3-163.9-33.9-257.8"/>
+    <circle class="st22" cx="1231.7" cy="404.4" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-10-164.1-29.9-258.3"/>
+    <circle class="st22" cx="1235.7" cy="403.9" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-8.7-164.2-26-258.7"/>
+    <circle class="st22" cx="1239.6" cy="403.5" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-7.3-164.4-22-259.1"/>
+    <circle class="st22" cx="1243.6" cy="403.1" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-6-164.5-18-259.4"/>
+    <circle class="st22" cx="1247.6" cy="402.8" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-4.7-164.5-14-259.6"/>
+    <circle class="st22" cx="1251.6" cy="402.6" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-3.3-164.6-10-259.8"/>
+    <circle class="st22" cx="1255.6" cy="402.4" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-2-164.6-6-259.9"/>
+    <circle class="st22" cx="1259.6" cy="402.3" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78-.7-164.7-2-260"/>
+    <circle class="st22" cx="1263.6" cy="402.2" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,.7-164.7,2-260"/>
+    <circle class="st22" cx="1267.6" cy="402.2" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,2-164.6,6-259.9"/>
+    <circle class="st22" cx="1271.6" cy="402.3" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,3.3-164.6,10-259.8"/>
+    <circle class="st22" cx="1275.6" cy="402.4" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,4.7-164.5,14-259.6"/>
+    <circle class="st22" cx="1279.6" cy="402.6" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,6-164.5,18-259.4"/>
+    <circle class="st22" cx="1283.6" cy="402.8" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,7.3-164.4,21.9-259.1"/>
+    <circle class="st22" cx="1287.5" cy="403.1" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,8.6-164.2,25.9-258.7"/>
+    <circle class="st22" cx="1291.5" cy="403.5" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,10-164.1,29.9-258.3"/>
+    <circle class="st22" cx="1295.5" cy="403.9" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,11.3-163.9,33.9-257.8"/>
+    <circle class="st22" cx="1299.5" cy="404.4" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,12.6-163.7,37.8-257.2"/>
+    <circle class="st22" cx="1303.4" cy="405" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,13.9-163.5,41.8-256.6"/>
+    <circle class="st22" cx="1307.4" cy="405.6" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,15.2-163.3,45.7-255.9"/>
+    <circle class="st22" cx="1311.3" cy="406.3" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,16.5-163.1,49.6-255.2"/>
+    <circle class="st22" cx="1315.2" cy="407" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,17.9-162.8,53.6-254.4"/>
+    <circle class="st22" cx="1319.2" cy="407.8" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,19.2-162.5,57.5-253.6"/>
+    <circle class="st22" cx="1323.1" cy="408.6" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,20.5-162.2,61.4-252.7"/>
+    <circle class="st22" cx="1327" cy="409.5" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,21.7-161.9,65.2-251.7"/>
+    <circle class="st22" cx="1330.8" cy="410.5" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,23-161.5,69.1-250.6"/>
+    <circle class="st22" cx="1334.7" cy="411.6" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,24.3-161.2,72.9-249.6"/>
+    <circle class="st22" cx="1338.5" cy="412.6" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,25.6-160.8,76.8-248.4"/>
+    <circle class="st22" cx="1342.4" cy="413.8" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,26.9-160.4,80.6-247.2"/>
+    <circle class="st22" cx="1346.2" cy="415" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,28.1-160,84.4-245.9"/>
+    <circle class="st22" cx="1350" cy="416.3" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,29.4-159.5,88.1-244.6"/>
+    <circle class="st22" cx="1353.7" cy="417.6" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,30.6-159.1,91.9-243.2"/>
+    <circle class="st22" cx="1357.5" cy="419" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,31.9-158.6,95.6-241.8"/>
+    <circle class="st22" cx="1361.2" cy="420.4" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,33.1-158.1,99.3-240.3"/>
+    <circle class="st22" cx="1364.9" cy="421.9" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,34.3-157.6,103-238.7"/>
+    <circle class="st22" cx="1368.6" cy="423.5" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,35.6-157,106.7-237.1"/>
+    <circle class="st22" cx="1372.3" cy="425.1" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,36.8-156.5,110.3-235.4"/>
+    <circle class="st22" cx="1375.9" cy="426.8" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,38-155.9,113.9-233.7"/>
+    <circle class="st22" cx="1379.5" cy="428.5" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,39.2-155.3,117.5-231.9"/>
+    <circle class="st22" cx="1383.1" cy="430.3" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,40.3-154.7,121-230.1"/>
+    <circle class="st22" cx="1386.6" cy="432.1" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,41.5-154.1,124.6-228.2"/>
+    <circle class="st22" cx="1390.2" cy="434" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,42.7-153.4,128-226.3"/>
+    <circle class="st22" cx="1393.6" cy="435.9" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,43.8-152.8,131.5-224.3"/>
+    <circle class="st22" cx="1397.1" cy="437.9" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,45-152.1,134.9-222.2"/>
+    <circle class="st22" cx="1400.5" cy="440" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,46.1-151.4,138.3-220.1"/>
+    <circle class="st22" cx="1403.9" cy="442.1" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,47.2-150.7,141.7-218"/>
+    <circle class="st22" cx="1407.3" cy="444.2" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,48.3-149.9,145-215.8"/>
+    <circle class="st22" cx="1410.6" cy="446.4" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,49.4-149.2,148.3-213.5"/>
+    <circle class="st22" cx="1413.9" cy="448.7" r="1.4"/>
+    <path class="st1" d="M1265.6,662.2c0-78,50.5-148.4,151.6-211.2"/>
+    <circle class="st22" cx="1417.2" cy="451" r="1.4"/>
+    <circle class="st22" cx="1265.6" cy="662.2" r="14.7"/>
+    <path class="st1" d="M1338.8,662.2c0,18,19.2,23.4,57.7,16.3"/>
+    <circle class="st22" cx="1396.5" cy="678.5" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18,18.6,25.4,55.7,22.2"/>
+    <circle class="st22" cx="1394.5" cy="684.4" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18,17.7,27.3,53.1,27.9"/>
+    <circle class="st22" cx="1391.9" cy="690.1" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18,16.7,29.1,50,33.2"/>
+    <circle class="st22" cx="1388.8" cy="695.4" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18,15.4,30.7,46.3,38.2"/>
+    <circle class="st22" cx="1385.1" cy="700.4" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18,14,32.3,42.1,42.8"/>
+    <path class="st22" d="M1380.9,704.1c.5,0,.9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9Z"/>
+    <path class="st1" d="M1338.8,662.2c0,18,12.5,33.6,37.4,46.9"/>
+    <circle class="st22" cx="1376.2" cy="709.1" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18,10.8,34.8,32.4,50.5"/>
+    <circle class="st22" cx="1371.2" cy="712.7" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18,9,35.9,27,53.6"/>
+    <circle class="st22" cx="1365.8" cy="715.8" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18,7.1,36.7,21.3,56.1"/>
+    <circle class="st22" cx="1360.1" cy="718.3" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18,5.1,37.3,15.4,58"/>
+    <circle class="st22" cx="1354.2" cy="720.2" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18,3.1,37.8,9.3,59.3"/>
+    <circle class="st22" cx="1348.1" cy="721.5" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18,1,38,3.1,59.9"/>
+    <circle class="st22" cx="1341.9" cy="722.1" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18-1,38-3.1,59.9"/>
+    <circle class="st22" cx="1335.7" cy="722.1" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18-3.1,37.8-9.3,59.3"/>
+    <circle class="st22" cx="1329.5" cy="721.5" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18-5.1,37.3-15.4,58"/>
+    <circle class="st22" cx="1323.4" cy="720.2" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18-7.1,36.7-21.3,56.1"/>
+    <circle class="st22" cx="1317.5" cy="718.3" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18-9,35.9-27,53.6"/>
+    <circle class="st22" cx="1311.8" cy="715.8" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18-10.8,34.8-32.4,50.5"/>
+    <circle class="st22" cx="1306.4" cy="712.7" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18-12.5,33.6-37.4,46.9"/>
+    <circle class="st22" cx="1301.4" cy="709.1" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18-14,32.3-42.1,42.8"/>
+    <path class="st22" d="M1296.7,704.1c.5,0,.9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9Z"/>
+    <path class="st1" d="M1338.8,662.2c0,18-15.4,30.7-46.3,38.2"/>
+    <circle class="st22" cx="1292.5" cy="700.4" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18-16.7,29.1-50,33.2"/>
+    <circle class="st22" cx="1288.8" cy="695.4" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18-17.7,27.3-53.2,27.9"/>
+    <circle class="st22" cx="1285.6" cy="690.1" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18-18.6,25.4-55.8,22.2"/>
+    <circle class="st22" cx="1283" cy="684.4" r=".9"/>
+    <path class="st1" d="M1338.8,662.2c0,18-19.3,23.4-57.8,16.3"/>
+    <circle class="st22" cx="1281" cy="678.5" r=".9"/>
+    <circle class="st17" cx="1338.8" cy="662.2" r="6"/>
+    <path class="st2" d="M1429.7,662.2c0-78-76.5-118.7-229.5-122.1"/>
+    <circle class="st27" cx="1200.2" cy="540.1" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-75.4-120.7-226.2-128.2"/>
+    <circle class="st27" cx="1203.5" cy="534" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-74.2-122.7-222.7-134.2"/>
+    <circle class="st27" cx="1207" cy="528" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-73-124.7-219-140.1"/>
+    <circle class="st27" cx="1210.7" cy="522.1" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-71.7-126.6-215.2-145.9"/>
+    <circle class="st27" cx="1214.5" cy="516.3" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-70.4-128.5-211.2-151.6"/>
+    <circle class="st27" cx="1218.5" cy="510.6" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-69-130.4-207.1-157.2"/>
+    <circle class="st27" cx="1222.6" cy="505" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-67.6-132.2-202.8-162.6"/>
+    <circle class="st27" cx="1226.9" cy="499.6" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-66.1-134-198.4-168"/>
+    <circle class="st27" cx="1231.3" cy="494.2" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-64.6-135.7-193.9-173.2"/>
+    <circle class="st27" cx="1235.8" cy="489" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-63.1-137.5-189.2-178.4"/>
+    <circle class="st27" cx="1240.5" cy="483.8" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-61.4-139.1-184.3-183.3"/>
+    <circle class="st27" cx="1245.4" cy="478.9" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-59.8-140.7-179.4-188.2"/>
+    <circle class="st27" cx="1250.3" cy="474" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-58.1-142.3-174.3-192.9"/>
+    <circle class="st27" cx="1255.4" cy="469.3" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-56.4-143.8-169.1-197.5"/>
+    <circle class="st27" cx="1260.6" cy="464.7" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-54.6-145.3-163.7-202"/>
+    <circle class="st27" cx="1266" cy="460.2" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-52.8-146.8-158.3-206.3"/>
+    <circle class="st27" cx="1271.4" cy="455.9" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-50.9-148.1-152.7-210.4"/>
+    <circle class="st27" cx="1277" cy="451.8" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-49-149.5-147-214.4"/>
+    <circle class="st27" cx="1282.7" cy="447.8" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-47.1-150.8-141.2-218.3"/>
+    <circle class="st27" cx="1288.5" cy="443.9" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-45.1-152-135.4-222"/>
+    <circle class="st27" cx="1294.3" cy="440.2" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-43.1-153.2-129.4-225.5"/>
+    <circle class="st27" cx="1300.3" cy="436.7" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-41.1-154.3-123.3-228.9"/>
+    <circle class="st27" cx="1306.4" cy="433.3" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-39.1-155.4-117.2-232.1"/>
+    <circle class="st27" cx="1312.5" cy="430.1" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-37-156.4-110.9-235.1"/>
+    <circle class="st27" cx="1318.8" cy="427.1" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-34.9-157.3-104.6-238"/>
+    <circle class="st27" cx="1325.1" cy="424.2" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-32.7-158.2-98.2-240.7"/>
+    <circle class="st27" cx="1331.5" cy="421.5" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-30.6-159.1-91.7-243.3"/>
+    <circle class="st27" cx="1338" cy="418.9" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-28.4-159.9-85.2-245.6"/>
+    <circle class="st27" cx="1344.5" cy="416.6" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-26.2-160.6-78.6-247.8"/>
+    <circle class="st27" cx="1351.1" cy="414.4" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-24-161.3-72-249.8"/>
+    <circle class="st27" cx="1357.7" cy="412.4" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-21.8-161.9-65.3-251.7"/>
+    <circle class="st27" cx="1364.4" cy="410.5" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-19.5-162.4-58.5-253.3"/>
+    <circle class="st27" cx="1371.2" cy="408.9" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-17.2-162.9-51.7-254.8"/>
+    <circle class="st27" cx="1378" cy="407.4" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-15-163.4-44.9-256.1"/>
+    <circle class="st27" cx="1384.8" cy="406.1" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-12.7-163.7-38-257.2"/>
+    <circle class="st27" cx="1391.7" cy="405" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-10.4-164-31.2-258.1"/>
+    <circle class="st27" cx="1398.5" cy="404.1" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-8.1-164.3-24.2-258.9"/>
+    <circle class="st27" cx="1405.5" cy="403.3" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-5.8-164.5-17.3-259.4"/>
+    <circle class="st27" cx="1412.4" cy="402.8" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-3.5-164.6-10.4-259.8"/>
+    <circle class="st27" cx="1419.3" cy="402.4" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78-1.1-164.7-3.4-260"/>
+    <circle class="st27" cx="1426.3" cy="402.2" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,1.2-164.7,3.5-260"/>
+    <circle class="st27" cx="1433.2" cy="402.2" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,3.5-164.6,10.4-259.8"/>
+    <circle class="st27" cx="1440.1" cy="402.4" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,5.8-164.5,17.4-259.4"/>
+    <circle class="st27" cx="1447.1" cy="402.8" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,8.1-164.3,24.3-258.9"/>
+    <circle class="st27" cx="1454" cy="403.3" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,10.4-164,31.2-258.1"/>
+    <circle class="st27" cx="1460.9" cy="404.1" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,12.7-163.7,38.1-257.2"/>
+    <circle class="st27" cx="1467.8" cy="405" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,15-163.4,45-256.1"/>
+    <circle class="st27" cx="1474.7" cy="406.1" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,17.3-162.9,51.8-254.8"/>
+    <circle class="st27" cx="1481.5" cy="407.4" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,19.5-162.4,58.6-253.3"/>
+    <circle class="st27" cx="1488.3" cy="408.9" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,21.8-161.9,65.3-251.7"/>
+    <circle class="st27" cx="1495" cy="410.5" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,24-161.3,72-249.8"/>
+    <circle class="st27" cx="1501.7" cy="412.4" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,26.2-160.6,78.7-247.8"/>
+    <circle class="st27" cx="1508.4" cy="414.4" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,28.4-159.9,85.3-245.6"/>
+    <circle class="st27" cx="1515" cy="416.6" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,30.6-159.1,91.8-243.3"/>
+    <circle class="st27" cx="1521.5" cy="418.9" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,32.8-158.2,98.3-240.7"/>
+    <circle class="st27" cx="1528" cy="421.5" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,34.9-157.3,104.6-238"/>
+    <circle class="st27" cx="1534.3" cy="424.2" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,37-156.4,111-235.1"/>
+    <circle class="st27" cx="1540.7" cy="427.1" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,39.1-155.4,117.2-232.1"/>
+    <circle class="st27" cx="1546.9" cy="430.1" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,41.1-154.3,123.4-228.9"/>
+    <circle class="st27" cx="1553.1" cy="433.3" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,43.1-153.2,129.4-225.5"/>
+    <circle class="st27" cx="1559.1" cy="436.7" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,45.1-152,135.4-222"/>
+    <circle class="st27" cx="1565.1" cy="440.2" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,47.1-150.8,141.3-218.3"/>
+    <circle class="st27" cx="1571" cy="443.9" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,49-149.5,147.1-214.4"/>
+    <circle class="st27" cx="1576.8" cy="447.8" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,50.9-148.1,152.8-210.4"/>
+    <circle class="st27" cx="1582.5" cy="451.8" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,52.8-146.8,158.3-206.3"/>
+    <circle class="st27" cx="1588" cy="455.9" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,54.6-145.3,163.8-202"/>
+    <circle class="st27" cx="1593.5" cy="460.2" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,56.4-143.8,169.1-197.5"/>
+    <circle class="st27" cx="1598.8" cy="464.7" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,58.1-142.3,174.3-192.9"/>
+    <circle class="st27" cx="1604" cy="469.3" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,59.8-140.7,179.4-188.2"/>
+    <circle class="st27" cx="1609.1" cy="474" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,61.5-139.1,184.4-183.3"/>
+    <circle class="st27" cx="1614.1" cy="478.9" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,63.1-137.5,189.2-178.4"/>
+    <circle class="st27" cx="1618.9" cy="483.8" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,64.6-135.7,193.9-173.2"/>
+    <circle class="st27" cx="1623.6" cy="489" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,66.2-134,198.5-168"/>
+    <circle class="st27" cx="1628.2" cy="494.2" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,67.6-132.2,202.9-162.6"/>
+    <circle class="st27" cx="1632.6" cy="499.6" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,69.1-130.4,207.2-157.2"/>
+    <circle class="st27" cx="1636.9" cy="505" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,70.4-128.5,211.3-151.6"/>
+    <circle class="st27" cx="1641" cy="510.6" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,71.8-126.6,215.3-145.9"/>
+    <circle class="st27" cx="1645" cy="516.3" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,73-124.7,219.1-140.1"/>
+    <circle class="st27" cx="1648.8" cy="522.1" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,74.2-122.7,222.7-134.2"/>
+    <circle class="st27" cx="1652.4" cy="528" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,75.4-120.7,226.2-128.2"/>
+    <circle class="st27" cx="1655.9" cy="534" r=".9"/>
+    <path class="st2" d="M1429.7,662.2c0-78,76.5-118.7,229.6-122.1"/>
+    <circle class="st27" cx="1659.3" cy="540.1" r=".9"/>
+    <circle class="st15" cx="1429.7" cy="662.2" r="6"/>
+    <path class="st0" d="M1534.3,662.2c0,63,63.6,92.2,190.8,87.7"/>
+    <circle class="st21" cx="1725.1" cy="749.9" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,62.6,94.4,187.7,94.1"/>
+    <circle class="st21" cx="1722" cy="756.3" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,61.5,96.5,184.4,100.5"/>
+    <circle class="st21" cx="1718.7" cy="762.7" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,60.3,98.6,180.9,106.7"/>
+    <circle class="st21" cx="1715.2" cy="768.9" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,59.1,100.6,177.2,112.8"/>
+    <circle class="st21" cx="1711.5" cy="775" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,57.7,102.6,173.2,118.7"/>
+    <circle class="st21" cx="1707.5" cy="780.9" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,56.4,104.5,169.1,124.6"/>
+    <circle class="st21" cx="1703.4" cy="786.8" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,54.9,106.4,164.7,130.2"/>
+    <circle class="st21" cx="1699" cy="792.4" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,53.4,108.3,160.2,135.8"/>
+    <circle class="st21" cx="1694.5" cy="798" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,51.8,110,155.5,141.1"/>
+    <circle class="st21" cx="1689.8" cy="803.3" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,50.2,111.8,150.6,146.3"/>
+    <circle class="st21" cx="1684.9" cy="808.5" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,48.5,113.5,145.5,151.4"/>
+    <circle class="st21" cx="1679.8" cy="813.6" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,46.8,115.1,140.3,156.2"/>
+    <circle class="st21" cx="1674.6" cy="818.4" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,45,116.6,134.9,160.9"/>
+    <circle class="st21" cx="1669.2" cy="823.1" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,43.1,118.1,129.4,165.4"/>
+    <circle class="st21" cx="1663.7" cy="827.6" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,41.2,119.6,123.7,169.7"/>
+    <circle class="st21" cx="1658" cy="831.9" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,39.3,120.9,117.8,173.8"/>
+    <circle class="st21" cx="1652.1" cy="836" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,37.3,122.3,111.8,177.8"/>
+    <circle class="st21" cx="1646.1" cy="840" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,35.2,123.5,105.7,181.5"/>
+    <circle class="st21" cx="1640" cy="843.7" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,33.2,124.6,99.5,184.9"/>
+    <circle class="st21" cx="1633.8" cy="847.1" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,31,125.7,93.1,188.2"/>
+    <circle class="st21" cx="1627.4" cy="850.4" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,28.9,126.8,86.7,191.3"/>
+    <circle class="st21" cx="1621" cy="853.5" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,26.7,127.7,80.1,194.1"/>
+    <circle class="st21" cx="1614.4" cy="856.3" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,24.5,128.6,73.5,196.7"/>
+    <circle class="st21" cx="1607.8" cy="858.9" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,22.2,129.4,66.7,199.1"/>
+    <circle class="st21" cx="1601" cy="861.3" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,20,130.1,59.9,201.3"/>
+    <circle class="st21" cx="1594.2" cy="863.5" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,17.7,130.7,53,203.2"/>
+    <circle class="st21" cx="1587.3" cy="865.4" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,15.4,131.3,46.1,204.9"/>
+    <circle class="st21" cx="1580.4" cy="867.1" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,13,131.8,39.1,206.3"/>
+    <circle class="st21" cx="1573.4" cy="868.5" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,10.7,132.2,32,207.5"/>
+    <circle class="st21" cx="1566.3" cy="869.7" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,8.3,132.5,25,208.5"/>
+    <circle class="st21" cx="1559.3" cy="870.7" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,5.9,132.7,17.8,209.2"/>
+    <circle class="st21" cx="1552.1" cy="871.4" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,3.6,132.9,10.7,209.7"/>
+    <circle class="st21" cx="1545" cy="871.9" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63,1.2,133,3.6,210"/>
+    <circle class="st21" cx="1537.9" cy="872.2" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-1.2,133-3.6,210"/>
+    <circle class="st21" cx="1530.7" cy="872.2" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-3.6,132.9-10.7,209.7"/>
+    <circle class="st21" cx="1523.6" cy="871.9" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-5.9,132.7-17.8,209.2"/>
+    <circle class="st21" cx="1516.5" cy="871.4" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-8.3,132.5-25,208.5"/>
+    <circle class="st21" cx="1509.3" cy="870.7" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-10.7,132.2-32,207.5"/>
+    <circle class="st21" cx="1502.3" cy="869.7" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-13,131.8-39.1,206.3"/>
+    <circle class="st21" cx="1495.2" cy="868.5" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-15.4,131.3-46.1,204.9"/>
+    <circle class="st21" cx="1488.2" cy="867.1" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-17.7,130.7-53,203.2"/>
+    <circle class="st21" cx="1481.3" cy="865.4" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-20,130.1-59.9,201.3"/>
+    <circle class="st21" cx="1474.4" cy="863.5" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-22.2,129.4-66.7,199.1"/>
+    <circle class="st21" cx="1467.6" cy="861.3" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-24.5,128.6-73.5,196.7"/>
+    <circle class="st21" cx="1460.8" cy="858.9" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-26.7,127.7-80.1,194.1"/>
+    <circle class="st21" cx="1454.2" cy="856.3" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-28.9,126.8-86.7,191.3"/>
+    <circle class="st21" cx="1447.6" cy="853.5" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-31,125.7-93.1,188.2"/>
+    <circle class="st21" cx="1441.2" cy="850.4" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-33.2,124.6-99.5,184.9"/>
+    <circle class="st21" cx="1434.8" cy="847.1" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-35.2,123.5-105.7,181.5"/>
+    <circle class="st21" cx="1428.6" cy="843.7" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-37.3,122.3-111.8,177.8"/>
+    <circle class="st21" cx="1422.5" cy="840" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-39.3,120.9-117.8,173.8"/>
+    <circle class="st21" cx="1416.5" cy="836" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-41.2,119.6-123.6,169.7"/>
+    <circle class="st21" cx="1410.7" cy="831.9" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-43.1,118.1-129.4,165.4"/>
+    <circle class="st21" cx="1404.9" cy="827.6" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-45,116.6-134.9,160.9"/>
+    <circle class="st21" cx="1399.4" cy="823.1" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-46.8,115.1-140.3,156.2"/>
+    <circle class="st21" cx="1394" cy="818.4" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-48.5,113.5-145.5,151.4"/>
+    <circle class="st21" cx="1388.8" cy="813.6" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-50.2,111.8-150.6,146.3"/>
+    <circle class="st21" cx="1383.7" cy="808.5" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-51.8,110-155.5,141.1"/>
+    <circle class="st21" cx="1378.8" cy="803.3" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-53.4,108.3-160.2,135.8"/>
+    <circle class="st21" cx="1374.1" cy="798" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-54.9,106.4-164.7,130.2"/>
+    <circle class="st21" cx="1369.6" cy="792.4" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-56.4,104.5-169.1,124.6"/>
+    <circle class="st21" cx="1365.2" cy="786.8" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-57.7,102.6-173.2,118.7"/>
+    <circle class="st21" cx="1361.1" cy="780.9" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-59.1,100.6-177.2,112.8"/>
+    <circle class="st21" cx="1357.1" cy="775" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-60.3,98.6-180.9,106.7"/>
+    <circle class="st21" cx="1353.4" cy="768.9" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-61.5,96.5-184.4,100.5"/>
+    <circle class="st21" cx="1349.9" cy="762.7" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-62.6,94.4-187.7,94.1"/>
+    <circle class="st21" cx="1346.6" cy="756.3" r="1.4"/>
+    <path class="st0" d="M1534.3,662.2c0,63-63.6,92.2-190.8,87.7"/>
+    <circle class="st21" cx="1343.5" cy="749.9" r="1.4"/>
+    <circle class="st21" cx="1534.3" cy="662.2" r="13"/>
+    <path class="st8" d="M1628,662.2c0-18-16.1-29.9-48.3-35.6"/>
+    <circle class="st19" cx="1579.7" cy="626.6" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18-15.2-31-45.5-39.1"/>
+    <circle class="st19" cx="1582.5" cy="623.1" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18-14.2-32.1-42.5-42.4"/>
+    <circle class="st19" cx="1585.5" cy="619.8" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18-13.1-33.2-39.2-45.5"/>
+    <circle class="st19" cx="1588.8" cy="616.7" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18-11.9-34.1-35.7-48.3"/>
+    <circle class="st19" cx="1592.3" cy="613.9" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18-10.7-34.9-32-50.8"/>
+    <circle class="st19" cx="1596" cy="611.4" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18-9.4-35.7-28.1-53"/>
+    <circle class="st19" cx="1599.9" cy="609.2" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18-8-36.3-24-55"/>
+    <circle class="st19" cx="1604" cy="607.2" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18-6.6-36.9-19.9-56.6"/>
+    <circle class="st19" cx="1608.1" cy="605.6" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18-5.2-37.3-15.6-58"/>
+    <circle class="st19" cx="1612.4" cy="604.2" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18-3.7-37.7-11.2-59"/>
+    <circle class="st19" cx="1616.8" cy="603.2" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18-2.3-37.9-6.8-59.6"/>
+    <circle class="st19" cx="1621.2" cy="602.6" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18-.8-38-2.3-60"/>
+    <circle class="st19" cx="1625.7" cy="602.2" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18,.7-38,2.2-60"/>
+    <circle class="st19" cx="1630.2" cy="602.2" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18,2.2-37.9,6.7-59.6"/>
+    <circle class="st19" cx="1634.7" cy="602.6" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18,3.7-37.7,11.1-59"/>
+    <circle class="st19" cx="1639.1" cy="603.2" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18,5.2-37.3,15.5-58"/>
+    <circle class="st19" cx="1643.5" cy="604.2" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18,6.6-36.9,19.8-56.6"/>
+    <circle class="st19" cx="1647.8" cy="605.6" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18,8-36.3,24-55"/>
+    <circle class="st19" cx="1652" cy="607.2" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18,9.3-35.7,28-53"/>
+    <circle class="st19" cx="1656" cy="609.2" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18,10.6-34.9,31.9-50.8"/>
+    <circle class="st19" cx="1659.9" cy="611.4" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18,11.9-34.1,35.6-48.3"/>
+    <circle class="st19" cx="1663.6" cy="613.9" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18,13-33.2,39.1-45.5"/>
+    <circle class="st19" cx="1667.1" cy="616.7" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18,14.1-32.1,42.4-42.4"/>
+    <circle class="st19" cx="1670.4" cy="619.8" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18,15.2-31,45.5-39.1"/>
+    <circle class="st19" cx="1673.5" cy="623.1" r=".9"/>
+    <path class="st8" d="M1628,662.2c0-18,16.1-29.9,48.3-35.6"/>
+    <circle class="st19" cx="1676.3" cy="626.6" r=".9"/>
+    <circle class="st16" cx="1628" cy="662.2" r="6"/>
+    <path class="st2" d="M1739.7,662.2c0,27,20.3,49.1,60.9,66.2"/>
+    <circle class="st27" cx="1800.6" cy="728.4" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27,19.3,49.9,57.9,68.8"/>
+    <circle class="st27" cx="1797.6" cy="731" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27,18.3,50.8,54.9,71.3"/>
+    <circle class="st27" cx="1794.6" cy="733.5" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27,17.2,51.5,51.7,73.6"/>
+    <circle class="st27" cx="1791.4" cy="735.8" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27,16.1,52.3,48.4,75.8"/>
+    <circle class="st27" cx="1788.1" cy="738" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27,15,53,45.1,77.9"/>
+    <circle class="st27" cx="1784.8" cy="740.1" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27,13.9,53.6,41.6,79.8"/>
+    <circle class="st27" cx="1781.3" cy="742" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27,12.7,54.2,38.1,81.5"/>
+    <circle class="st27" cx="1777.8" cy="743.7" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27,11.5,54.7,34.5,83.1"/>
+    <circle class="st27" cx="1774.2" cy="745.3" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27,10.3,55.2,30.8,84.5"/>
+    <circle class="st27" cx="1770.5" cy="746.7" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27,9,55.6,27.1,85.8"/>
+    <circle class="st27" cx="1766.8" cy="748" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27,7.8,56,23.3,86.9"/>
+    <circle class="st27" cx="1763" cy="749.1" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27,6.5,56.3,19.5,87.9"/>
+    <circle class="st27" cx="1759.2" cy="750.1" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27,5.2,56.5,15.6,88.6"/>
+    <circle class="st27" cx="1755.3" cy="750.8" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27,3.9,56.7,11.7,89.2"/>
+    <circle class="st27" cx="1751.4" cy="751.4" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27,2.6,56.9,7.8,89.7"/>
+    <circle class="st27" cx="1747.5" cy="751.9" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27,1.3,57,3.9,89.9"/>
+    <circle class="st27" cx="1743.6" cy="752.1" r=".9"/>
+    <path class="st2" d="M1739.7,662.2v90"/>
+    <circle class="st27" cx="1739.7" cy="752.2" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27-1.3,57-4,89.9"/>
+    <circle class="st27" cx="1735.7" cy="752.1" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27-2.6,56.9-7.9,89.7"/>
+    <circle class="st27" cx="1731.8" cy="751.9" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27-3.9,56.7-11.8,89.2"/>
+    <circle class="st27" cx="1727.9" cy="751.4" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27-5.2,56.5-15.7,88.6"/>
+    <circle class="st27" cx="1724" cy="750.8" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27-6.5,56.3-19.6,87.9"/>
+    <circle class="st27" cx="1720.1" cy="750.1" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27-7.8,56-23.4,86.9"/>
+    <circle class="st27" cx="1716.3" cy="749.1" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27-9.1,55.6-27.2,85.8"/>
+    <circle class="st27" cx="1712.5" cy="748" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27-10.3,55.2-30.9,84.5"/>
+    <circle class="st27" cx="1708.8" cy="746.7" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27-11.5,54.7-34.6,83.1"/>
+    <circle class="st27" cx="1705.1" cy="745.3" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27-12.7,54.2-38.2,81.5"/>
+    <circle class="st27" cx="1701.5" cy="743.7" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27-13.9,53.6-41.7,79.8"/>
+    <circle class="st27" cx="1698" cy="742" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27-15.1,53-45.2,77.9"/>
+    <circle class="st27" cx="1694.5" cy="740.1" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27-16.2,52.3-48.5,75.8"/>
+    <circle class="st27" cx="1691.2" cy="738" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27-17.3,51.5-51.8,73.6"/>
+    <circle class="st27" cx="1687.9" cy="735.8" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27-18.3,50.8-55,71.3"/>
+    <circle class="st27" cx="1684.7" cy="733.5" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27-19.3,49.9-58,68.8"/>
+    <circle class="st27" cx="1681.7" cy="731" r=".9"/>
+    <path class="st2" d="M1739.7,662.2c0,27-20.3,49.1-61,66.2"/>
+    <circle class="st27" cx="1678.7" cy="728.4" r=".9"/>
+    <circle class="st27" cx="1739.7" cy="662.2" r="2.5"/>
+  </g>
+  <g id="Texto">
+    <g id="Titulo" class="st23">
+      <text class="st24" transform="translate(308.3 315.1)"><tspan x="0" y="0">Visualización de datos</tspan></text>
+    </g>
+  </g>
+</svg>
