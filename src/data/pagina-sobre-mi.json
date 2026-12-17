@@ -1,18 +1,15 @@
 {
-  "titulo": "Dibujo, diseño y hago que se muevan.",
+  "titulo": "Diseñador con interés en la interacción",
   "texto": "Tránsito en el intermedio entre lo virtual y lo real. Buscando la relación que surge entre los dos planos mediante la comunicación y la interacción.\n\nUtilizo la ilustración principalmente como una herramienta para agilizar la comunicación entre equipos y clientes, permitiendo transmitir ideas de forma visual.",
   "retrato": "/media/perfil.png",
-  "cv": "",
   "tituloServicios": "Lo que hago",
   "servicios": [
     {
       "titulo": "Diseño gráfico",
-      "texto": "",
       "enlace": "/diseno-grafico/"
     },
     {
       "titulo": "Diseño industrial",
-      "texto": "",
       "enlace": "/diseno-industrial/"
     }
   ],
