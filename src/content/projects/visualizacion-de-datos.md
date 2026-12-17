@@ -9,6 +9,7 @@ categories:
   - src/content/categories/visualizacion-de-datos.md
 featured: false
 cover: /media/portada-visualizacion-de-datos.svg
+preview: /media/portada-loop.mp4
 process:
   - label: Combustibles y guerra
     images:
