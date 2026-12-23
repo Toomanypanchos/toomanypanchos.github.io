@@ -19,7 +19,6 @@ homeCover: /media/01.png
 preview: /media/interactivo.mp4
 gallery:
   - /media/asset-22.png
-  - /media/asset-21.png
   - /media/interactivo-1.mp4
 order: 3
 draft: false
