@@ -143,7 +143,7 @@ const nextCover = await sized(next.data.cover);
                 </div>
               )}
               {s.kind === 'strip' && (
-                <div class="strip" data-strip tabindex="0" data-lenis-prevent aria-label={`Imágenes de ${s.label ?? 'la etapa'}`}>
+                <div class="strip" data-strip tabindex="0" aria-label={`Imágenes de ${s.label ?? 'la etapa'}`}>
                   {s.imgs.map((im, j) => (
                     <Media im={im} alt={`${s.label ?? 'Etapa'} ${j + 1} de ${s.imgs.length}`} style={`--a:${im.a.toFixed(3)}`} reveal={false} drag={false} />
                   ))}
@@ -241,23 +241,42 @@ const nextCover = await sized(next.data.cover);
     const strip = stage.querySelector<HTMLElement>('[data-strip]')!;
     const imgs = Array.from(strip.children) as HTMLElement[];
     const count = stage.querySelector('[data-count]');
+    // Posición de cada imagen dentro de la tira (lo que hay que desplazar para dejarla al inicio)
+    const pos = (im: HTMLElement) => im.offsetLeft - strip.offsetLeft - parseFloat(getComputedStyle(strip).paddingLeft);
+    const max = () => strip.scrollWidth - strip.clientWidth;
+    // La imagen actual es la más cercana al inicio; al final de la tira cuenta la última
     const current = () => {
-      const x = strip.scrollLeft + 1;
-      let i = 0;
-      imgs.forEach((im, k) => { if (im.offsetLeft - strip.offsetLeft <= x + 40) i = k; });
-      return i;
+      if (strip.scrollLeft >= max() - 2) return imgs.length - 1;
+      let best = 0, d = Infinity;
+      imgs.forEach((im, k) => { const dd = Math.abs(pos(im) - strip.scrollLeft); if (dd < d) { d = dd; best = k; } });
+      return best;
     };
+    let target = -1, settle: number | undefined;
     const go = (i: number) => {
       const k = Math.max(0, Math.min(imgs.length - 1, i));
-      strip.scrollTo({ left: imgs[k].offsetLeft - strip.offsetLeft - parseFloat(getComputedStyle(strip).paddingLeft), behavior: 'smooth' });
+      target = k;
+      clearTimeout(settle); settle = window.setTimeout(() => (target = -1), 700);
+      strip.scrollTo({ left: Math.min(max(), Math.max(0, pos(imgs[k]))), behavior: 'smooth' });
+      if (count) count.textContent = `${k + 1} / ${imgs.length}`;
     };
-    stage.querySelector('[data-prev]')?.addEventListener('click', () => go(current() - 1));
-    stage.querySelector('[data-next]')?.addEventListener('click', () => go(current() + 1));
-    strip.addEventListener('scroll', () => { if (count) count.textContent = `${current() + 1} / ${imgs.length}`; }, { passive: true });
+    // Mientras el desplazamiento suave está en curso, los clics siguientes avanzan desde el destino, no desde donde va
+    const from = () => (target >= 0 ? target : current());
+    stage.querySelector('[data-prev]')?.addEventListener('click', () => go(from() - 1));
+    stage.querySelector('[data-next]')?.addEventListener('click', () => go(from() + 1));
+    strip.addEventListener('scroll', () => { if (count && target < 0) count.textContent = `${current() + 1} / ${imgs.length}`; }, { passive: true });
     strip.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(from() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(from() - 1); }
     });
+    // Rueda: lo vertical sigue bajando la página (lo maneja el desplazamiento suave); lo horizontal
+    // (trackpad, o Shift + rueda) mueve la tira. Se detiene aquí para que el desplazamiento de página no lo bloquee.
+    strip.addEventListener('wheel', (e) => {
+      const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+      if (Math.abs(dx) <= Math.abs(e.shiftKey ? 0 : e.deltaY)) return;
+      e.preventDefault(); e.stopPropagation();
+      target = -1;
+      strip.scrollLeft += dx;
+    }, { passive: false });
     // arrastre con inercia
     let down = false, sx = 0, sl = 0, moved = 0, v = 0, lx = 0, lt = 0, pid = 0;
     strip.addEventListener('pointerdown', (e) => {

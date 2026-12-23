@@ -215,9 +215,9 @@ button.chip { border: 0; cursor: pointer; font-family: var(--disp); }
 .stage-strip .stage-label { max-width: 1640px; width: 100%; margin-inline: auto; padding-inline: var(--pad); box-sizing: border-box; }
 .strip-ui { display: flex; align-items: center; gap: 12px; grid-column: 1 / -1; justify-self: end; }
 .strip-ui .pill { padding: 8px 14px; }
-.strip { display: flex; gap: clamp(10px, 1.2vw, 18px); overflow-x: auto; scroll-snap-type: x proximity; padding: 0 var(--pad) 6px; scroll-padding-inline: var(--pad); height: clamp(300px, 72svh, 780px); cursor: grab; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; overscroll-behavior-x: contain; }
-.strip.drag { cursor: grabbing; scroll-snap-type: none; }
-.strip img, .strip video { flex: none; height: 100%; width: auto; aspect-ratio: var(--a); object-fit: cover; border-radius: 18px; scroll-snap-align: start; user-select: none; }
+.strip { display: flex; gap: clamp(10px, 1.2vw, 18px); overflow-x: auto; padding: 0 var(--pad) 6px; scroll-padding-inline: var(--pad); height: clamp(300px, 72svh, 780px); cursor: grab; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; overscroll-behavior-x: contain; }
+.strip.drag { cursor: grabbing; }
+.strip img, .strip video { flex: none; height: 100%; width: auto; aspect-ratio: var(--a); object-fit: cover; border-radius: 18px; user-select: none; }
 @media (max-width: 760px) {
   .stage-label { grid-template-columns: 1fr; }
   .strip-ui { justify-self: start; }
