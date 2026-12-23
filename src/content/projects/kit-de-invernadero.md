@@ -25,20 +25,19 @@ process:
       interpretativa de las piezas pasando por un iteraciones de simplificación.
   - label: Ensayos de impresion y ajustes
     images:
+      - /media/whatsapp-image-2026-12-02-at-12-25-34-15.jpeg
       - /media/whatsapp-image-2026-12-02-at-12-25-34-8.jpeg
       - /media/whatsapp-image-2026-12-02-at-12-25-34-10.jpeg
       - /media/whatsapp-image-2026-12-02-at-12-25-34-12.jpeg
-      - /media/whatsapp-image-2026-12-02-at-12-25-34-15.jpeg
     note: >-
       Impresión de piezas y ensayos de diversos tipos de calces buscando
       simplificar procesos de armado y manteniendo las dinámicas de la
       estructura original.
   - label: Desarrollo de manual uso
     images:
+      - /media/presentation-manual-invernaderos-1.png
       - /media/al-around-manual-invernaderos.png
       - /media/asset-11.png
-      - /media/presentation-manual-invernaderos-1.png
-      - /media/whatsapp-image-2026-06-01-at-18-26-05.jpeg
       - /media/taller-de-ensamblaje-con-manual-abierto.png
     note: >-
       Sinterización de modelos en trazos, identificación de procesos y
