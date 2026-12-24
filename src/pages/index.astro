@@ -188,19 +188,47 @@ const stages = [
     });
     // Transformación actual de cada letra (traslación + matriz), la misma que se aplica en CSS
     const mtx: number[][] = C.map(() => [0, 0, 1, 0, 0, 1]);
-    function clipVideo() {
+    // Contorno de una letra con su transformación actual, en coordenadas de las capas ampliadas
+    function letterPath(i: number) {
+      const c = C[i], [dx, dy, a, b, cc, dd] = mtx[i], Ox = c.x + c.ox + VM.x, Oy = c.y + c.oy + VM.y;
       let d = '';
-      C.forEach((c, i) => {
-        const [dx, dy, a, b, cc, dd] = mtx[i], Ox = c.x + c.ox + VM.x, Oy = c.y + c.oy + VM.y;
-        shapes[i].forEach((r) => {
-          r.forEach(([px, py], n) => {
-            const X = c.x + VM.x + px - Ox, Y = c.y + VM.y + py - Oy;
-            d += (n ? 'L' : 'M') + (Ox + dx + a * X + cc * Y).toFixed(1) + ' ' + (Oy + dy + b * X + dd * Y).toFixed(1);
-          });
-          d += 'Z';
+      shapes[i].forEach((r) => {
+        r.forEach(([px, py], n) => {
+          const X = c.x + VM.x + px - Ox, Y = c.y + VM.y + py - Oy;
+          d += (n ? 'L' : 'M') + (Ox + dx + a * X + cc * Y).toFixed(1) + ' ' + (Oy + dy + b * X + dd * Y).toFixed(1);
         });
+        d += 'Z';
       });
-      vLayer.style.clipPath = `path(evenodd,'${d}')`;
+      return d;
+    }
+    function clipVideo() {
+      vLayer.style.clipPath = `path(evenodd,'${C.map((_, i) => letterPath(i)).join('')}')`;
+    }
+
+    // Halo rojo del grupo activo: un borde del mismo rojo que crece y se difumina hacia afuera
+    const glow = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    glow.setAttribute('class', 'lt-glow'); glow.setAttribute('aria-hidden', 'true');
+    glow.setAttribute('viewBox', `0 0 ${SW + 2 * VM.x} ${SH + 2 * VM.y}`);
+    Object.assign(glow.style, { left: -VM.x + 'px', top: -VM.y + 'px', width: SW + 2 * VM.x + 'px', height: SH + 2 * VM.y + 'px' });
+    const halo = document.createElementNS('http://www.w3.org/2000/svg', 'path'), ring = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    halo.setAttribute('class', 'g-halo'); ring.setAttribute('class', 'g-ring');
+    glow.append(halo, ring); inner.prepend(glow);
+    let glowG = -1;
+    function drawGlow() {
+      if (glowG < 0) return;
+      const d = GR[glowG].letters.map(letterPath).join('');
+      halo.setAttribute('d', d); ring.setAttribute('d', d);
+    }
+    function showGlow(gi: number) {
+      if (gi === glowG) return;
+      glowG = gi;
+      gsap.killTweensOf([halo, ring]);
+      if (gi < 0) { gsap.to(halo, { opacity: 0, duration: 0.35, ease: 'power2.out' }); gsap.set(ring, { opacity: 0 }); return; }
+      drawGlow();
+      if (calm) { gsap.set(halo, { opacity: 0.85, attr: { 'stroke-width': 16 } }); return; }
+      // Entra con un golpe: el borde se abre y queda como halo; un segundo anillo sigue creciendo y se apaga
+      gsap.fromTo(halo, { opacity: 0, attr: { 'stroke-width': 0 } }, { opacity: 0.9, attr: { 'stroke-width': 18 }, duration: 0.55, ease: 'back.out(2.2)' });
+      gsap.fromTo(ring, { opacity: 0.85, attr: { 'stroke-width': 6 } }, { opacity: 0, attr: { 'stroke-width': 70 }, duration: 0.9, ease: 'power2.out' });
     }
     function showVideo(gi: number) {
       const v = gi >= 0 ? vids[gi] : null;
@@ -326,6 +354,7 @@ const stages = [
         });
       });
       if (vidG >= 0) clipVideo();
+      drawGlow();
       if (moving) requestAnimationFrame(tick); else running = false;
     }
 
@@ -336,6 +365,7 @@ const stages = [
       if (g === null) {
         layers.forEach((L) => L.forEach((s) => (s.style.opacity = '0')));
         showVideo(-1);
+        showGlow(-1);
         setCap(null);
         setTone(null);
         return;
@@ -360,6 +390,7 @@ const stages = [
       layers[layer].forEach((s) => (s.style.opacity = pic ? '1' : '0'));
       layers[1 - layer].forEach((s) => (s.style.opacity = '0'));
       showVideo(G.video ? g : -1);
+      showGlow(g);
       setCap(G);
     }
     const later = (ng: number | null, ms: number) => {
@@ -387,6 +418,7 @@ const stages = [
     function leave(gi: number, href: string) {
       if (calm) { location.href = href; return; }
       leaving = true;
+      showGlow(-1);
       // La página de destino se pide mientras dura el zoom, así ya está en caché al navegar
       try { fetch(href, { credentials: 'same-origin' }).catch(() => {}); } catch {}
       const G = GR[gi], T = now();

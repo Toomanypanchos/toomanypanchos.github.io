@@ -88,6 +88,10 @@ button { font: inherit; color: inherit; }
 .lt-vid.on { opacity: 1; }
 /* Con el video a la vista, el rojo de las letras se apaga para que no asome un borde fino alrededor */
 .stage-in.vid-on .lt { background: transparent; transition: background-color 0.3s 0.2s; }
+/* Halo del hover: detrás de las letras, del mismo rojo del relleno, difuminado hacia afuera */
+.lt-glow { position: absolute; z-index: 0; pointer-events: none; overflow: visible; max-width: none; max-height: none; }
+.g-halo { fill: var(--red); fill-rule: evenodd; stroke: var(--red); stroke-linejoin: round; opacity: 0; filter: blur(14px); }
+.g-ring { fill: none; stroke: var(--red); stroke-linejoin: round; opacity: 0; filter: blur(8px); }
 .lt-vid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.35s; }
 .lt-vid video.on { opacity: 1; }
 .zoom-img video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
