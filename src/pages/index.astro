@@ -228,14 +228,17 @@ const stages = [
       drawGlow();
       if (calm) return;
       // La onda: el mismo contorno, escalado desde el centro del grupo hasta salir de la pantalla
-      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-      GR[gi].letters.forEach((i) => { const c = C[i]; x0 = Math.min(x0, c.x); y0 = Math.min(y0, c.y); x1 = Math.max(x1, c.x + c.w); y1 = Math.max(y1, c.y + c.h); });
-      const cx = (x0 + x1) / 2 + VM.x, cy = (y0 + y1) / 2 + VM.y;
-      const far = Math.max(innerWidth / k / (x1 - x0), innerHeight / k / (y1 - y0)) * 2.2;
+      // Centro real del contorno dibujado (con las letras ya desplazadas), no el de su posición de reposo
+      const bb = halo.getBBox();
+      const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
+      const far = Math.max(innerWidth / k / bb.width, innerHeight / k / bb.height) * 2.2;
       // Un solo borde grueso: nace pegado a la letra, se aleja despacio y se apaga recién al final
+      // Se reinicia la transformación: si no, GSAP compensa el cambio de origen de la onda anterior y la desplaza
+      gsap.set(ring, { clearProps: 'transform' });
+      gsap.set(ring, { x: 0, y: 0, scale: 1, smoothOrigin: false, svgOrigin: `${cx} ${cy}` });
       gsap.timeline()
-        .fromTo(ring, { scale: 1, opacity: 1, svgOrigin: `${cx} ${cy}`, attr: { 'stroke-width': 26 } },
-          { scale: far, attr: { 'stroke-width': 10 }, duration: 2.4, ease: 'power2.out', svgOrigin: `${cx} ${cy}` }, 0)
+        .fromTo(ring, { scale: 1, opacity: 1, attr: { 'stroke-width': 26 } },
+          { scale: far, attr: { 'stroke-width': 10 }, duration: 2.4, ease: 'power2.out' }, 0)
         .to(ring, { opacity: 0, duration: 1.1, ease: 'power1.in' }, 1.3);
     }
     function showVideo(gi: number) {
