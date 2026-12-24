@@ -2,7 +2,7 @@
 title: Elearning
 year: 2025
 role: Diseñador
-summary: |
+summary: |-
   Variedad de cursos de e-learning desarrollados para distintos clientes.
 
   Vital Jugos, Vital aguas y Envases Central:
