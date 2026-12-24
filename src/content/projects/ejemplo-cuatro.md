@@ -19,7 +19,7 @@ process:
   - label: Pixel art assets
     images:
       - /media/pixel-art-assets.mp4
-  - label: Impresión de assets y composición de espacios.
+  - label: assets y composición de espacios.
     images:
       - /media/bosque-v02-loop.mp4
   - label: UI
