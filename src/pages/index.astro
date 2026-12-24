@@ -205,13 +205,14 @@ const stages = [
       vLayer.style.clipPath = `path(evenodd,'${C.map((_, i) => letterPath(i)).join('')}')`;
     }
 
-    // Halo rojo del grupo activo: un borde del mismo rojo que crece y se difumina hacia afuera
+    // Borde rojo del grupo activo: la imagen empuja el rojo del relleno hacia el contorno, y desde ahí
+    // sale una onda con la forma de las letras que se agranda hasta perderse fuera de la pantalla
     const glow = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     glow.setAttribute('class', 'lt-glow'); glow.setAttribute('aria-hidden', 'true');
     glow.setAttribute('viewBox', `0 0 ${SW + 2 * VM.x} ${SH + 2 * VM.y}`);
     Object.assign(glow.style, { left: -VM.x + 'px', top: -VM.y + 'px', width: SW + 2 * VM.x + 'px', height: SH + 2 * VM.y + 'px' });
     const halo = document.createElementNS('http://www.w3.org/2000/svg', 'path'), ring = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    halo.setAttribute('class', 'g-halo'); ring.setAttribute('class', 'g-ring');
+    halo.setAttribute('class', 'g-halo'); ring.setAttribute('class', 'g-ring'); halo.setAttribute('stroke-width', '0');
     glow.append(halo, ring); inner.prepend(glow);
     let glowG = -1;
     function drawGlow() {
@@ -223,12 +224,18 @@ const stages = [
       if (gi === glowG) return;
       glowG = gi;
       gsap.killTweensOf([halo, ring]);
-      if (gi < 0) { gsap.to(halo, { opacity: 0, duration: 0.35, ease: 'power2.out' }); gsap.set(ring, { opacity: 0 }); return; }
+      if (gi < 0) { gsap.to(halo, { attr: { 'stroke-width': 0 }, duration: 0.3, ease: 'power2.in' }); gsap.set(ring, { opacity: 0 }); return; }
       drawGlow();
-      if (calm) { gsap.set(halo, { opacity: 0.85, attr: { 'stroke-width': 16 } }); return; }
-      // Entra con un golpe: el borde se abre y queda como halo; un segundo anillo sigue creciendo y se apaga
-      gsap.fromTo(halo, { opacity: 0, attr: { 'stroke-width': 0 } }, { opacity: 0.9, attr: { 'stroke-width': 18 }, duration: 0.55, ease: 'back.out(2.2)' });
-      gsap.fromTo(ring, { opacity: 0.85, attr: { 'stroke-width': 6 } }, { opacity: 0, attr: { 'stroke-width': 70 }, duration: 0.9, ease: 'power2.out' });
+      if (calm) { gsap.set(halo, { attr: { 'stroke-width': 16 } }); return; }
+      // El borde aparece de golpe con un rebote (el trazo va centrado en el contorno: se ve la mitad, afuera)
+      gsap.fromTo(halo, { attr: { 'stroke-width': 0 } }, { attr: { 'stroke-width': 18 }, duration: 0.5, ease: 'back.out(3)' });
+      // La onda: el mismo contorno, escalado desde el centro del grupo hasta salir de la pantalla
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      GR[gi].letters.forEach((i) => { const c = C[i]; x0 = Math.min(x0, c.x); y0 = Math.min(y0, c.y); x1 = Math.max(x1, c.x + c.w); y1 = Math.max(y1, c.y + c.h); });
+      const cx = (x0 + x1) / 2 + VM.x, cy = (y0 + y1) / 2 + VM.y;
+      const far = Math.max(innerWidth / k / (x1 - x0), innerHeight / k / (y1 - y0)) * 2.2;
+      gsap.fromTo(ring, { scale: 1, opacity: 1, svgOrigin: `${cx} ${cy}`, attr: { 'stroke-width': 10 } },
+        { scale: far, opacity: 0, attr: { 'stroke-width': 2 }, duration: 1.15, ease: 'power2.out', delay: 0.08, svgOrigin: `${cx} ${cy}` });
     }
     function showVideo(gi: number) {
       const v = gi >= 0 ? vids[gi] : null;
