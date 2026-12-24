@@ -59,10 +59,11 @@ button { font: inherit; color: inherit; }
 .is-home.dark .mute { color: #c9bfb0; }
 .is-home.dark .cap.on .cap-t { color: #ff6b5e; }
 .is-home.dark .cap-d { color: #d9cfc0; }
-.is-home main { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 var(--pad) clamp(14px, 2.4vh, 28px); }
+/* Espacio libre bajo la leyenda: el nombre y el área quedan más arriba, a la vista */
+.is-home main { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 var(--pad) clamp(30px, 8vh, 110px); }
 /* La portada cabe completa en una pantalla: el nombre se ajusta al espacio que queda entre la cabecera y la leyenda */
 /* Margen inferior mayor: al crecer con el hover, CABRERA no pisa la leyenda */
-.stage-wrap { flex: 1; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; margin-block: clamp(8px, 2.5vh, 32px) clamp(26px, 6.5vh, 72px); }
+.stage-wrap { flex: 1; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; margin-block: clamp(0px, 0.6vh, 8px) clamp(30px, 7vh, 84px); }
 .stage { position: relative; width: min(100cqw, calc(100cqh * var(--sw) / var(--sh))); aspect-ratio: var(--sw) / var(--sh); }
 .stage-in { position: absolute; left: 0; top: 0; width: calc(var(--sw) * 1px); height: calc(var(--sh) * 1px); transform-origin: 0 0; transform: scale(var(--k, 0.5)); }
 .stage-v { display: none; }
@@ -78,9 +79,9 @@ button { font: inherit; color: inherit; }
 .lt:focus-visible { filter: drop-shadow(0 0 0 var(--ink)); background: var(--ink); }
 .lt-f { position: absolute; width: calc(var(--sw) * 1px); height: calc(var(--sh) * 1px); background-size: cover; background-position: center; opacity: 0; transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
 @keyframes pop { 0% { scale: 0; opacity: 0; } 55% { scale: 1.14; opacity: 1; } 75% { scale: 0.95; } 90% { scale: 1.03; } 100% { scale: 1; opacity: 1; } }
-.cap { display: flex; flex-direction: column; align-items: center; gap: clamp(4px, 0.8vh, 10px); text-align: center; min-height: calc(clamp(22px, 3vw, 42px) * 1.1 + clamp(4px, 0.8vh, 10px) + clamp(14px, 1.25vw, 18px) * 2.8); }
+.cap { display: flex; flex-direction: column; align-items: center; gap: clamp(4px, 0.8vh, 10px); text-align: center; min-height: calc(clamp(26px, 3.6vw, 54px) * 1.1 + clamp(4px, 0.8vh, 10px) + clamp(14px, 1.25vw, 18px) * 1.4); }
 .cap p { margin: 0; }
-.cap-t { font-family: var(--disp); font-weight: 700; font-size: clamp(22px, 3vw, 42px); line-height: 1.1; letter-spacing: -0.03em; transition: color 0.4s; }
+.cap-t { font-family: var(--disp); font-weight: 700; font-size: clamp(26px, 3.6vw, 54px); line-height: 1.1; letter-spacing: -0.03em; transition: color 0.4s; }
 .cap.on .cap-t { color: var(--red); }
 .cap-d { max-width: 44ch; font-size: clamp(14px, 1.25vw, 18px); line-height: 1.4; color: var(--mute, #6b645b); text-wrap: balance; }
 /* Video del hover: una capa sobre las letras, recortada con su contorno */
