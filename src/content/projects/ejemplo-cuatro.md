@@ -34,4 +34,3 @@ gallery:
 order: 4
 draft: false
 ---
-Texto provisorio del segundo proyecto.
