@@ -23,4 +23,3 @@ gallery:
 order: 3
 draft: false
 ---
-Texto provisorio del tercer proyecto.
