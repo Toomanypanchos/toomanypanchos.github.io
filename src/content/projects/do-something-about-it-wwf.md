@@ -27,4 +27,3 @@ process:
 order: 100
 draft: false
 ---
-Texto provisorio del proyecto.
