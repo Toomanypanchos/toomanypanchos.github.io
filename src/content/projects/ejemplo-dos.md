@@ -31,4 +31,3 @@ process:
 order: 2
 draft: false
 ---
-Texto provisorio del segundo proyecto.
