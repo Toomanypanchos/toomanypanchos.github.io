@@ -29,8 +29,6 @@ process:
       - /media/ui-05.png
   - images:
       - /media/showcase.mp4
-gallery:
-  - /media/butterfly-flight.gif
 order: 4
 draft: false
 ---
